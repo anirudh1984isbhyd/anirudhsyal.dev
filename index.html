@@ -4,7 +4,7 @@
 <title>Anirudh Syal — Founder, engineer and operator</title>
 <meta name="description" content="Anirudh Syal’s field notes and interactive films on building enterprise AI systems, choosing retail locations and experimenting with agentic marketing.">
 <style>
-*{box-sizing:border-box}body{--ink:#20211e;--red:#c83e20;--paper:#f8f6ee;background:var(--paper);color:var(--ink);margin:0;font:17px/1.55 Arial,sans-serif}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:17px/1.55 Arial,sans-serif}
 main,header,footer{width:min(88%,1280px);margin:auto}header,nav,footer,.actions,.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:2vw}
 header{height:92px;border-bottom:1px solid #bbbcb2}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--red)}
 .logo{font-size:23px;letter-spacing:-1px;font-weight:bold;display:flex;align-items:center;gap:12px}
@@ -15,7 +15,7 @@ small,.label{font:12px/1.5 'Courier New',monospace;letter-spacing:.09em;text-tra
 h1,h2,h3,p{margin:0}h1{font-size:clamp(60px,6.8vw,102px);letter-spacing:-.077em;line-height:.98;margin:28px 0;font-weight:600}
 em{font:italic 1.11em/.8 Georgia,serif;letter-spacing:-.064em;color:var(--red)}p{max-width:48ch;color:#4c4d46}
 .intro{font-size:clamp(17px,1.4vw,21px);max-width:42ch}.actions{justify-content:flex-start;gap:26px;margin-top:32px}
-.under{border-bottom:1px solid;padding:3px 0}.art{width:109%;margin-left:-5%;display:block}
+.under{border-bottom:1px solid;padding:3px 0}
 section+section,footer{border-top:1px solid #aaa99f;padding:50px 0 68px}
 h2{font:normal clamp(38px,4vw,62px)/1.08 Georgia,serif;letter-spacing:-.05em}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:38px}
@@ -27,8 +27,40 @@ summary:after{float:right;content:'+'}details[open] summary:after{content:'−'}
 .row{display:grid;grid-template-columns:40px 1fr auto;align-items:baseline;border-top:1px solid #d7d6cc;padding:14px 0;gap:8px}
 .row span,.row small{color:var(--red)}.split{display:grid;grid-template-columns:40% 60%;gap:0}.split p{max-width:59ch;margin-bottom:20px;font-size:19px}
 footer{padding:26px 0;font-size:14px}
-@media(max-width:820px){.hero,.grid,.split{grid-template-columns:1fr}.art{width:min(100%,490px);margin:24px auto 0}h1{font-size:clamp(48px,11.7vw,85px)}header{height:auto;padding:20px 0;flex-wrap:wrap;gap:14px}.hero{padding:46px 0 20px}nav{gap:20px}.split h2{margin-bottom:24px}.intro{max-width:50ch}.actions{gap:20px}.sectionHead small{display:none}section+section{padding:36px 0}.grid{margin-top:25px}.split p{font-size:17px}}
+@media(max-width:820px){.hero,.grid,.split{grid-template-columns:1fr}h1{font-size:clamp(48px,11.7vw,85px)}header{height:auto;padding:20px 0;flex-wrap:wrap;gap:14px}.hero{padding:46px 0 20px}nav{gap:20px}.split h2{margin-bottom:24px}.intro{max-width:50ch}.actions{gap:20px}.sectionHead small{display:none}section+section{padding:36px 0}.grid{margin-top:25px}.split p{font-size:17px}}
 @media(max-width:600px){nav{order:3;width:100%;justify-content:space-between}.pill{padding:10px 15px;font-size:14px}.logo{font-size:20px;gap:7px}.label{font-size:10px}.actions{font-size:14px}.row{grid-template-columns:24px 1fr auto;font-size:15px}}
+
+body{--ink:#f4f5f6;--paper:#091322;--red:#ffc087;overflow-x:clip}
+header,footer,section+section,details,.row{border-color:#344155}
+header{height:84px}.logo svg path{fill:var(--red)}
+nav{gap:32px;color:#cbd5e3}
+.hero{min-height:min(740px,50vw);isolation:isolate;grid-template-columns:54% 46%}
+.hero>div:first-child{position:relative;z-index:1}
+#terrain{position:absolute;width:76%;height:100%;top:0;right:-6.8%;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(#000 73%,transparent 100%);mask-composite:intersect}
+.label,article small,.sectionHead small{color:var(--red)}
+h1{font-size:clamp(58px,6.8vw,102px);font-weight:600;letter-spacing:-.069em}
+em{font-size:1.14em}
+p{color:#b8c6da}.intro{max-width:38ch;text-wrap:pretty}
+.dark,.pill:hover{background:var(--red);border-color:var(--red);color:#0a1424;font-weight:600}
+.dark:hover{background:#ffe2bf;border-color:#ffe2bf}
+.pill{transition:background .2s,color .2s}
+#motion{position:absolute;bottom:24px;right:0;z-index:2;border:1px solid #66778e;background:#091322d9;color:#f0f5fa;border-radius:24px;padding:11px 15px;cursor:pointer;white-space:pre;font:12px Arial}
+#motion:hover{border-color:var(--red)}
+.grid{gap:20px}article{border:1px solid #35465f;background:linear-gradient(135deg,#14253d,#0e192b);padding:clamp(20px,2vw,32px);border-radius:18px;overflow:hidden;transition:transform .35s,border-color .35s;position:relative}
+article:hover{transform:translateY(-5px);border-color:#ffbf86}
+article a:after{content:'';position:absolute;inset:0}
+article svg{width:100%;height:auto;margin-bottom:22px}
+h2{font-family:Arial,sans-serif;font-weight:500}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+#experiment p:first-child{color:#f7dfc7}
+@media(max-width:1000px){.intro{max-width:32ch}.grid{gap:12px}article{padding:18px}}
+@media(max-width:820px){
+ header{height:auto}nav{gap:14px}.hero{display:flex;flex-direction:column;align-items:stretch;padding-bottom:0}
+ h1{font-size:clamp(47px,12vw,82px);margin:22px 0}.intro{max-width:45ch}
+ #terrain{position:relative;right:auto;width:113.6%;margin:24px -6.8% 0;height:auto;mask-image:linear-gradient(#000 72%,transparent);mask-composite:add}
+ #motion{bottom:12px}.grid{gap:24px}article{padding:25px}article svg{max-height:165px}
+}
+@media(prefers-reduced-motion:reduce){article,.pill{transition:none}article:hover{transform:none}}
 </style></head>
 <body id="top">
 <header><a href="#top" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#c83e20"/></svg>Anirudh Syal</a>
@@ -37,14 +69,24 @@ footer{padding:26px 0;font-size:14px}
 <main>
 <section class="hero"><div><div class="label">Founder &nbsp; / &nbsp; Engineer &nbsp; / &nbsp; Operator</div>
 <h1>I start where<br>most people<br><em>stop.</em></h1>
-<p class="intro">I’m Anirudh. I build AI systems for businesses and write about what happens after the demo, when real people start depending on them.</p>
+<p class="intro">I’m Anirudh Syal. I build businesses and AI systems, then document what happens after the demo, when people depend on them.</p>
 <div class="actions"><a class="pill dark" href="#work">Explore my work &nbsp; ↓</a><a class="under" href="#about">My journey ↘</a></div></div>
-<svg class="art" viewBox="0 0 600 510" aria-hidden="true" id="landscape"><circle cx="372" cy="167" r="129" fill="#eb512b"/></svg></section>
+<svg id="terrain" preserveAspectRatio="xMidYMid slice" viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<radialGradient id="sky"><stop stop-color="#ce8b53" stop-opacity=".53"/><stop offset=".52" stop-color="#36547c" stop-opacity=".38"/><stop offset="1" stop-color="#091322" stop-opacity="0"/></radialGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff3c9"/><stop offset="1" stop-color="#fb9550"/></linearGradient>
+<linearGradient id="ridge" gradientUnits="userSpaceOnUse" x1="0" x2="900"><stop stop-color="#244466"/><stop offset=".36" stop-color="#7fafd4"/><stop offset=".55" stop-color="#ffe3b4"/><stop offset=".74" stop-color="#e39a66"/><stop offset="1" stop-color="#4378aa"/></linearGradient>
+<linearGradient id="depth" gradientUnits="userSpaceOnUse" x2="0" y1="70" y2="600"><stop stop-color="#284469"/><stop offset=".75" stop-color="#0b1729"/><stop offset="1" stop-color="#091322"/></linearGradient>
+</defs>
+<ellipse cx="563" cy="208" rx="465" ry="363" fill="url(#sky)"/>
+<g stroke="#fcd5a4" stroke-opacity=".29" fill="none"><circle cx="563" cy="208" r="200"/><circle cx="563" cy="208" r="245" stroke-dasharray="1 7"/><path d="M563 12V540M245 208H868" stroke-dasharray="3 7"/></g>
+<circle cx="563" cy="208" r="167" fill="url(#sun)"/>
+<g id="mesh" stroke="url(#ridge)" fill="url(#depth)" stroke-linejoin="round"></g></svg><button id="motion" type="button">Ⅱ  Pause motion</button></section>
 <section id="work"><div class="sectionHead"><h2>Selected work</h2><small>01 — 03 &nbsp; / &nbsp; Field notes</small></div>
 <div class="grid">
-<article><small>01 / Enterprise AI</small><h3>What broke 242 times?</h3><p>For three months I logged every failure in an enterprise AI build. Explore the record, layer by layer, from orchestration to verification.</p><a class="under" href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/failure-map.html">Explore the failure map ↗</a></article>
-<article><small>02 / Location intelligence</small><h3>Where should the next store go?</h3><p>We started with about 5,800 store records. Of the 70 catchments worth a closer look, we already had a presence in roughly 60. That changed the question.</p><a class="under" href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/geo-zoom.html">Zoom into a catchment ↗</a></article>
-<article><small>03 / Agentic marketing</small><h3>Can an agent find my readers?</h3><p>This site is my first test. I want to see whether an agent can spot the questions people are asking and match them to something useful I’ve written.</p><a class="under" href="#experiment">Read the experiment plan ↓</a></article>
+<article><svg aria-hidden="true" viewBox="0 0 300 140" fill="none" stroke-width=".85"><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-48 150 69)" stroke="#82bbe9"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-43 150 69)" stroke="#82bbe9"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-38 150 69)" stroke="#82bbe9"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-33 150 69)" stroke="#82bbe9"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-28 150 69)" stroke="#82bbe9"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-23 150 69)" stroke="#82bbe9"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-18 150 69)" stroke="#82bbe9"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-13 150 69)" stroke="#82bbe9"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-8 150 69)" stroke="#82bbe9"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-3 150 69)" stroke="#82bbe9"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(2 150 69)" stroke="#ffb97b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(7 150 69)" stroke="#ffb97b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(12 150 69)" stroke="#ffb97b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(17 150 69)" stroke="#ffb97b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(22 150 69)" stroke="#ffb97b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(27 150 69)" stroke="#ffb97b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(32 150 69)" stroke="#ffb97b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(37 150 69)" stroke="#ffb97b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(42 150 69)" stroke="#ffb97b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(47 150 69)" stroke="#ffb97b"/></svg><small>01 / Enterprise AI</small><h3>What broke 242 times?</h3><p>For three months I logged every failure in an enterprise AI build. Explore the record, layer by layer, from orchestration to verification.</p><a class="under" href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/failure-map.html">Explore the failure map ↗</a></article>
+<article><svg aria-hidden="true" viewBox="0 0 300 140" fill="none" stroke-width=".85"><path d="M35 44l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#84b7dc"/><path d="M35 68l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#84b7dc"/><path d="M35 92l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#ffc38f"/><path d="M110 58V19M193 99V43" stroke="#ffd2a1" stroke-dasharray="3 2"/><circle cx="110" cy="19" r="5" fill="#ffc087"/><circle cx="193" cy="43" r="5" fill="#ffc087"/></svg><small>02 / Location intelligence</small><h3>Where should the next store go?</h3><p>We started with about 5,800 store records. Of the 70 catchments worth a closer look, we already had a presence in roughly 60. That changed the question.</p><a class="under" href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/geo-zoom.html">Zoom into a catchment ↗</a></article>
+<article><svg aria-hidden="true" viewBox="0 0 300 140" fill="none" stroke-width=".85"><path d="M0 30 C110 -80 190 240 300 102" stroke="#ffc087"/><path d="M0 33 C110 -70 190 229 300 99" stroke="#8fc6ed"/><path d="M0 36 C110 -60 190 218 300 96" stroke="#8fc6ed"/><path d="M0 39 C110 -50 190 207 300 93" stroke="#8fc6ed"/><path d="M0 42 C110 -40 190 196 300 90" stroke="#ffc087"/><path d="M0 45 C110 -30 190 185 300 87" stroke="#8fc6ed"/><path d="M0 48 C110 -20 190 174 300 84" stroke="#8fc6ed"/><path d="M0 51 C110 -10 190 163 300 81" stroke="#8fc6ed"/><path d="M0 54 C110 0 190 152 300 78" stroke="#ffc087"/><path d="M0 57 C110 10 190 141 300 75" stroke="#8fc6ed"/><path d="M0 60 C110 20 190 130 300 72" stroke="#8fc6ed"/><path d="M0 63 C110 30 190 119 300 69" stroke="#8fc6ed"/><path d="M0 66 C110 40 190 108 300 66" stroke="#ffc087"/><path d="M0 69 C110 50 190 97 300 63" stroke="#8fc6ed"/><path d="M0 72 C110 60 190 86 300 60" stroke="#8fc6ed"/><path d="M0 75 C110 70 190 75 300 57" stroke="#8fc6ed"/><path d="M0 78 C110 80 190 64 300 54" stroke="#ffc087"/><path d="M0 81 C110 90 190 53 300 51" stroke="#8fc6ed"/><path d="M0 84 C110 100 190 42 300 48" stroke="#8fc6ed"/><path d="M0 87 C110 110 190 31 300 45" stroke="#8fc6ed"/><path d="M0 90 C110 120 190 20 300 42" stroke="#ffc087"/><path d="M0 93 C110 130 190 9 300 39" stroke="#8fc6ed"/><path d="M0 96 C110 140 190 -2 300 36" stroke="#8fc6ed"/><path d="M0 99 C110 150 190 -13 300 33" stroke="#8fc6ed"/></svg><small>03 / Agentic marketing</small><h3>Can an agent find my readers?</h3><p>This site is my first test. I want to see whether an agent can spot the questions people are asking and match them to something useful I’ve written.</p><a class="under" href="#experiment">Read the experiment plan ↓</a></article>
 </div></section>
 <section id="library" class="split"><h2>Field notes</h2><div>
 <details id="writing"><summary>Writing <small>/ 22 articles</small></summary>
@@ -82,27 +124,64 @@ footer{padding:26px 0;font-size:14px}
 <section class="split" id="about"><h2>My journey</h2><div><p>I studied chemical engineering at IIT Kanpur, mechanical engineering at IFP School in France and business at ISB. I went on to co-found Gigforce, where we raised $8 million to build a platform for flexible work.</p><p>At SingleInterface, I work on how enterprise brands manage thousands of locations. That’s where questions about AI get concrete for me. How do we know a store pin is right? Who catches an error before it reaches a customer?</p><a href="https://www.linkedin.com/in/anirudhsyal" class="pill dark">Connect on LinkedIn ↗</a></div></section>
 </main><footer><span>© Anirudh Syal</span><a href="#top">Back to top ↑</a></footer>
 <script>
-// A seeded contour drawing keeps the ridges identical across visits.
-let seed=85;
-function random(){seed=seed*16807%2147483647;return seed/2147483647}
-function ridge(a,b,depth,scale){
- if(!depth)return [a];
- const mid=(a+b)/2+(random()-.5)*scale;
- return ridge(a,mid,depth-1,scale*.58).concat(ridge(mid,b,depth-1,scale*.58));
+// Sample the terrain once. Rotate and project each ridge in depth on every frame.
+const mesh=document.querySelector('#mesh');
+const {sin,cos,exp,hypot}=Math;
+function elevation(x,z){
+ const peak=(a,b,w,h)=>h*exp(-hypot(x-a,(z-b)*1.32)/w);
+ const rough=sin(x*.07+z*.036)*6+sin(x*.16-z*.073)*3+cos(x*.35+z*.07)*1.6;
+ const roll=sin(x*.024+z*.018)*16+cos(x*.01-z*.036)*17;
+ return peak(25,-42,119,260)+peak(-130,20,99,115)+peak(197,62,117,152)+peak(-269,106,92,94)+roll+rough;
 }
-let art='';
-for(let i=0;i<105;i++){
- const t=i/105;
- const points=[0,68,131,97,195,267,179,110,139,65,0].map((v,k)=>v*(1-t)+Math.sin(k*2+t*10)*Math.sin(k*Math.PI/10)*32);
- const y=350+t*126, w=575-135*t*t;
- let path='M'+(300-w/2)+' '+y;
- for(let j=0;j<10;j++){
- const line=ridge(points[j],points[j+1],5,25*(1-t)+2);
- line.forEach((v,k)=>{path+='L'+(300-w/2+w*(j+k/32)/10).toFixed(1)+' '+(y-v).toFixed(1)});
+const rows=Array.from({length:91},(_,i)=>{
+ const z=(i-45)*7;
+ const line=document.createElementNS(mesh.namespaceURI,'path');
+ line.setAttribute('stroke-width',i<26?'.7':'1.1');
+ line.setAttribute('stroke-opacity',String(.96-.72*Math.pow(i/90,4)));
+ mesh.append(line);
+ return {line,z,points:Array.from({length:201},(_,j)=>{const x=(j-100)*6;return [x,elevation(x,z)]})};
+});
+function draw(angle,tilt){
+ const c=cos(angle),s=sin(angle);
+ for(const {line,z,points} of rows){
+  let d='';
+  for(const [x,y] of points){
+   const depth=z*c+x*s, scale=1050/(1050-depth);
+   const px=490+(x*c-z*s)*scale;
+   const py=328+(depth*tilt+55-y)*scale;
+   d+=(d?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);
+  }
+  line.setAttribute('d',d+'V850H-550Z');
  }
- art+='<path d="'+path+'L'+(300+w/2)+' '+y+'V490H0Z" fill="#f8f6ee"/><path d="'+path+'" stroke="#20211e" fill="none" stroke-width="'+(t<.6?1.45:.95)+'"/>';
 }
-document.getElementById('landscape').insertAdjacentHTML('beforeend',art);
+const hero=document.querySelector('.hero'),toggle=document.querySelector('#motion');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let active=!reduced.matches,visible=true,frame,last=0,t=0,x=0,y=0,tx=0,ty=0;
+function tick(now){
+ if(now-last>=40){
+  t+=Math.min(60,now-last)/1000;last=now;
+  x+=(tx-x)*.095;y+=(ty-y)*.095;
+  draw(.095*sin(t*.4)+x*.105,.47+.024*cos(t*.48)+y*.045);
+ }
+ frame=requestAnimationFrame(tick);
+}
+function sync(){
+ cancelAnimationFrame(frame);
+ toggle.textContent=active?'Ⅱ  Pause motion':'▷  Play motion';
+ if(active&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
+}
+hero.addEventListener('pointermove',e=>{
+ if(!active||e.pointerType==='touch')return;
+ const box=hero.getBoundingClientRect();
+ tx=2*(e.clientX-box.left)/box.width-1;ty=2*(e.clientY-box.top)/box.height-1;
+});
+hero.onpointerleave=()=>{tx=ty=0};
+toggle.onclick=()=>{active=!active;sync()};
+reduced.onchange=()=>{active=!reduced.matches;sync()};
+document.addEventListener('visibilitychange',sync);
+draw(0,.47);sync();
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(hero);
+
 function openSection(){
  const panel=document.getElementById(location.hash.slice(1));
  if(panel?.tagName==='DETAILS'){panel.open=true;panel.scrollIntoView()}
