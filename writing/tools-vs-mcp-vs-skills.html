@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tools vs MCP vs skills: what each one is and when to use it | Anirudh Syal</title><meta name="description" content="Tools, MCP and skills are three different things. A plain guide: what each is, what it costs, how each fails, and why none of them is a guard.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/tools-vs-mcp-vs-skills.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="Tools vs MCP vs skills: what each one is and when to use it | Anirudh Syal"><meta property="og:description" content="Tools, MCP and skills are three different things. A plain guide: what each is, what it costs, how each fails, and why none of them is a guard."><meta property="og:url" content="https://anirudhsyal.dev/writing/tools-vs-mcp-vs-skills.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/tools-vs-mcp-vs-skills.html", "@type": "Article", "headline": "Tools, MCP and skills: three words for three different things", "description": "Tools, MCP and skills are three different things. A plain guide: what each is, what it costs, how each fails, and why none of them is a guard.", "datePublished": "2026-12-25", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Agent design", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Agent design</small></div>
+ <h1>Tools, MCP and skills: three words for three different things</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-25">25 December 2026</time><span>10 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>A tool is what the agent can do. MCP is how tools reach it. A skill is how it knows to do a job well.</li>
+<li>Tool descriptions sit in the model's working memory every turn. A skill costs one line until it is used.</li>
+<li>None of the three is a guard. A rule that must never break is code, at the point where tools are dispatched.</li>
+</ul>
+<p><strong>From theory to practice: the vocabulary, part five.</strong></p>
+<p><strong>The theory:</strong> "We built an MCP, so now our agent has skills."</p>
+<p><strong>The practice:</strong> that sentence uses three words and gets all three wrong. A tool is a hand. MCP is a plug. A skill is a manual. None of them is a guard.</p>
+<p>I hear these three used as one word in almost every meeting. It matters, because each one answers a different question, fails in a different way and costs something different. If you mix them up you build the wrong thing, and you will not know why your agent got worse when you gave it more.</p>
+<h2 id="1-a-tool-the-hand">1. A tool: the hand</h2>
+<p>A model, alone, can only produce text. It cannot read your order system or send a message.</p>
+<p>A tool changes that. A tool is a function you describe to the model with three things: a <strong>name</strong>, a <strong>description</strong> in plain words, and the <strong>inputs</strong> it takes. "Look up a store by its code. Input: the store code."</p>
+<p>Here is the part most people have backwards. <strong>The model never runs the tool.</strong> The model reads the descriptions, and when it decides one is needed, it writes a request: "call look-up-store with code 4471". Your own code receives that request, decides whether to allow it, runs the function, and hands the result back as text. Then the model carries on.</p>
+<p>So a tool is a contract with two sides. The model chooses. Your code executes. Every check that matters lives on your side of that line.</p>
+<p>What a tool costs: its description sits in the model's working memory on every turn, whether it is used or not.</p>
+<h2 id="2-mcp-the-plug">2. MCP: the plug</h2>
+<p>Now suppose you have forty tools, built by five teams, and three different agent products that should all use them. Without a standard, each product needs its own wiring for each tool. Fifteen integrations for five teams.</p>
+<p><strong>MCP, the Model Context Protocol, is the standard plug.</strong> A team wraps its system once as a <em>server</em>. Any agent product that speaks the protocol, the <em>host</em>, can connect and ask: what do you offer? The server answers with a list.</p>
+<p>Three kinds of thing can come through the plug, and the specification is careful about who controls each:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Comes through the plug</th>
+<th>What it is</th>
+<th>Who decides to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Actions the agent may take</td>
+<td>The model</td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>Data to read: files, records</td>
+<td>The application</td>
+</tr>
+<tr>
+<td><strong>Prompts</strong></td>
+<td>Ready-made requests</td>
+<td>The person</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read that table twice. MCP does not give an agent abilities. <strong>It delivers them.</strong> "We built an MCP" almost always means "we wrapped our existing API as a server". That is useful plumbing. It is not intelligence, and it is not a product.</p>
+<p>And a tool that arrives through MCP is still just a tool. Same contract. Same cost in working memory. Same need for a check on your side.</p>
+<h2 id="3-a-skill-the-manual">3. A skill: the manual</h2>
+<p>Give a capable new hire every system login on day one. They can do everything and know how to do nothing. What they lack is the house method: how we write a client report here, which checks we run before a release, what a good answer looks like.</p>
+<p><strong>A skill is that method, written down and packaged.</strong> In its open format it is a folder. At its centre is one instruction file with a <strong>name</strong> and a <strong>one-line description of when to use it</strong>. Around it, optionally: longer reference notes, templates, and small scripts.</p>
+<p>The clever part is how it loads. At the start, the agent sees only each skill's name and one-line description. When a task matches, it opens the full instructions. If those point to a reference file, it opens that only when needed. Three stages. The name for this is progressive disclosure, and it is the whole point: <strong>a hundred skills cost almost nothing until one is used.</strong></p>
+<p>Compare that with tools, whose full descriptions are always present.</p>
+<p>A skill does not add an ability. It adds judgement about using the abilities already there. It often says which tools to use, in what order, and what to check after.</p>
+<h2 id="side-by-side">Side by side</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Tool</th>
+<th>MCP</th>
+<th>Skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>A function the agent can ask for</td>
+<td>A standard connection</td>
+<td>Packaged instructions</td>
+</tr>
+<tr>
+<td>It answers</td>
+<td>What can it do?</td>
+<td>How do tools get here?</td>
+<td>How is this job done well?</td>
+</tr>
+<tr>
+<td>Made of</td>
+<td>Name, description, inputs, code</td>
+<td>A server and a client</td>
+<td>A folder: instruction file, notes, scripts</td>
+</tr>
+<tr>
+<td>Who writes it</td>
+<td>An engineer</td>
+<td>An engineer, once per system</td>
+<td>Whoever knows the job</td>
+</tr>
+<tr>
+<td>Cost when idle</td>
+<td>Its description, every turn</td>
+<td>Every tool it brings, every turn</td>
+<td>One line</td>
+</tr>
+<tr>
+<td>Fails by</td>
+<td>Wrong call, or a bad result</td>
+<td>Too many tools, or an untrusted server</td>
+<td>Stale or wrong advice, obeyed</td>
+</tr>
+<tr>
+<td>Is it a guard?</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="one-task-through-all-three">One task through all three</h2>
+<p>"Check why this branch's listing is wrong and draft the fix."</p>
+<ol>
+<li>The agent sees one line: <em>a skill for auditing a listing</em>. The task matches. It opens the instructions.</li>
+<li>The skill says: read the listing, read the brand's own record, compare six fields, and never propose a change without the source and its date.</li>
+<li>To read, it asks for a <strong>tool</strong>: fetch the listing.</li>
+<li>That tool lives in another team's system. It arrived through an <strong>MCP</strong> server.</li>
+<li>Your code checks the request is for this brand only, runs it, and returns the result.</li>
+<li>The agent compares, drafts the fix, and stops. The write waits for a person's yes.</li>
+</ol>
+<p>The skill supplied the method. The tool supplied the reach. MCP supplied the delivery. And step 5, the only thing standing between the agent and another brand's data, was none of the three. It was code.</p>
+<h2 id="what-my-own-build-taught-me">What my own build taught me</h2>
+<p><strong>Instructions are not guards.</strong> My failure record has a row for exactly this: rules the model was told to obey with no code behind them. One was a wall between tenants that broke where the model chose its wording from a tool's output. In the same row, invented vendor rules had been written into skill text in three places and taught to the agent as fact. A skill is obeyed. So a wrong skill is a confident, repeatable error.</p>
+<p><strong>A person's "no" has to be read by code.</strong> On 26 November someone said "do not post, draft only". A write was called anyway and proposed. Nothing was posted, but nothing had read their words before the call. The fix was a gate where tools are dispatched, not a firmer sentence in the instructions.</p>
+<p><strong>A tool's result can be destroyed on the way back.</strong> The same week, a one-record read was trimmed to nothing by a blunt size limit before the model saw it. The answer said "no address" while the card beside it showed one. The tool worked. The plumbing between tool and model did not.</p>
+<p><strong>A tool is not finished when it runs.</strong> A read tool shipped with no way to display its result, and a test stayed red for days. The rule now: each new tool lands with its view in the same change.</p>
+<p><strong>Test with the tools the real person has.</strong> On 20 December our own tester scored a build 9. An outside tester scored it 6. Ours had used an ability the real user does not have.</p>
+<p><strong>Documents alone do not hold.</strong> Of the rules in my record, 95 broke again after being written down. A skill is a better document: it is loaded at the right moment. It is still a document.</p>
+<h2 id="the-five-mistakes-i-hear-most">The five mistakes I hear most</h2>
+<ol>
+<li><strong>"We built an MCP."</strong> You built a server. What tools does it offer, and who checked them?</li>
+<li><strong>"MCP makes it secure."</strong> It is a transport. Anything a server returns is outside text, and should be treated as data, never as instruction.</li>
+<li><strong>"More tools, more capable."</strong> The opposite, past a point. Every description competes for attention.</li>
+<li><strong>"A skill is a kind of tool."</strong> A tool does. A skill advises. One is code, the other is text.</li>
+<li><strong>"We put the rule in the skill."</strong> Then it is a suggestion. A rule that must never break is code.</li>
+</ol>
+<h2 id="what-the-research-says">What the research says</h2>
+<p><strong>Tools.</strong> Interleaving reasoning with actions on the outside world, and reading the result before continuing, was set out in 2022 [1]. A year later a model was shown learning when to call a tool and how to use what comes back [2]. Every tool call is still that loop.</p>
+<p><strong>MCP.</strong> A 2025 study calls it "an emerging open standard" for communication and dynamic discovery between models and external tools, and lists sixteen threat scenarios across a server's life [3]. A standard plug is also a standard way in.</p>
+<p><strong>Too many tools.</strong> With a large set of tool descriptions loaded, a model picked the right tool 13.62% of the time. Shown only the relevant ones, 43.13%, with over half the prompt removed [4]. That is mistake 3, with a number.</p>
+<p><strong>Skills.</strong> An agent that stored what it learned as named, reusable routines and retrieved them later kept improving and carried its abilities to new tasks [5].</p>
+<p><strong>The warning.</strong> Text arriving through a tool or a document can carry instructions the model may follow [6]. Everything a tool returns is data, whatever plug it came through.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>For each thing you want the agent to do, ask which it is: reach, delivery or method.</li>
+<li>Write a tool when the agent needs to act on a system. Keep the list short.</li>
+<li>Use MCP when a tool must serve more than one agent or come from another team. Not before.</li>
+<li>Write a skill when you find yourself explaining the same method twice.</li>
+<li>Give every skill a one-line "when to use this" a stranger would understand.</li>
+<li>Review skills like policy. They will be followed.</li>
+<li>Put every must-never in code, at the point where tools are dispatched.</li>
+<li>Test with exactly the tools the real user has.</li>
+</ol>
+<p>Hands, plug, manual. And a lock that is none of the three.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Yao, S., Zhao, J., Yu, D., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv:2210.03629.</li>
+<li>Schick, T., Dwivedi-Yu, J., Dessì, R., et al. (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. arXiv:2302.04761.</li>
+<li>Hou, X., Zhao, Y., Wang, S., &amp; Wang, H. (2025). Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions. arXiv:2503.23278.</li>
+<li>Gan, T., &amp; Sun, Q. (2025). RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation. arXiv:2505.03275.</li>
+<li>Wang, G., Xie, Y., Jiang, Y., et al. (2023). Voyager: An Open-Ended Embodied Agent with Large Language Models. arXiv:2305.16291.</li>
+<li>Greshake, K., Abdelnabi, S., Mishra, S., et al. (2023). Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173.</li>
+<li>The Model Context Protocol specification (server primitives: prompts, resources, tools) and the Agent Skills open format (released December 2025). Checked against public sources on 25 December 2026.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 4 of 5 in the series: <strong>The vocabulary</strong>. Read next: 12, Agent protocols · 11, The layers of an agent build. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>A tool is what the agent can do. MCP is how tools reach it. A skill is how it knows to do a job well.</li>
+<li>Tool descriptions sit in the model's working memory every turn. A skill costs one line until it is used.</li>
+<li>None of the three is a guard. A rule that must never break is code, at the point where tools are dispatched.</li>
+</ol>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#1-a-tool-the-hand">1. A tool: the hand</a><a href="#2-mcp-the-plug">2. MCP: the plug</a><a href="#3-a-skill-the-manual">3. A skill: the manual</a><a href="#side-by-side">Side by side</a><a href="#one-task-through-all-three">One task through all three</a><a href="#what-my-own-build-taught-me">What my own build taught me</a><a href="#the-five-mistakes-i-hear-most">The five mistakes I hear most</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/agent-stack.html">Watch Tools, MCP and skills</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/agent-protocols-a2a-ucp-acp.html" class="row"><small>Read</small>A2A, UCP, ACP: a plain map for people who have been nodding along<span>8 min</span></a><a href="../writing/layers-of-an-agent-build.html" class="row"><small>Read</small>The seven layers of an agent build, and where mine actually broke<span>8 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/21-tools-mcp-skills/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

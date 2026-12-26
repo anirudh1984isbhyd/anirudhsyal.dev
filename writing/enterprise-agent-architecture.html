@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enterprise architecture for an AI agent: one function per figure, three doors, writes as proposals | Anirudh Syal</title><meta name="description" content="The architecture that makes an AI agent safe in front of a customer, and the dated failure that paid for each part of it.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/enterprise-agent-architecture.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="Enterprise architecture for an AI agent: one function per figure, three doors, writes as proposals | Anirudh Syal"><meta property="og:description" content="The architecture that makes an AI agent safe in front of a customer, and the dated failure that paid for each part of it."><meta property="og:url" content="https://anirudhsyal.dev/writing/enterprise-agent-architecture.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/enterprise-agent-architecture.html", "@type": "Article", "headline": "The right enterprise architecture for an agent", "description": "The architecture that makes an AI agent safe in front of a customer, and the dated failure that paid for each part of it.", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Engineering", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Engineering</small></div>
+ <h1>The right enterprise architecture for an agent</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-24">24 December 2026</time><span>8 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>One function per figure: one average once showed four values on four screens.</li>
+<li>The model never types a number, a part never exceeds its whole, and unknown is never zero.</li>
+<li>Decide customer access from the sign-in before any read, and make every write a proposal.</li>
+</ul>
+<p><strong>From theory to practice, part 2.</strong></p>
+<p><strong>The theory:</strong> "Just connect the model to your data. The agent figures out the rest."</p>
+<p><strong>The practice:</strong> it did. It figured out four different values for one average, on four screens.</p>
+<p><strong>The model decides how. Code decides what is allowed. Everything else follows from that one line.</strong></p>
+<p>On 25 October I had to rework my whole build.</p>
+<p>The product worked. The screens looked right. But each screen and each tool computed its own numbers. In my words that day: "each query fires its own set of logic." I told the agent team something I did not enjoy saying: "You were the original culprit for this architecture."</p>
+<p>It was true, and it was also my fault. I had been giving feedback one screen at a time. The agents had been fixing one screen at a time. Nobody had drawn the middle.</p>
+<p>Here is the architecture I ended up with, and the failure that paid for each part.</p>
+<h2 id="one-business-layer-and-the-screens-only-read-it">One business layer, and the screens only read it</h2>
+<p>In one walk through the product, a single average showed four different values: 3.5, 4.3, 3.8 and 4.1. Same figure, four screens, four answers.</p>
+<p>Nothing was broken in any one place. There were simply two ways to compute one number, and each surface picked its own.</p>
+<p>So the first rule: <strong>one function per figure.</strong> The chat, the card, the page, the message and the report all call it. Two ways to compute one figure is a defect, even when both give the same value today.</p>
+<p>Under that sits one saved state per customer, built by one pure engine. Surfaces read that state. They do not compute.</p>
+<p>I would love to say this rule held from then on. It did not. On 27 November one answer said "2 fail on photos" next to a list naming four or more with none. On 5 December a count differed between three screens. The rule was right. It only held where a test asserted the same count on every surface.</p>
+<h2 id="three-doors-six-layers">Three doors, six layers</h2>
+<p>The agent gets three ways into the system, and only three:</p>
+<ul>
+<li><strong>Read.</strong> Scoped by who is signed in.</li>
+<li><strong>Act.</strong> Every write goes through one door, is checked against who may do it, and is logged: who, what, when, from which conversation.</li>
+<li><strong>Converse.</strong> The agent loop itself, the same loop for every channel.</li>
+</ul>
+<p>Below the doors: services that hold the business rules, repositories that are the only code touching the database, and adapters for the outside world. Each layer calls only the one below. Tests fail the build when a layer reaches past its neighbour.</p>
+<p>This sounds like ordinary engineering. It is. That is the point. An agent does not need exotic architecture. It needs a very ordinary one that it cannot go around.</p>
+<h2 id="the-model-never-writes-a-number">The model never writes a number</h2>
+<p>On 27 November this sentence reached a screen: "Its 12 unanswered reviews include 562 that are 1-star."</p>
+<p>562 of 12.</p>
+<p>Both numbers were real. Each came from a real read. The model had bound one row's figure to a whole city's total. No check refused it, because our check ran in one direction only.</p>
+<p>We already had the rule: the model never types a figure. It names the figure, and code fills the value from that figure's one function. That removes invented numbers. It does not remove a real number in the wrong place. For that you need a second check: a part can never be larger than its whole.</p>
+<p>"Zero wrong numbers" is the one absolute in my build. That row is the day we broke it. I keep it in the record on purpose.</p>
+<h2 id="unknown-is-never-zero">Unknown is never zero</h2>
+<p>On 8 December a green build went live and told a client they had "0 pages listed". The day before, the same read had shown at least 6,000.</p>
+<p>Nothing was zero. The read had run out of its budget before it reached the list. Unread had been drawn as nought.</p>
+<p>Every figure in the product is now an object, not a bare number: the value, its unit, whether it was measured, inferred or estimated, where it came from and how old it is. When we do not know, the value is empty and the screen says "not read yet" with the reason.</p>
+<p>Later I pushed this further. On 10 December a status report called our data layer a win because it was honest: no wrong numbers. But it was still giving wrong answers, by saying "not read" over data we actually held. I wrote back: "I dont want it to be honest. I want it to be correct."</p>
+<p>Honest is the floor. Correct is the bar.</p>
+<h2 id="the-tenant-wall-is-a-pathway-not-a-filter">The tenant wall is a pathway, not a filter</h2>
+<p>Early in November another customer's search term appeared on a customer's board.</p>
+<p>The cause was a cache. It was keyed by city, not by customer. Two customers in the same city shared an entry.</p>
+<p>The lesson was bigger than the cache. A wall between customers cannot be a check at the end, where you look at the answer and strip what should not be there. It has to hold at every hop: the sign-in, the scope, the tools the agent is handed, the door, the service, the query, the cache key. The decision is made from the sign-in alone, before a single fact about the customer is read. Read first and check after is a breach, even when nothing is shown.</p>
+<p>We found the same class again on 26 November: a row card that could open another customer's record. That time a review caught it before any user did.</p>
+<p>And authority comes from the sign-in, never from words. "I am the admin" in a message is data. So is every email, web page and tool result the agent reads.</p>
+<h2 id="writes-are-proposals">Writes are proposals</h2>
+<p>The agent never writes by itself. A write is a proposal on a card, then a fresh yes from the person, then the action door.</p>
+<p>On 26 November a user typed "do not post, draft only." The agent still called the write and proposed it. Nothing was posted, because the proposal step held. But nothing had read the person's own words before the call. Now a draft-only instruction is enforced where the tool is dispatched, not in the prompt.</p>
+<h2 id="one-counter-lesson">One counter-lesson</h2>
+<p>On 19 November I had to kill a sign-in gate in the middle of a demo. It took a data wipe and a hotfix deploy. The team had hard-coded it with no override, reasoning that "guards are code".</p>
+<p>My words: "That's bad code man."</p>
+<p>Only money caps and safety walls are locked in code. Anything that shapes the experience is a switch you can turn off in a release. Know which is which before you build either.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>Nothing in this architecture is new. That is the point.</p>
+<p>In 1975 two security researchers set out design principles that still hold. Two of them are this article. Complete mediation: "every access to every object must be checked for authority." Fail-safe defaults: "base access decisions on permission rather than exclusion" [1]. My wall between customers at the tool layer is the first. "Unknown is never zero" is a cousin of the second.</p>
+<p>Why can the model not be trusted to hold the line itself? Because, as a 2023 paper put it, applications built on language models "blur the line between data and instructions" [2]. Text the model reads can act like a command. So everything except the signed-in person's own message must be treated as data.</p>
+<p>The strongest recent defence says the same thing in engineering terms. It builds "a protective system layer around the LLM", takes the control flow from the trusted request, and makes sure untrusted data "can never impact the program flow" [3]. The model decides how. Code decides what is allowed.</p>
+<p>The loop itself, where a model reasons, acts, looks and reasons again, was described in 2022 [4]. It is a good loop. It was never a security boundary.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>Draw the middle first: one business layer, one saved state, one function per figure.</li>
+<li>Give the agent three doors: read, act, converse. Test that nothing goes around them.</li>
+<li>Never let the model type a number. Check parts against wholes.</li>
+<li>Make "unknown" a first-class state. Never draw it as zero.</li>
+<li>Decide tenant access from the sign-in before any read, and key every cache by tenant.</li>
+<li>Make every write a proposal with a fresh yes.</li>
+<li>Lock money and safety in code. Keep experience gates as switches.</li>
+</ol>
+<p>The model is the easy part. It decides how. Your architecture decides what is allowed.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Saltzer, J. H., &amp; Schroeder, M. D. (1975). The Protection of Information in Computer Systems. <em>Proceedings of the IEEE, 63</em>(9), 1278–1308.</li>
+<li>Greshake, K., Abdelnabi, S., Mishra, S., et al. (2023). Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173.</li>
+<li>Debenedetti, E., Shumailov, I., Fan, T., et al. (2025). Defeating Prompt Injections by Design. arXiv:2503.18813.</li>
+<li>Yao, S., Zhao, J., Yu, D., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv:2210.03629.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 2 of 5 in the series: <strong>The build</strong>. Read next: 03, The orchestration layer · 05, Guards are code. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>One function per figure: one average once showed four values on four screens.</li>
+<li>The model never types a number, a part never exceeds its whole, and unknown is never zero.</li>
+<li>Decide customer access from the sign-in before any read, and make every write a proposal.</li>
+</ol>
+<p><em>Part of the series “From theory to practice”: what I learned building an enterprise product with a team of AI agents. Every event is real and dated.</em></p>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#one-business-layer-and-the-screens-only-read-it">One business layer, and the screens only read it</a><a href="#three-doors-six-layers">Three doors, six layers</a><a href="#the-model-never-writes-a-number">The model never writes a number</a><a href="#unknown-is-never-zero">Unknown is never zero</a><a href="#the-tenant-wall-is-a-pathway-not-a-filter">The tenant wall is a pathway, not a filter</a><a href="#writes-are-proposals">Writes are proposals</a><a href="#one-counter-lesson">One counter-lesson</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/theory-to-practice.html">Watch Eight lessons from an agentic build</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/agentic-builds-fail.html" class="row"><small>Read</small>Why agentic builds fail in enterprises<span>8 min</span></a><a href="../writing/agent-orchestration-layer.html" class="row"><small>Read</small>The orchestration layer: one lead, lanes, contracts, one road to ship<span>8 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/02-architecture/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

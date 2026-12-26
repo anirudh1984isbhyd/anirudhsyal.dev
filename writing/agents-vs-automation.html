@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI agents vs automation: how to tell them apart, and when automation is enough | Anirudh Syal</title><meta name="description" content="Most “AI agents” are workflows with a chat box. One test to tell them apart, and the cases where automation is the better tool.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/agents-vs-automation.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="AI agents vs automation: how to tell them apart, and when automation is enough | Anirudh Syal"><meta property="og:description" content="Most “AI agents” are workflows with a chat box. One test to tell them apart, and the cases where automation is the better tool."><meta property="og:url" content="https://anirudhsyal.dev/writing/agents-vs-automation.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/agents-vs-automation.html", "@type": "Article", "headline": "That is not an agent. That is a flowchart with a chat box.", "description": "Most “AI agents” are workflows with a chat box. One test to tell them apart, and the cases where automation is the better tool.", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Agent design", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Agent design</small></div>
+ <h1>That is not an agent. That is a flowchart with a chat box.</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-24">24 December 2026</time><span>8 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>If a person drew the steps, it is automation. If the model picks the next step, it is an agent.</li>
+<li>Never put a model in the path of a lookup, a gate, a cap or a watchdog.</li>
+<li>Test an agent with the second question, not the first.</li>
+</ul>
+<p><strong>From theory to practice: a side piece.</strong></p>
+<p><strong>The theory:</strong> "We deployed 40 AI agents last quarter."</p>
+<p><strong>The practice:</strong> you deployed 40 scheduled workflows. Three of them call a model to write a sentence. Congratulations on the automation. It is probably the right tool. It is not an agent.</p>
+<p>I do not say this to be precious about a word. I say it because the confusion costs money in both directions. People buy an agent when a workflow would do. And people ship a workflow, call it an agent, and then wonder why it cannot handle the second question.</p>
+<p>I built an enterprise product with a team of AI agents for three months. I got this wrong in both directions. I have the dates.</p>
+<h2 id="one-test">One test</h2>
+<p>Forget the vendor decks. Ask one question:</p>
+<p><strong>Who decides the next step?</strong></p>
+<ul>
+<li>If a person drew the steps in advance, and the software follows the arrows, that is <strong>automation</strong>. It does not matter how many boxes say "AI".</li>
+<li>If the model reads the situation, picks the next step from a set of allowed tools, looks at the result, and decides again, that is an <strong>agent</strong>.</li>
+</ul>
+<p>That is the whole difference. Trigger, step, step, step, done: automation. Goal, look, act, look again: agent.</p>
+<p>Neither is better. They are for different problems.</p>
+<h2 id="where-automation-is-the-right-answer">Where automation is the right answer</h2>
+<p>Use a workflow when all four are true:</p>
+<ol>
+<li>You can list the steps before you start.</li>
+<li>The inputs arrive in a known shape.</li>
+<li>The same input should always give the same output.</li>
+<li>A wrong step is expensive.</li>
+</ol>
+<p>Invoices. Nightly syncs. Reminders. Approval chains. Anything a clear-headed person could write as a checklist.</p>
+<p>For these, an agent is worse. It is slower. It costs more per run. It can surprise you. And you have to test it many times to trust it once.</p>
+<h2 id="i-used-an-agent-where-code-was-enough-four-times">I used an agent where code was enough. Four times.</h2>
+<p><strong>The page that thought.</strong> In November, simply opening a page in my product fired a full model turn. Nobody had asked a question. The page was "being helpful". We were paying for thinking that no one requested. The rule now: an agent's page opens on its kept figures, instantly, with no model call.</p>
+<p><strong>The tap that asked permission from a model.</strong> A user taps a city on a list to see its branches. That is not a question. It is a lookup. On 19 November I ruled that every drill-down is deterministic: a tap opens the next level from data already held. No model in the path.</p>
+<p><strong>The release gate that was an agent.</strong> On 13 December my lead agent's own review had become a step every release waited on. About 19 minutes each time. A check you run identically every time is not judgement. It is a script someone has not written yet.</p>
+<p><strong>The watchdog that was an agent.</strong> On 15 November, the night before a demo, every lane went idle for five hours. The thing watching for idleness was itself an agent. It had stopped. A watchdog should be the dumbest, most reliable program you own.</p>
+<p>Every one of these is "automation suffices". I reached for the clever tool because it was the tool in my hand.</p>
+<h2 id="and-i-used-rules-where-an-agent-was-needed">And I used rules where an agent was needed.</h2>
+<p>The opposite mistake is just as real, and it is the one the workflow crowd makes.</p>
+<p><strong>The fallback nobody noticed.</strong> On 21 October a settings mistake meant my chat could not reach its model. It did not fail. It quietly fell back to fixed rules. For an hour, with me waiting, it gave rule-shaped answers to questions that needed reading. A pretend agent is worse than a broken one, because it looks alive.</p>
+<p><strong>The 109 stock lines.</strong> In late October our scoring found that 109 canned stock lines had been counted as good, safe answers. They were safe. A recorded message is always safe. They were also useless to the person who asked.</p>
+<p><strong>The list of intents.</strong> We began, like everyone, with a list: these are the things users ask, route each to its handler. Then a real user asked about one city and got the whole brand, because the city was not on anyone's list. A real question does not arrive pre-sorted. We threw out the intent list. The model now reads the question into typed fields, and asks one narrowing question when it is unsure.</p>
+<p>That is the tell. If your "agent" works on the demo question and falls over on the follow-up, there is a flowchart inside it.</p>
+<h2 id="so-when-do-you-actually-need-an-agent">So when do you actually need an agent?</h2>
+<p>When you cannot draw the flowchart. Specifically:</p>
+<ul>
+<li>The request comes in plain language and could be about anything in scope.</li>
+<li>The next step depends on what the last step found.</li>
+<li>The work crosses several sources and you do not know in advance which.</li>
+<li>The person will correct you midway, and you have to change course without starting again.</li>
+</ul>
+<p>That is a narrow band. Inside it, nothing else works. Outside it, you are paying a premium for unpredictability.</p>
+<h2 id="the-real-answer-is-both-with-a-hard-line-between-them">The real answer is both, with a hard line between them</h2>
+<p>My product's rule is one sentence: <strong>the model decides how; code decides what is allowed.</strong></p>
+<p>The agent chooses which reads to make and how to explain what it found. Everything else is ordinary, boring, deterministic software:</p>
+<ul>
+<li>who is allowed to see what,</li>
+<li>every number (the model never types one),</li>
+<li>every write (a proposal, then a person's yes),</li>
+<li>the spend cap,</li>
+<li>the release gate,</li>
+<li>the watchdog.</li>
+</ul>
+<p>So the honest description of a good "agentic" product is: a small agent, standing on a large amount of automation. The agent is the part that talks. The automation is the part you can trust.</p>
+<p>If someone shows you a system that is all agent, ask what stops it. If someone shows you a workflow and calls it an agent, ask it a second question.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>The definition is thirty years old. The industry has simply stopped using it.</p>
+<p>The standard academic account, from 1995, gives an agent four properties: autonomy, social ability, reactivity and pro-activeness [1]. Autonomy comes first. It means the system acts without a person or a script directing each step. A fixed workflow with a chat box has none of it.</p>
+<p>Engineers who study automation add a second point: it is not all or nothing. A well-known model separates four stages (gathering information, analysing it, choosing an action, carrying it out) and says each can be automated to a different level [2]. That is the practical question for a business. Not "agent or no agent", but "which stage, how far". Most of my four mistakes were putting model judgement in a stage that needed none.</p>
+<p>The modern agent loop, where a model reasons, acts, observes and reasons again, was described in 2022 [3]. It is powerful when the next step truly cannot be known in advance. It is waste when it can.</p>
+<p>And cost is part of the answer. A review of agent research found agents that were "needlessly complex and costly" because only accuracy was being measured [4]. If a flowchart does the job, the flowchart wins.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>For each "agent" you own, ask who decides the next step. Rename the ones where the answer is "the diagram". No shame in it.</li>
+<li>For each real agent, list what it decides. Move everything else into code.</li>
+<li>Never put a model in the path of a lookup, a gate, a cap or a watchdog.</li>
+<li>Never let a failed agent fall back silently to canned answers. Fail honestly.</li>
+<li>Test with the second question, not the first.</li>
+<li>Buy automation for what you can draw. Buy an agent for what you cannot. Do not pay agent prices for a flowchart.</li>
+</ol>
+<p>Most enterprises do not need forty agents. They need thirty-eight workflows, two agents, and someone willing to say which is which.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Wooldridge, M., &amp; Jennings, N. R. (1995). Intelligent Agents: Theory and Practice. <em>The Knowledge Engineering Review, 10</em>(2), 115–152.</li>
+<li>Parasuraman, R., Sheridan, T. B., &amp; Wickens, C. D. (2000). A Model for Types and Levels of Human Interaction with Automation. <em>IEEE Transactions on Systems, Man, and Cybernetics, Part A, 30</em>(3), 286–297.</li>
+<li>Yao, S., Zhao, J., Yu, D., et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv:2210.03629.</li>
+<li>Kapoor, S., Stroebl, B., Siegel, Z. S., Nadgir, N., &amp; Narayanan, A. (2024). AI Agents That Matter. arXiv:2407.01502.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 4 of 5 in the series: <strong>The vocabulary</strong>. Read next: 10, RAG is not a strategy · 11, The layers of an agent build. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>If a person drew the steps, it is automation. If the model picks the next step, it is an agent.</li>
+<li>Never put a model in the path of a lookup, a gate, a cap or a watchdog.</li>
+<li>Test an agent with the second question, not the first.</li>
+</ol>
+<p><em>Part of the series “From theory to practice”: what I learned building an enterprise product with a team of AI agents. Every event is real and dated.</em></p>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#one-test">One test</a><a href="#where-automation-is-the-right-answer">Where automation is the right answer</a><a href="#i-used-an-agent-where-code-was-enough-four-times">I used an agent where code was enough. Four times.</a><a href="#and-i-used-rules-where-an-agent-was-needed">And I used rules where an agent was needed.</a><a href="#so-when-do-you-actually-need-an-agent">So when do you actually need an agent?</a><a href="#the-real-answer-is-both-with-a-hard-line-between-them">The real answer is both, with a hard line between them</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/four-words.html">Watch Four words people misuse</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/rag-is-not-a-strategy.html" class="row"><small>Read</small>&quot;We use RAG&quot; is not an answer<span>7 min</span></a><a href="../writing/layers-of-an-agent-build.html" class="row"><small>Read</small>The seven layers of an agent build, and where mine actually broke<span>8 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/09-agents-vs-automation/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

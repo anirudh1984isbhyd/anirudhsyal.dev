@@ -1,0 +1,172 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Store location strategy by category: repeat visit versus one big purchase | Anirudh Syal</title><meta name="description" content="Where to open the next store depends on how customers buy. Tyres, jewellery, cars, electronics, furniture, eyewear and beauty, compared.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/store-location-strategy-by-category.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="Store location strategy by category: repeat visit versus one big purchase | Anirudh Syal"><meta property="og:description" content="Where to open the next store depends on how customers buy. Tyres, jewellery, cars, electronics, furniture, eyewear and beauty, compared."><meta property="og:url" content="https://anirudhsyal.dev/writing/store-location-strategy-by-category.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/store-location-strategy-by-category.html", "@type": "Article", "headline": "The next store is a different question for a tyre shop and a jeweller", "description": "Where to open the next store depends on how customers buy. Tyres, jewellery, cars, electronics, furniture, eyewear and beauty, compared.", "datePublished": "2026-12-25", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Location intelligence", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Location intelligence</small></div>
+ <h1>The next store is a different question for a tyre shop and a jeweller</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-25">25 December 2026</time><span>8 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>Where to open depends first on how the customer buys: often and nearby, or rarely and after a long search.</li>
+<li>Repeat-visit categories need many small doors and fear their own overlap. Big-purchase categories need few stores on the street where people compare.</li>
+<li>Catchment size, demand signal, what a rival means and the proof window all change with the category.</li>
+</ul>
+<p><strong>From theory to practice: the geospatial layer, part seven.</strong></p>
+<p><strong>The theory:</strong> "Our location model works for any retail category."</p>
+<p><strong>The practice:</strong> a face cream is bought twelve times a year, five minutes from home. A wedding set is bought once, after visiting six showrooms across the city. One model for both is wrong twice.</p>
+<p>Every location supplier will tell you their score is category-neutral. That is the problem with it. Where you should open depends on one thing before any map is drawn: <strong>how your customer buys.</strong> Often and nearby, or rarely and after a long search.</p>
+<h2 id="the-question-that-comes-first">The question that comes first</h2>
+<p>Ask two things about your category.</p>
+<p><strong>How often does the same person come back?</strong> Monthly, yearly, or once in a decade.</p>
+<p><strong>How large is the decision?</strong> A small habit, or something the family discusses for weeks.</p>
+<p>Those two answers set almost everything else: how far people will travel, how many stores you need, whether a rival next door helps or hurts, and how long you must wait to know if a new store worked.</p>
+<h2 id="three-patterns">Three patterns</h2>
+<h3 id="1-the-repeat-visit-convenience-wins">1. The repeat visit: convenience wins</h3>
+<p>Small or medium purchase, bought often. Nobody compares six shops for it. They go to the nearest one they trust.</p>
+<ul>
+<li><strong>Catchment:</strong> small. A short walk or a few minutes' drive.</li>
+<li><strong>Network:</strong> many small doors.</li>
+<li><strong>A rival next door:</strong> takes your customers.</li>
+<li><strong>The main risk:</strong> your own stores eating each other.</li>
+<li><strong>Proof arrives:</strong> fast. A month tells you a lot.</li>
+</ul>
+<h3 id="2-the-one-big-purchase-the-destination-wins">2. The one big purchase: the destination wins</h3>
+<p>Large, rare and planned. People research for weeks, travel across the city and compare several sellers in one trip.</p>
+<ul>
+<li><strong>Catchment:</strong> wide. Forty minutes is normal.</li>
+<li><strong>Network:</strong> few, larger, better stores.</li>
+<li><strong>A rival next door:</strong> often helps. People go where they can compare.</li>
+<li><strong>The main risk:</strong> the wrong street. Being absent from the place people go to choose.</li>
+<li><strong>Proof arrives:</strong> slowly. One store may need a full season.</li>
+</ul>
+<h3 id="3-both-at-once-score-twice">3. Both at once: score twice</h3>
+<p>A large purchase followed by years of small visits. The sale and the service have different catchments. This is the two-lens map from earlier in this series.</p>
+<h2 id="category-by-category">Category by category</h2>
+<p>Network sizes below are typical bands, given for scale. They are illustrative, not anyone's count.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>How people buy</th>
+<th>How far they go</th>
+<th>Typical network</th>
+<th>What "next store" really asks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tyre shop</strong></td>
+<td>Every few years, often urgent, then service visits</td>
+<td>Short. The trusted shop nearby</td>
+<td>A few thousand dealer shops</td>
+<td>Is there a door we trust within a short drive of where the vehicles are?</td>
+</tr>
+<tr>
+<td><strong>Jewellery showroom</strong></td>
+<td>Rarely, very large, around weddings and festivals</td>
+<td>Across the city, several shops in one day</td>
+<td>A few hundred showrooms</td>
+<td>Are we on the street where families come to compare?</td>
+</tr>
+<tr>
+<td><strong>Car dealership</strong></td>
+<td>One very large purchase, then service several times a year</td>
+<td>Far for the sale, near for the service</td>
+<td>Several hundred showrooms, more service points</td>
+<td>Two questions: where to sell, and where to serve</td>
+</tr>
+<tr>
+<td><strong>Two-wheeler or electric scooter</strong></td>
+<td>A household's first big purchase, then regular service</td>
+<td>Moderate. Smaller towns matter</td>
+<td>A thousand or more dealers</td>
+<td>Which towns have the buyers and no dealer within reach?</td>
+</tr>
+<tr>
+<td><strong>Mobile and electronics store</strong></td>
+<td>Every two to three years, researched on the phone first</td>
+<td>Moderate. A mall or a main street</td>
+<td>One to two thousand brand stores, among tens of thousands of multi-brand counters</td>
+<td>Do we need another store, or stores that can be found?</td>
+</tr>
+<tr>
+<td><strong>Furniture, mattress or kitchen studio</strong></td>
+<td>Rare, large, the whole family decides</td>
+<td>Far. A planned trip</td>
+<td>Dozens to a few hundred large stores</td>
+<td>Where is new housing being occupied?</td>
+</tr>
+<tr>
+<td><strong>Eyewear</strong></td>
+<td>Every year or two, and it needs a test in person</td>
+<td>Short</td>
+<td>One to two thousand stores</td>
+<td>Where are the people who need a test and have no one near?</td>
+</tr>
+<tr>
+<td><strong>Beauty store or counter</strong></td>
+<td>Monthly, small, a habit</td>
+<td>Very short. On the daily route</td>
+<td>Hundreds of stores, thousands of counters</td>
+<td>Is there a door on the path people already walk?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Beauty is not a high-value purchase. I include it because it sits at the opposite end from jewellery, and the contrast is the lesson.</p>
+<h2 id="how-the-method-changes">How the method changes</h2>
+<p>The seven steps from the last piece stay the same. Four settings inside them move.</p>
+<p><strong>The size of the catchment.</strong> A hexagon a few kilometres wide is right for a tyre shop or an electronics store. For jewellery or furniture it is too small: the real catchment is a slice of the city. For beauty it may be too large.</p>
+<p><strong>The demand signal.</strong> For repeat categories, read frequency: searches for "near me", calls, direction requests, footfall. For the big purchase, read capacity and intent: affluence, new homes, vehicle registrations, the wedding calendar. A jeweller with few reviews is not a weak store. It has few, large customers.</p>
+<p><strong>What a rival means.</strong> In the tyre study behind this series, presence was scored as our share of all tyre shops in the catchment, and a high rival share was a gap to close. For jewellery I would read the same number the other way. A street full of jewellers is where the buyers are. Not being there is the gap.</p>
+<p><strong>The proof window.</strong> I said to read every opening at day 30 and day 90. That holds for the repeat visit. A furniture studio or a jewellery showroom has not been tested until it has lived through its season. Judge it at 90 days and you will close a store that was about to work.</p>
+<h2 id="two-cases-i-can-stand-behind">Two cases I can stand behind</h2>
+<p><strong>A tyre brand.</strong> About 5,800 tyre shops mapped, its own and rivals', in about 1,300 catchments. About 70 deserved money, and about 60 of those were places the brand had already entered. That is what the repeat pattern predicts: the gain is in thickening a thin network, not in new territory.</p>
+<p><strong>A mobile and electronics brand.</strong> About 1,600 stores. About 350 of them sat within a kilometre of a sister store. Its rival's stores carried about fifteen times the reviews. That is the middle of the range: a considered purchase, chosen on the phone. The answer was less "open more" and more "be found, and stop competing with yourself".</p>
+<p>For the other six rows I have no study to show you here. They are my reading of how those categories buy. Treat them as questions to test, not findings.</p>
+<h2 id="where-this-goes-wrong">Where this goes wrong</h2>
+<ul>
+<li><strong>Copying a model across categories.</strong> A score tuned on tyre shops will tell a jeweller to avoid the jewellery street.</li>
+<li><strong>Judging a destination store on footfall.</strong> Few visitors, large tickets. Count enquiries and conversions, not people walking past.</li>
+<li><strong>Reading service visits as sales demand.</strong> A busy service bay does not mean a second showroom.</li>
+<li><strong>One proof window for everything.</strong></li>
+<li><strong>Forgetting that some categories are both.</strong> A car dealer who plans only for the sale builds service bays in the wrong place.</li>
+</ul>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>The split between the repeat visit and the big purchase is one of the oldest ideas in marketing.</p>
+<p>Goods have been classed by how people shop for them since the 1920s: convenience goods bought often with little effort, shopping goods compared across sellers, and specialty goods a buyer will travel for. A 1963 paper tied that classification to retail strategy: the kind of good decides the kind of store and where it should sit [1].</p>
+<p>Why does a rival next door help a jeweller? Because sellers of goods that people compare are drawn to the same place. The 1929 result on why competitors cluster describes exactly this [2]. A jewellery street is that result built in brick.</p>
+<p>Why does the catchment change? In the standard trading-area model, a shopper's pull toward a store falls with travel time, and how fast it falls depends on the kind of trip [3]. People will not drive forty minutes for a face cream. They will for a sofa.</p>
+<p>And the repeat-visit risk is measured. A study of a chain's expansion found new outlets take sales from sister outlets nearby, more so the closer they are [4]. The more often a customer visits and the shorter the trip, the more that matters.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>Write down how often your customer returns and how large the decision is.</li>
+<li>Put your category in one of the three patterns. If it is the third, score twice.</li>
+<li>Set the catchment size from the real journey, not from the software's default.</li>
+<li>Choose the demand signal that fits: frequency for repeat, capacity and intent for the big purchase.</li>
+<li>Decide in advance whether a rival next door is a threat or a signal.</li>
+<li>Set the proof window to one full buying cycle.</li>
+<li>Ask your supplier which category their score was tuned on.</li>
+</ol>
+<p>The map is the same country. The question on it is yours.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Bucklin, L. P. (1963). Retail Strategy and the Classification of Consumer Goods. <em>Journal of Marketing, 27</em>(1), 50–55.</li>
+<li>Hotelling, H. (1929). Stability in Competition. <em>The Economic Journal, 39</em>(153), 41–57.</li>
+<li>Huff, D. L. (1964). Defining and Estimating a Trading Area. <em>Journal of Marketing, 28</em>(3), 34–38.</li>
+<li>Pancras, J., Sriram, S., &amp; Kumar, V. (2012). Empirical Investigation of Retail Expansion and Cannibalization in a Dynamic Environment. <em>Management Science, 58</em>(11), 2001–2018.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 5 of 5 in the series: <strong>Applications</strong>. Read next: 20, Where to open the next store · 18, Two questions, one map. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>Where to open depends first on how the customer buys: often and nearby, or rarely and after a long search.</li>
+<li>Repeat-visit categories need many small doors and fear their own overlap. Big-purchase categories need few stores on the street where people compare.</li>
+<li>Catchment size, demand signal, what a rival means and the proof window all change with the category.</li>
+</ol>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#the-question-that-comes-first">The question that comes first</a><a href="#three-patterns">Three patterns</a><a href="#category-by-category">Category by category</a><a href="#how-the-method-changes">How the method changes</a><a href="#two-cases-i-can-stand-behind">Two cases I can stand behind</a><a href="#where-this-goes-wrong">Where this goes wrong</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/geo-decisions.html">Watch Six decisions a map should make</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/where-to-open-the-next-store.html" class="row"><small>Read</small>Where do we open the next store? The whole answer, end to end<span>8 min</span></a><a href="../writing/is-the-store-location-pin-true.html" class="row"><small>Read</small>Before you score a single market: is the pin even true?<span>7 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/22-next-store-by-category/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

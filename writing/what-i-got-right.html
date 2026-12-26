@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What went right in an AI agent build: the second look | Anirudh Syal</title><meta name="description" content="Of 242 logged failures, 16 were caught before they cost anything. Each was caught by a second, independent check that read evidence.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/what-i-got-right.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="What went right in an AI agent build: the second look | Anirudh Syal"><meta property="og:description" content="Of 242 logged failures, 16 were caught before they cost anything. Each was caught by a second, independent check that read evidence."><meta property="og:url" content="https://anirudhsyal.dev/writing/what-i-got-right.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/what-i-got-right.html", "@type": "Article", "headline": "What I got right", "description": "Of 242 logged failures, 16 were caught before they cost anything. Each was caught by a second, independent check that read evidence.", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Engineering", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Engineering</small></div>
+ <h1>What I got right</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-24">24 December 2026</time><span>8 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>Separate the builder from the judge.</li>
+<li>Make the judge read counts and failure text, never a label.</li>
+<li>Run every agent test several times and report a rate.</li>
+</ul>
+<p><strong>From theory to practice, part 6.</strong></p>
+<p><strong>The theory:</strong> "Our agents shipped it in a weekend. 10x. Zero issues."</p>
+<p><strong>The practice:</strong> I kept a record of every failure in a three-month agentic build. It has 242 rows. In 16 of them, something caught the problem before it cost anything.</p>
+<p>Sixteen.</p>
+<p>I am going to write about those sixteen. But first, a word to anyone about to post their own success story.</p>
+<p>If your record has no failures in it, you do not have a clean build. You have no record.</p>
+<p>My 16 of 242 is not a success rate. The files log failures, not the thousands of things that simply worked. But those sixteen are the only wins I can prove with a date, and they all have the same shape. That shape is worth more than any tool I used.</p>
+<h2 id="the-shape-a-second-check-that-reads-evidence-not-a-label">The shape: a second check that reads evidence, not a label</h2>
+<p>Here are the ones that taught me most.</p>
+<p><strong>The zero that was caught.</strong> On 19 November a release gate ran while another job held a lock. The test runner gave up. Zero passed, zero failed. The gate said green. The integrator, a separate agent whose only job is folding work in, read the count and stopped. It built "zero passes is red" into the tool within the hour and audited every earlier fold.</p>
+<p><strong>The fault hiding inside a known fault.</strong> On 29 November a lane compared test results by name and reported "no new faults". A second pass on another machine compared the failure text, not the names. It found four new faults hidden inside tests that were already red. One was a wording regression that would have gone live.</p>
+<p><strong>The wall, found by reading.</strong> Early on, seventeen reads went straight to the database with no check of who was asking. The only gate was one line at the route. Nobody attacked it. No test failed. It was found by a review that read the code and asked "what happens the day a second role gets this assistant?" It was fixed before a second role existed.</p>
+<p><strong>The false alarm, corrected in the hour.</strong> On 21 November a probe reported an outside system was down and posted a blocker. A second check, through the product's own path, showed the system was fine. The probe was wrong, not the system. Corrected the same hour.</p>
+<p><strong>The cache that would have replayed old answers.</strong> On 26 November a review found our answer cache was keyed only by the words of the question. A new build would have replayed an old build's answer, across conversations, with no label. It was caught before the walk it would have poisoned.</p>
+<p><strong>The copy that still held the keys.</strong> On 21 October a copy of production, made for testing, was found to carry a real mailbox's sign-in token. One switch stood between a button press and mail going out in my name. On 27 October a message sender was nearly pointed at a copy holding real phone numbers. Both were stopped before anything was sent. Both became hard rules in code: every copy is scrubbed when it is made, and no sender ever reads a copy.</p>
+<p><strong>The agent that doubted itself.</strong> On 27 September an agent ran a leak probe, got "no brand names found in the page", and then pointed out that the database it had tested held no brands at all. Its own words in the log: absence of a string proves nothing when nothing was there to find.</p>
+<p><strong>The honest refusal.</strong> On 26 November the exit check refused a draft that carried a figure with no read behind it. The user got "couldn't finish". No answer. I count that as a win. The other outcome was a confident wrong number.</p>
+<p>Look at who did the catching. An integrator. A second machine. A reviewer. A second probe. Once, the agent's own second thought.</p>
+<p>Never the builder's first report.</p>
+<h2 id="what-i-got-right-as-design">What I got right as design</h2>
+<p>These are not rows in the failure record, because they are the reason some rows never happened. They are decisions, and I would make each one again.</p>
+<p><strong>One lead that never builds.</strong> The agent that orders the work does not write the code, and the agent that writes the code does not judge it. Every proven win above came from that separation.</p>
+<p><strong>The model never types a number.</strong> It names a figure; code fills the value from one function. It did not make wrong numbers impossible. In November figures still appeared with no read behind them, and once a part came out bigger than its whole. But every figure now has a read you can trace, so a wrong one is a bug you can find, not a mystery.</p>
+<p><strong>Writes are proposals.</strong> Every change goes on a card and waits for a fresh yes. On 26 November a user said "draft only" and the agent called the write anyway. Nothing was posted, because a proposal is not an action. The design held when the behaviour did not.</p>
+<p><strong>Run it more than once.</strong> The first time we ran the agent's test set several times per scenario, it scored 81% and showed three faults nobody had seen. A fault that appears one time in five looks fixed on a single run. A single green is an anecdote.</p>
+<p><strong>The approved prototype is the design.</strong> Lift it, do not redraw it. On 8 November an agent redesigned an approved screen and we paid for it twice. My note: "Dont repeat work and waste tokens man."</p>
+<p><strong>Write the failure down the same day, in plain words, with what it cost.</strong> This article exists because of that habit. So does every guard I have.</p>
+<h2 id="what-i-will-not-claim">What I will not claim</h2>
+<p>I will not tell you the rules I wrote kept working. 95 of them broke again. That is the next article.</p>
+<p>I will not tell you the agents were 10x. Some days fourteen of them ran for hours on the wrong account while a label said otherwise. Some nights they all stopped and nobody noticed.</p>
+<p>I will not tell you it was cheap. One four-day stretch cost about $276 in model spend, and $112 of that bought three scorecards showing the same score.</p>
+<p>What I will tell you is that a small set of structural choices caught the worst things before a customer saw them. And none of those choices was a model.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>The second look is the oldest quality technique in software, and the newest finding about language models.</p>
+<p>In 1976 an engineer showed that structured inspection of code by people other than its author found errors early, when they were cheap to fix [1]. Fifty years of practice followed. The principle was never "the author is careless". It was "the author cannot see it".</p>
+<p>Models have the same blind spot, measured. A 2024 paper found that a language model used as an evaluator "scores its own outputs higher than others' while human annotators consider them of equal quality", and that the bias grows with the model's ability to recognise its own work [2]. So an agent grading its own build is not a neutral judge. The builder's "done" is a lead.</p>
+<p>On running tests more than once: a benchmark built for exactly this introduced a measure of whether an agent succeeds on the same task every time over several trials. The best agents passed under half the tasks, and in one domain passed the same task eight times running less than a quarter of the time [3]. One green run tells you little. My first repeated run scored 81% and found three faults that a single run had hidden.</p>
+<p>And a review of agent evaluation found the field itself over-trusting single accuracy numbers [4].</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>Separate the builder from the judge. Different agent, different machine if you can.</li>
+<li>Make the judge read evidence: counts, failure text, the newest row. Never a label, never a summary.</li>
+<li>Review by reading for "what happens when…", not only by running tests.</li>
+<li>Scrub every copy of production at the moment it is made.</li>
+<li>Run every agent test several times. Report a rate.</li>
+<li>Prefer an honest "couldn't finish" to a confident wrong answer, then fix why it could not finish.</li>
+<li>Keep the failure record. Count the wins in it. Be suspicious if the number is large.</li>
+</ol>
+<p>The best thing I built was not an agent. It was the second look.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Fagan, M. E. (1976). Design and Code Inspections to Reduce Errors in Program Development. <em>IBM Systems Journal, 15</em>(3), 182–211.</li>
+<li>Panickssery, A., Bowman, S. R., &amp; Feng, S. (2024). LLM Evaluators Recognize and Favor Their Own Generations. arXiv:2404.13076.</li>
+<li>Yao, S., Shinn, N., Razavi, P., &amp; Narasimhan, K. (2024). τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045.</li>
+<li>Kapoor, S., Stroebl, B., Siegel, Z. S., Nadgir, N., &amp; Narayanan, A. (2024). AI Agents That Matter. arXiv:2407.01502.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 3 of 5 in the series: <strong>The proof</strong>. Read next: 07, The failures and the rules · 08, The checklist. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>Separate the builder from the judge.</li>
+<li>Make the judge read counts and failure text, never a label.</li>
+<li>Run every agent test several times and report a rate.</li>
+</ol>
+<p><em>Part of the series “From theory to practice”: what I learned building an enterprise product with a team of AI agents. Every event is real and dated.</em></p>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#the-shape-a-second-check-that-reads-evidence-not-a-label">The shape: a second check that reads evidence, not a label</a><a href="#what-i-got-right-as-design">What I got right as design</a><a href="#what-i-will-not-claim">What I will not claim</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/theory-to-practice.html">Watch Eight lessons from an agentic build</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/guards-are-code.html" class="row"><small>Read</small>Guards are code: why a rule in a prompt is not built<span>8 min</span></a><a href="../writing/rules-that-broke.html" class="row"><small>Read</small>How I learned not to break it: the failures, and the rule each one made<span>8 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/06-what-i-got-right/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A checklist for enterprise AI agent builds, from 242 failures | Anirudh Syal</title><meta name="description" content="The list I would hand myself on day one of an enterprise agent build. One test for every line: if someone ignores it, does something fail?">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/agent-build-checklist.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="A checklist for enterprise AI agent builds, from 242 failures | Anirudh Syal"><meta property="og:description" content="The list I would hand myself on day one of an enterprise agent build. One test for every line: if someone ignores it, does something fail?"><meta property="og:url" content="https://anirudhsyal.dev/writing/agent-build-checklist.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/agent-build-checklist.html", "@type": "Article", "headline": "The checklist: what to do to get an enterprise agent build right", "description": "The list I would hand myself on day one of an enterprise agent build. One test for every line: if someone ignores it, does something fail?", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Engineering", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Engineering</small></div>
+ <h1>The checklist: what to do to get an enterprise agent build right</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-24">24 December 2026</time><span>7 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>Count, never read labels; zero is red.</li>
+<li>The model never types a number; unknown is never zero.</li>
+<li>Verify a deploy by doing what a user does, from outside.</li>
+</ul>
+<p><strong>From theory to practice, part 8.</strong></p>
+<p><strong>The theory:</strong> "Here are 10 prompts that will transform your enterprise."</p>
+<p><strong>The practice:</strong> here are 30 checks. Not one of them is a prompt. Each one is here because I broke it, with the date.</p>
+<p>For three months I built an enterprise product with a team of AI agents and logged every failure: 242 rows. This is the list I would hand myself on day one.</p>
+<p>There is one test for every line: <strong>if someone ignores it, does something fail?</strong> A command, a gate, an alarm. If nothing fails, it is advice, and advice lost 95 times in my record.</p>
+<h2 id="before-you-scale-past-one-agent">Before you scale past one agent</h2>
+<ol>
+<li><strong>Draw the middle first.</strong> One business layer, one saved state per customer, one function per figure. I skipped this and reworked the build on 25 October.</li>
+<li><strong>Design how you will prove things, as architecture.</strong> An isolated test environment, a verdict tool that is itself tested, a named owner for acceptance. I did not, and on 22 November found weeks of careful work resting on a gate that could print green for zero tests.</li>
+<li><strong>Separate builder from judge.</strong> A lane never checks its own work. Every dated win I have came from a second look.</li>
+<li><strong>Pick the always-on machine.</strong> A laptop sleeps and drops its network. Mine slept on 21 October and 20 November, and lost its network mid-test on 15 December.</li>
+</ol>
+<h2 id="proof">Proof</h2>
+<ol start="5">
+<li><strong>Count, never read labels.</strong> "Full" is a file count. For 25 days my "full" suite was 93 to 122 files of about 2,650.</li>
+<li><strong>Zero is red.</strong> Zero tests, zero successes, zero rows. Twelve branches once landed on zero passing tests.</li>
+<li><strong>Plant a bad case in every guard.</strong> Five guards were blind in one night, 26 October.</li>
+<li><strong>Keep hold-out cases the builder never sees.</strong> A checker passed the shared 36 and failed the rest, four rounds running.</li>
+<li><strong>Run agent tests several times.</strong> Report a rate. Our first repeated run found three unseen faults.</li>
+<li><strong>Say what "tested" means.</strong> On fakes, on recordings, or live. "End to end tested" on fakes failed on the first real address.</li>
+</ol>
+<h2 id="the-agent-itself">The agent itself</h2>
+<ol start="11">
+<li><strong>The model decides how; code decides what is allowed.</strong></li>
+<li><strong>The model never types a number.</strong> And a part can never exceed its whole. "12 reviews include 562 that are 1-star" reached a screen on 27 November.</li>
+<li><strong>Unknown is never zero.</strong> A live page told a client "0 pages listed" on 8 December. The day before it had read at least 6,000.</li>
+<li><strong>Every write is a proposal with a fresh yes.</strong></li>
+<li><strong>The customer wall is decided from the sign-in, before any read.</strong> Key every cache by customer. A cache keyed by city leaked one customer's search term to another.</li>
+<li><strong>Authority comes from the login, never from words.</strong></li>
+</ol>
+<h2 id="the-screen">The screen</h2>
+<ol start="17">
+<li><strong>Write the three-way contract:</strong> what the experience needs, what the agent sends, what the screen draws. A row with no id cannot open anything.</li>
+<li><strong>The screen renders state; it never decides it.</strong> We drew "7 of 7 done" on a plan the user said not to start.</li>
+<li><strong>A screenshot is not a walk.</strong> Click every control on desktop and phone. Six "done" reports passed a screen whose every filter was dead.</li>
+<li><strong>A lit button must change something visible.</strong></li>
+</ol>
+<h2 id="the-team-of-agents">The team of agents</h2>
+<ol start="21">
+<li><strong>One lead that orders, checks and reports. It never builds, and it never waits.</strong></li>
+<li><strong>One order tool:</strong> order, acknowledgement, resend. 170 of 3,704 orders vanished before we had one.</li>
+<li><strong>Work has started only when the worker says so.</strong> Three lanes sat six hours "acknowledged" on a spent account.</li>
+<li><strong>Silence is an alarm, and the alarm lives outside the thing it watches.</strong> Five hours lost on two separate demo eves.</li>
+<li><strong>A job stops only what it started.</strong> One lane's clean-up killed another lane's paid run. Twice in six hours.</li>
+</ol>
+<h2 id="shipping">Shipping</h2>
+<ol start="26">
+<li><strong>Ship small.</strong> One change at a time, red reverted at once. "You did not build anything in the last 8 hours?" was a release that kept growing.</li>
+<li><strong>Verify a deploy by doing what a user does, from outside.</strong> Three times a loaded page was called a working product.</li>
+<li><strong>Prove every outside call against a recorded real answer.</strong> One wrong-case parameter failed 90,984 of 90,984 calls for ten days.</li>
+</ol>
+<h2 id="money-and-secrets">Money and secrets</h2>
+<ol start="29">
+<li><strong>The cap is code, read from call records, and you watch the provider's own cap too.</strong> The same budget ran out unseen three times.</li>
+<li><strong>A secret is never read, printed, copied or passed on a command line.</strong> It took five incidents to finish that sentence.</li>
+</ol>
+<h2 id="the-one-for-you-not-the-agents">The one for you, not the agents</h2>
+<ol start="31">
+<li><strong>Queue your own ideas behind the release in flight.</strong> I gave eight new rules in one night during a release gate. The team amplifies you. That includes your noise.</li>
+</ol>
+<p>Yes, that is 31. I said 30. Count, never read labels.</p>
+<h2 id="three-things-that-must-survive-every-decision">Three things that must survive every decision</h2>
+<p>When I am not in the room, every call the agents make has to pass three tests. They are the whole product, really:</p>
+<ul>
+<li><strong>The experience must not suffer.</strong></li>
+<li><strong>The data must be correct.</strong> Not merely honest. On 10 December I was told our data layer was a win because it never showed a wrong number. It was also saying "not read" over data we held. Honest is the floor. Correct is the bar.</li>
+<li><strong>The next button must work, and fit the situation.</strong></li>
+</ul>
+<h2 id="how-to-use-this-list">How to use this list</h2>
+<p>Do not read it and nod. Take each line to your team and ask one question: "Show me it failing."</p>
+<p>Show me the gate going red on a planted case. Show me the alarm when the watcher dies. Show me the deploy check refusing a product that loads but cannot act.</p>
+<p>Where they can show you, you have a control.</p>
+<p>Where they show you a document, a prompt or a slide with a shield on it, you have a wish. Write the date next to it. You will need it for your own ledger.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>A checklist has a bad name in software and an excellent record everywhere else.</p>
+<p>The best-known trial took a 19-item checklist into operating theatres in eight hospitals. Deaths fell from 1.5% to 0.8%, and major complications from 11.0% to 7.0% [1]. The items were not new knowledge. Every surgeon already knew them. The checklist made them happen every time.</p>
+<p>Machine learning has its own version. A team with long production experience published a rubric of 28 specific tests and monitoring needs for judging whether a system is ready for production [2]. It reads much like the list above: test the data, test the pipeline, monitor what is live. It predates agents and applies to them.</p>
+<p>Why does a list work where a lesson does not? The answer from safety science is that errors are best met by defences built into the system, not by asking people to try harder [3]. A checklist is useful to the degree that each line is tied to something that stops. That is the one test I put on every line.</p>
+<p><em>This closes the series: eight pieces on what I learned building an enterprise product with a team of AI agents. Every event in them is real and dated. The failures are mine.</em></p>
+<h2 id="references">References</h2>
+<ol>
+<li>Haynes, A. B., Weiser, T. G., Berry, W. R., et al. (2009). A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population. <em>New England Journal of Medicine, 360</em>(5), 491–499.</li>
+<li>Breck, E., Cai, S., Nielsen, E., Salib, M., &amp; Sculley, D. (2017). The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction. <em>IEEE International Conference on Big Data</em>.</li>
+<li>Reason, J. (2000). Human Error: Models and Management. <em>BMJ, 320</em>(7237), 768–770.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 3 of 5 in the series: <strong>The proof</strong>. Read next: 09, Agents versus automation · 11, The layers of an agent build. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>Count, never read labels; zero is red.</li>
+<li>The model never types a number; unknown is never zero.</li>
+<li>Verify a deploy by doing what a user does, from outside.</li>
+</ol>
+<p><em>Part of the series “From theory to practice”: what I learned building an enterprise product with a team of AI agents. Every event is real and dated.</em></p>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#before-you-scale-past-one-agent">Before you scale past one agent</a><a href="#proof">Proof</a><a href="#the-agent-itself">The agent itself</a><a href="#the-screen">The screen</a><a href="#the-team-of-agents">The team of agents</a><a href="#shipping">Shipping</a><a href="#money-and-secrets">Money and secrets</a><a href="#the-one-for-you-not-the-agents">The one for you, not the agents</a><a href="#three-things-that-must-survive-every-decision">Three things that must survive every decision</a><a href="#how-to-use-this-list">How to use this list</a><a href="#what-the-research-says">What the research says</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/theory-to-practice.html">Watch Eight lessons from an agentic build</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/rules-that-broke.html" class="row"><small>Read</small>How I learned not to break it: the failures, and the rule each one made<span>8 min</span></a><a href="../writing/what-i-got-right.html" class="row"><small>Read</small>What I got right<span>8 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/08-checklist/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

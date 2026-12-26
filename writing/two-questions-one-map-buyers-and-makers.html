@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Location planning with two goals: where buyers are missed and where makers have no outlet | Anirudh Syal</title><meta name="description" content="A sales outlet needs buyers. A production unit needs makers. Why one location score is wrong for both, and how to score a map twice.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/two-questions-one-map-buyers-and-makers.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="Location planning with two goals: where buyers are missed and where makers have no outlet | Anirudh Syal"><meta property="og:description" content="A sales outlet needs buyers. A production unit needs makers. Why one location score is wrong for both, and how to score a map twice."><meta property="og:url" content="https://anirudhsyal.dev/writing/two-questions-one-map-buyers-and-makers.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/two-questions-one-map-buyers-and-makers.html", "@type": "Article", "headline": "Two questions, one map: where the buyers are missed, and where the makers have no outlet", "description": "A sales outlet needs buyers. A production unit needs makers. Why one location score is wrong for both, and how to score a map twice.", "datePublished": "2026-12-25", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Location intelligence", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Location intelligence</small></div>
+ <h1>Two questions, one map: where the buyers are missed, and where the makers have no outlet</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-25">25 December 2026</time><span>7 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>A sales outlet needs buyers. A production unit needs makers. One score for both is wrong for both.</li>
+<li>Score each small neighbourhood twice, on wanting and on having, once for buying and once for making. Act on the gap.</li>
+<li>Deliver the answer in the shape the organisation approves things in, or it will be admired and shelved.</li>
+</ul>
+<p><strong>From theory to practice: the geospatial layer, part four.</strong></p>
+<p><strong>The theory:</strong> "One location score tells you where to invest."</p>
+<p><strong>The practice:</strong> a shop and a workshop want opposite things. A single score for both is wrong for both.</p>
+<p>Most location work answers one question: where should we sell? Some organisations have two. A manufacturer deciding on plants and showrooms. A bank placing branches and collection centres. A public body that supports rural artisans, which must decide where to open a sales outlet and where to set up a production unit.</p>
+<p>That last one is the case I designed for. It is the clearest example I know of why one map needs two lenses.</p>
+<h2 id="the-two-questions-are-different">The two questions are different</h2>
+<p><strong>A sales outlet needs buyers.</strong> It should go where people already want the products and cannot easily get them. So for outlets, you look for buyers who are being missed.</p>
+<p><strong>A production unit needs makers.</strong> It should go where the spinners, weavers, potters and food processors already are, where the raw material is, and where the finished work has somewhere to sell. So for units, you look for makers who have no outlet.</p>
+<p>The public purpose makes this sharper. A unit is meant to create work at a low investment per person. That is only true if the unit is placed right.</p>
+<h2 id="the-same-six-questions-asked-twice">The same six questions, asked twice</h2>
+<p>Every small area gets the same six questions. The answers that matter are different for a shop and a workshop.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>For a sales outlet</th>
+<th>For a production unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who lives here?</td>
+<td>How many people, and can they spend on these goods?</td>
+<td>How many artisans are here, in which crafts?</td>
+</tr>
+<tr>
+<td>Are people already looking?</td>
+<td>Are they searching, calling the nearest outlet, leaving reviews, and finding nothing close?</td>
+<td>Are there buyers within reach who could take what a unit makes?</td>
+</tr>
+<tr>
+<td>Who else is here?</td>
+<td>Similar sellers nearby. Too many is a crowded street. None can mean nobody comes here for this.</td>
+<td>Existing units nearby. A new one may compete with our own artisans.</td>
+</tr>
+<tr>
+<td>Are we here already?</td>
+<td>Is there an outlet within reach, and is it findable, open and answering the phone?</td>
+<td>Is there a unit a new one would duplicate?</td>
+</tr>
+<tr>
+<td>Can people get here?</td>
+<td>Roads, bus routes, the market it sits on.</td>
+<td>Can raw material come in and goods go out without eating the margin?</td>
+</tr>
+<tr>
+<td>Town or village?</td>
+<td>Either can work.</td>
+<td>Rural sites get more support under the scheme, so they rank higher when buyers are in reach.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A crowd of similar sellers is good news for one column and bad news for the other. That is the whole argument against a single score.</p>
+<h2 id="how-the-map-is-built">How the map is built</h2>
+<p><strong>Everything goes on one map.</strong> Every outlet, every institution, every unit, every other seller of similar goods. Placed where they actually are, not where a spreadsheet says. One thing turns up often at this stage: an outlet that moved two years ago and still shows its old address online. Fix that before opening a new one.</p>
+<p><strong>The country is cut into small neighbourhoods.</strong> Not districts. Not postal zones. Areas a few kilometres across, the distance a person really travels to a shop.</p>
+<p><strong>Each neighbourhood gets two scores out of ten.</strong> How much it wants the product, and how well the organisation is already there. Once for buying. Once, separately, for making. The gap between wanting and having is the opportunity.</p>
+<p>A neighbourhood that scores 8 for wanting and 1 for having is an outlet waiting to happen. One that scores 8 and 8 is already yours. Protect it. Do not add to it.</p>
+<p>An illustration, and I label it as one: a town of 60,000 with a weaving cluster and a weekly market, where the nearest outlet is 70 kilometres away in the district capital. Wanting 8. Having 1. That is the kind of place the map brings forward and a district-level report buries.</p>
+<p><strong>Each neighbourhood gets one label.</strong> Open here. Strengthen. Hold. Not yet. The label is the recommendation.</p>
+<h2 id="built-for-how-the-organisation-actually-works">Built for how the organisation actually works</h2>
+<p>This is where most analytics fails public bodies, and plenty of companies too. The answer has to arrive in the shape the organisation decides in.</p>
+<ul>
+<li><strong>Cut by state and district.</strong> A state board sees its own state, its own ranked sites, and nothing else.</li>
+<li><strong>Every line carries its reason in one sentence:</strong> the population, the buying signal, the nearest existing outlet and the distance to it. Ready to paste into a note.</li>
+<li><strong>It follows the yearly cycle.</strong> Targets are set by the year, so the map is refreshed by the year, and next year's review can show what changed.</li>
+<li><strong>It scores the whole year, not the peak.</strong> Demand in festival season is not demand in June. A site chosen on its best month will disappoint for eleven.</li>
+<li><strong>It uses the scheme's own definition of rural.</strong> So the list matches the file.</li>
+</ul>
+<p>A ranked list that does not fit the file is not used. It is admired and shelved.</p>
+<h2 id="where-i-would-be-careful">Where I would be careful</h2>
+<p><strong>This is a design and a method, not a result.</strong> The illustration above is an illustration. The scores become real when the organisation's own records are added.</p>
+<p><strong>Public signals are thin in villages.</strong> Search and review data are rich in cities and sparse in the places this work cares most about. For the makers' side, the organisation's own registers will matter more than anything read from the open web.</p>
+<p><strong>A "not yet" needs a date.</strong> Otherwise it becomes "never" by default.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>The two halves of this piece come from two different branches of economics, which is the point.</p>
+<p>The buyers' side is trading-area theory. A shopper's chance of using a place rises with what it offers and falls with the time it takes to reach [1]. That is why the neighbourhoods are a few kilometres across, and why "the nearest outlet is 70 kilometres away" is a finding and not a footnote.</p>
+<p>The makers' side is the geography of production. Producers concentrate where there is already a market, suppliers and skilled people, and the concentration feeds itself [2]. A weaving cluster is not a coincidence, and it cannot be created by placing a unit on an empty map. You put the unit where the makers already are.</p>
+<p>Two different forces. One pulls shops toward buyers. The other pulls workshops toward each other. A single score has to average them, and the average describes no real place.</p>
+<p>The caution about villages is also in the literature. Public review data tracks local economic activity, but its accuracy rises with density, income and education [3]. In the places this work cares most about, it is weakest. That is why the organisation's own registers must carry the makers' side.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>Write down every question your network decision is really answering. If there are two, score twice.</li>
+<li>Check which signals point in opposite directions for your two questions.</li>
+<li>Cut the country into areas the size of a real journey.</li>
+<li>Score wanting and having separately. Act on the gap.</li>
+<li>Fix what you already have before you open something new.</li>
+<li>Deliver the answer in the shape your organisation approves things in.</li>
+<li>Score the year, not the best month.</li>
+</ol>
+<p>One map. Two questions. If your supplier gives you one number, ask which question it answers.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Huff, D. L. (1964). Defining and Estimating a Trading Area. <em>Journal of Marketing, 28</em>(3), 34–38.</li>
+<li>Krugman, P. (1991). Increasing Returns and Economic Geography. <em>Journal of Political Economy, 99</em>(3), 483–499.</li>
+<li>Glaeser, E. L., Kim, H., &amp; Luca, M. (2017). Nowcasting the Local Economy: Using Yelp Data to Measure Economic Activity. NBER Working Paper 24010.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 5 of 5 in the series: <strong>Applications</strong>. Read next: 19, Is the pin true? · 20, Where to open the next store. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>A sales outlet needs buyers. A production unit needs makers. One score for both is wrong for both.</li>
+<li>Score each small neighbourhood twice, on wanting and on having, once for buying and once for making. Act on the gap.</li>
+<li>Deliver the answer in the shape the organisation approves things in, or it will be admired and shelved.</li>
+</ol>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#the-two-questions-are-different">The two questions are different</a><a href="#the-same-six-questions-asked-twice">The same six questions, asked twice</a><a href="#how-the-map-is-built">How the map is built</a><a href="#built-for-how-the-organisation-actually-works">Built for how the organisation actually works</a><a href="#where-i-would-be-careful">Where I would be careful</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/geo-decisions.html">Watch Six decisions a map should make</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/open-merge-relocate-renew-store-network.html" class="row"><small>Read</small>Open, merge, relocate, renew: the four decisions a store network keeps getting wrong<span>7 min</span></a><a href="../writing/is-the-store-location-pin-true.html" class="row"><small>Read</small>Before you score a single market: is the pin even true?<span>7 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/18-two-questions-one-map/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

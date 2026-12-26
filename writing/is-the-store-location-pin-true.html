@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Location data quality: why every store pin needs a confirm step | Anirudh Syal</title><meta name="description" content="Every store appears in a dozen places online and most disagree. The six-step loop that keeps a location true, and why the store must confirm it.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/is-the-store-location-pin-true.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="Location data quality: why every store pin needs a confirm step | Anirudh Syal"><meta property="og:description" content="Every store appears in a dozen places online and most disagree. The six-step loop that keeps a location true, and why the store must confirm it."><meta property="og:url" content="https://anirudhsyal.dev/writing/is-the-store-location-pin-true.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/is-the-store-location-pin-true.html", "@type": "Article", "headline": "Before you score a single market: is the pin even true?", "description": "Every store appears in a dozen places online and most disagree. The six-step loop that keeps a location true, and why the store must confirm it.", "datePublished": "2026-12-25", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Location intelligence", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Location intelligence</small></div>
+ <h1>Before you score a single market: is the pin even true?</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-25">25 December 2026</time><span>7 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>Every store appears in a dozen places online, and most of them disagree.</li>
+<li>A wrong pin loses the customer, and it makes a good store look quiet to head office.</li>
+<li>Let a model reconcile and propose. Let the store confirm, in two taps. Put a date on every record.</li>
+</ul>
+<p><strong>From theory to practice: the geospatial layer, part five.</strong></p>
+<p><strong>The theory:</strong> "We ingest location data from dozens of sources into our geospatial platform."</p>
+<p><strong>The practice:</strong> every store lives in a dozen places online. Most of them disagree. Ingesting all of them gives you a dozen answers and no truth.</p>
+<p>This is the unglamorous piece of the series, and the one everything else stands on. Every catchment score, every "open here", every closure audit starts with a dot on a map. If the dot is wrong, the rest is careful arithmetic on a mistake.</p>
+<h2 id="how-wrong-in-practice">How wrong, in practice</h2>
+<p>Four small cases, each one real.</p>
+<p><strong>Ten stores in the wrong place.</strong> A national study of tyre shops began with about 5,800 store records. Ten had a location that did not match their address and were dropped. Ten is small. It is also ten catchments that would have been scored for stores that were not there.</p>
+<p><strong>1,232 gaps that were not gaps.</strong> In my own product a count of 1,232 "missing services" turned out to be cash machines, which are not meant to have that field. The count was computed correctly from the wrong kind of thing.</p>
+<p><strong>A website that belonged to someone else.</strong> On 8 December a brand was set up with a web address typed from memory. It was another party's site. The first live read showed that site's figures as the brand's own.</p>
+<p><strong>The shop that moved.</strong> A pattern that turns up in almost every network: an outlet that changed address two years ago and still shows the old one online. Customers drive to an empty unit. The network then wonders whether to open a new store nearby.</p>
+<p>None of these is an analytics failure. All of them corrupt the analytics.</p>
+<h2 id="a-wrong-pin-does-two-kinds-of-damage">A wrong pin does two kinds of damage</h2>
+<p><strong>It loses the customer.</strong> The person who cannot find the door, or finds it closed during hours the listing called open, does not complain. They go to the next result.</p>
+<p><strong>It lies to the head office.</strong> This is the one people miss. Demand is read from what customers do: searches, calls, requests for directions. A store that cannot be found generates none of them. So it looks like a store nobody wants. In one network I studied, half the branches in some clusters had no reviews at all, and the same branches looked quiet in the demand figures. A neglected listing does not only cost sales. It makes the case for closing a good store.</p>
+<h2 id="the-loop-that-keeps-a-pin-true">The loop that keeps a pin true</h2>
+<p>There are six steps, and the order matters.</p>
+<p><strong>1. The open web.</strong> Start from where the store already appears: maps, directories, the brand's own site, social pages, review sites. Accept that they disagree.</p>
+<p><strong>2. Scan.</strong> Read all of them, continuously. A location is not a record you load once. Hours change, a road is renamed, a competitor edits a listing.</p>
+<p><strong>3. Reason.</strong> This is where a model earns its place. It compares the sources, weighs which is more likely right, and settles on one answer with its reasons. A formula cannot do this, because the conflicts are in words: "near the old bus stand", "opposite the temple", two spellings of one street.</p>
+<p><strong>4. Enrich.</strong> Add what no map knows: the landmark people actually navigate by, which side the entrance is on, the real opening hours, the services offered inside.</p>
+<p><strong>5. Confirm.</strong> The step that makes it true. The store's own manager confirms, in two taps on the messaging app they already use. Nobody else knows whether the shutter is on the main road or the lane.</p>
+<p><strong>6. Publish.</strong> Push the confirmed record everywhere a customer looks: search, maps, the brand's store locator, and now the assistants that answer "where can I buy this near me".</p>
+<p>Then it repeats.</p>
+<h2 id="why-the-confirm-step-is-the-one-that-matters">Why the confirm step is the one that matters</h2>
+<p>Take it out and you have a data-cleaning service. Every supplier has one. It guesses well, and it is wrong in exactly the cases that matter: the new store, the moved store, the store with unusual hours.</p>
+<p>Put it in and something changes. The record now has a source, a person and a date. It is what I called memory earlier in this series: who said it, when, for what scope, with a date to check it again. And the person closest to the fact is the one keeping it.</p>
+<p>It also has to be nearly free for the manager. Two taps, in an app they already have open. Ask for a login and a form and the loop dies in a month.</p>
+<h2 id="where-the-agent-belongs-and-where-it-does-not">Where the agent belongs, and where it does not</h2>
+<p>It belongs in steps 2 to 4: scanning, reconciling conflicting text, proposing the enriched record. That is judgement over messy language at a scale no team could manage.</p>
+<p>It does not belong in step 5. A model may propose. The store confirms. And nothing is published as fact that a person has not agreed to, or that does not carry a read date.</p>
+<p>That is the same rule as everywhere else in my product: a write is a proposal that waits for a yes.</p>
+<h2 id="where-i-would-be-careful">Where I would be careful</h2>
+<p><strong>A confirmation can be wrong too.</strong> A manager tapping yes to get rid of a prompt is not verification. Watch for stores that confirm everything in two seconds.</p>
+<p><strong>Truth has a date.</strong> A pin confirmed last year is a claim, not a fact. Every record needs the day it was last confirmed, and a day it must be asked again.</p>
+<p><strong>This is the floor, not the product.</strong> True pins sell nothing by themselves. They make every later number worth reading.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>Data quality has been studied for thirty years, and the findings are less obvious than "be accurate".</p>
+<p>The standard paper asked the people who use data what quality means to them. Accuracy was only one answer. They also needed data to be timely, complete, believable and fit for the task at hand [1]. A store address that was correct last year fails on timeliness. A listing with no hours fails on completeness. Both are "accurate" by a narrow test and useless to a customer standing outside.</p>
+<p>Why should the store confirm, and not a central team? Geography has a name for it. Ordinary people on the ground act as sensors, holding local knowledge that no central source has, and they can be organised to contribute it [2]. The store manager is the best sensor a network has for its own doors. The two-tap confirm is how you plug that sensor in.</p>
+<p>And why does this plumbing deserve an article? Because in production systems the model is the small part. The classic paper on the subject lists data collection and verification among the large boxes around a small one [3]. In location work, the pin is that data. Everything clever happens after it, and inherits its errors.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>Before any market analysis, count how many of your store records disagree with each other across the main sources.</li>
+<li>Report what you dropped and why. Ten of about 5,800 is a fact worth a line.</li>
+<li>Check listing health before you trust any demand figure read from listings.</li>
+<li>Let a model reconcile and propose. Let the store confirm.</li>
+<li>Make confirming a two-tap job in a tool the manager already uses.</li>
+<li>Put a confirmed-on date on every location record.</li>
+<li>Publish one record everywhere, including to the assistants.</li>
+</ol>
+<p>Every map is an argument. The pins are its premises.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Wang, R. Y., &amp; Strong, D. M. (1996). Beyond Accuracy: What Data Quality Means to Data Consumers. <em>Journal of Management Information Systems, 12</em>(4), 5–33.</li>
+<li>Goodchild, M. F. (2007). Citizens as Sensors: The World of Volunteered Geography. <em>GeoJournal, 69</em>(4), 211–221.</li>
+<li>Sculley, D., Holt, G., Golovin, D., et al. (2015). Hidden Technical Debt in Machine Learning Systems. <em>Advances in Neural Information Processing Systems 28</em>.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 5 of 5 in the series: <strong>Applications</strong>. Read next: 20, Where to open the next store · 14, Institutional memory. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>Every store appears in a dozen places online, and most of them disagree.</li>
+<li>A wrong pin loses the customer, and it makes a good store look quiet to head office.</li>
+<li>Let a model reconcile and propose. Let the store confirm, in two taps. Put a date on every record.</li>
+</ol>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#how-wrong-in-practice">How wrong, in practice</a><a href="#a-wrong-pin-does-two-kinds-of-damage">A wrong pin does two kinds of damage</a><a href="#the-loop-that-keeps-a-pin-true">The loop that keeps a pin true</a><a href="#why-the-confirm-step-is-the-one-that-matters">Why the confirm step is the one that matters</a><a href="#where-the-agent-belongs-and-where-it-does-not">Where the agent belongs, and where it does not</a><a href="#where-i-would-be-careful">Where I would be careful</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/geo-zoom.html">Watch From the country to one street corner</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/two-questions-one-map-buyers-and-makers.html" class="row"><small>Read</small>Two questions, one map: where the buyers are missed, and where the makers have no outlet<span>7 min</span></a><a href="../writing/where-to-open-the-next-store.html" class="row"><small>Read</small>Where do we open the next store? The whole answer, end to end<span>8 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/19-is-the-pin-true/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

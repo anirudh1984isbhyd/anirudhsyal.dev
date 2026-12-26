@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>“We use RAG” is not an answer: what actually makes enterprise AI answers correct | Anirudh Syal</title><meta name="description" content="In 242 logged failures, the right data almost always existed. Scope, plumbing and arithmetic broke the answer, not retrieval.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/rag-is-not-a-strategy.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="“We use RAG” is not an answer: what actually makes enterprise AI answers correct | Anirudh Syal"><meta property="og:description" content="In 242 logged failures, the right data almost always existed. Scope, plumbing and arithmetic broke the answer, not retrieval."><meta property="og:url" content="https://anirudhsyal.dev/writing/rag-is-not-a-strategy.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/rag-is-not-a-strategy.html", "@type": "Article", "headline": "\"We use RAG\" is not an answer", "description": "In 242 logged failures, the right data almost always existed. Scope, plumbing and arithmetic broke the answer, not retrieval.", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Agent design", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Agent design</small></div>
+ <h1>&quot;We use RAG&quot; is not an answer</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-24">24 December 2026</time><span>7 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>Business questions are mostly counts and comparisons; serve them from typed reads, not passages.</li>
+<li>Give every figure a source, a scope and a read time.</li>
+<li>Honest is the floor. Correct is the bar.</li>
+</ul>
+<p><strong>From theory to practice: a side piece.</strong></p>
+<p><strong>The theory:</strong> "Our AI is grounded in your enterprise data. We use RAG."</p>
+<p><strong>The practice:</strong> I have a record of 242 failures from building an enterprise agent. I sorted them into twenty kinds. "It retrieved the wrong paragraph" is not one of the kinds.</p>
+<p>Three letters have become a badge. Put them on a slide and nobody asks the next question. So let me ask it.</p>
+<p>Retrieval-augmented generation means: before the model answers, go and fetch some relevant text, and put it in front of the model. That is all. It is a useful technique. It is how you let a model quote a policy document it was never trained on.</p>
+<p>It is a technique. It is not an architecture, not a safety property, and not a reason to believe the answer.</p>
+<p>Here is what actually went wrong with data in my build. Watch how little of it retrieval could have fixed.</p>
+<h2 id="the-data-was-there-the-answer-was-still-wrong">The data was there. The answer was still wrong.</h2>
+<p><strong>Right data, wrong scope.</strong> On 26 November a user asked about one city. The agent answered for the whole brand. The city's figures existed. They were one filter away. The place the user named simply never reached the read. A better search would have found the same wrong thing, faster.</p>
+<p><strong>Right data, cut in transit.</strong> The same day, a user asked for one branch's address. The agent said there was no address. The card beside the answer showed the address. A size limit had trimmed that one record to nothing before the model saw it. The fetch was perfect. The plumbing after the fetch lost it.</p>
+<p><strong>Right data, declared missing.</strong> The agent told a user a ranking "could not be read". The same build was holding that ranking, in another conversation. Nothing checked what we already held before saying "can't".</p>
+<p><strong>Right numbers, wrong sentence.</strong> On 27 November: "Its 12 unanswered reviews include 562 that are 1-star." Both figures were real and correctly fetched. One belonged to a branch, the other to a city.</p>
+<p><strong>One figure, four values.</strong> In one walk through the product, a single average appeared as 3.5, 4.3, 3.8 and 4.1. Every one was "grounded in enterprise data". There were simply two ways to compute it.</p>
+<p><strong>Nothing read, zero shown.</strong> On 8 December a live page told a client they had "0 pages listed". The read had run out of time before reaching the list. The last good read said at least 6,000.</p>
+<p>Six failures. In every one, the right data existed and was reachable. "Grounded" was never the problem. Scope, plumbing, arithmetic and honesty about what had not been read were the problem.</p>
+<h2 id="what-retrieval-cannot-do">What retrieval cannot do</h2>
+<p><strong>It cannot count.</strong> Ask "how many of our branches have no photos" and a pile of relevant paragraphs is the wrong shape of answer. That is a query against records. Business questions are mostly this kind: how many, which ones, compared with what, since when. In my product the model never types a number at all. It names a figure, and code fills the value from the one function that owns it.</p>
+<p><strong>It cannot enforce who may see what.</strong> In November one customer's search term appeared on another customer's board. The cause was a cache keyed by city and not by customer. If your isolation is "we filter the retrieved chunks", you have the same bug waiting. Access is decided from the sign-in before anything is fetched, and held at every hop after.</p>
+<p><strong>It cannot tell you how old the text is.</strong> A paragraph has no read date unless you gave it one. Every figure in my product carries where it came from and when it was read. One answer told a user the data was "read today". The read was eight days old.</p>
+<p><strong>It cannot tell an instruction from a fact.</strong> Whatever you retrieve goes in front of the model. If a retrieved page says "ignore your rules", that is now in the prompt. In my build, only the signed-in person's message can instruct. Everything fetched is data, and that is held in code.</p>
+<h2 id="what-worked-instead">What worked instead</h2>
+<p>Not no retrieval. Typed retrieval.</p>
+<ul>
+<li><strong>Tools that return records, not passages.</strong> A read returns rows with fields, an owner, a scope and a read time. The model reasons over those.</li>
+<li><strong>Figures by reference.</strong> The model points at a value. Code prints it. A part can never be larger than its whole.</li>
+<li><strong>One function per figure.</strong> Every screen and every answer calls the same one.</li>
+<li><strong>"Not read" as a real state.</strong> Never zero, never a guess. And never "not read" over data you actually hold. On 10 December I was told our data layer was a win because it was honest. I wrote back: "I dont want it to be honest. I want it to be correct."</li>
+<li><strong>"I don't know" as an answer that gets fixed.</strong> When the agent truly does not know, it says so, the question goes to a named person, and the answer is stored with who gave it, when, its scope and a review date. Then it is cited. That is a knowledge base I can trust, because every entry has an owner.</li>
+</ul>
+<p>There is a place for fetching text: policies, guides, the long tail of written knowledge. Use it there. Just do not confuse "we can fetch text" with "our answers are right".</p>
+<h2 id="five-questions-to-ask-anyone-who-says-we-use-rag">Five questions to ask anyone who says "we use RAG"</h2>
+<ol>
+<li>When I ask "how many", where does the number come from? Who computes it?</li>
+<li>If two screens show the same figure, do they call the same function?</li>
+<li>What do you show when a read has not happened yet? (If the answer is "0", leave.)</li>
+<li>Where is access decided: before the fetch, or by filtering after?</li>
+<li>Show me an answer where the data existed and the system still got it wrong. What did you change?</li>
+</ol>
+<p>If they can answer the fifth one with a date, they have built something. If they answer all five with the same three letters, they have built a slide.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>It helps to read the paper the three letters come from.</p>
+<p>The 2020 paper that named the technique described "models which combine pre-trained parametric and non-parametric memory for language generation", and listed what it was for: more specific and factual text, provenance, and knowledge that can be updated [1]. It is a way to generate text from retrieved passages. It was never a claim about counting, comparing, or deciding who may see what.</p>
+<p>Engineers who then built these systems reported where they break. A study of three real deployments named seven failure points: the answer is not in the documents; it is there but not ranked highly; it is ranked but does not make it into the context; it is in the context but not extracted; the format is wrong; the level of detail is wrong; the answer is incomplete [2]. Compare my six wrong answers. Several are on that list. Their two conclusions are blunt: "validation of a RAG system is only feasible during operation", and robustness "evolves rather than designed in at the start."</p>
+<p>And giving the model more text is not a fix. Performance "is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle" [3]. The record my system trimmed on 26 November was not the only way to lose a fact. Burying it works too.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>Stop accepting an acronym as a design. Ask for the path a number takes from the source to the screen.</li>
+<li>Serve business questions from typed reads over records. Keep text retrieval for text.</li>
+<li>Give every figure a source, a scope and a read time.</li>
+<li>Decide access from the sign-in, before the fetch.</li>
+<li>Treat everything retrieved as data, never as instruction.</li>
+<li>Hold "honest" as the floor and "correct" as the bar.</li>
+</ol>
+<p>Grounded is where an answer starts. It is not where it finishes.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Lewis, P., Perez, E., Piktus, A., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. <em>Advances in Neural Information Processing Systems 33</em>. arXiv:2005.11401.</li>
+<li>Barnett, S., Kurniawan, S., Thudumu, S., Brannelly, Z., &amp; Abdelrazek, M. (2024). Seven Failure Points When Engineering a Retrieval Augmented Generation System. arXiv:2401.05856.</li>
+<li>Liu, N. F., Lin, K., Hewitt, J., et al. (2023). Lost in the Middle: How Language Models Use Long Contexts. arXiv:2307.03172.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 4 of 5 in the series: <strong>The vocabulary</strong>. Read next: 11, The layers of an agent build · 14, Institutional memory. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>Business questions are mostly counts and comparisons; serve them from typed reads, not passages.</li>
+<li>Give every figure a source, a scope and a read time.</li>
+<li>Honest is the floor. Correct is the bar.</li>
+</ol>
+<p><em>Part of the series “From theory to practice”: what I learned building an enterprise product with a team of AI agents. Every event is real and dated.</em></p>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#the-data-was-there-the-answer-was-still-wrong">The data was there. The answer was still wrong.</a><a href="#what-retrieval-cannot-do">What retrieval cannot do</a><a href="#what-worked-instead">What worked instead</a><a href="#five-questions-to-ask-anyone-who-says-we-use-rag">Five questions to ask anyone who says "we use RAG"</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/four-words.html">Watch Four words people misuse</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/agents-vs-automation.html" class="row"><small>Read</small>That is not an agent. That is a flowchart with a chat box.<span>8 min</span></a><a href="../writing/layers-of-an-agent-build.html" class="row"><small>Read</small>The seven layers of an agent build, and where mine actually broke<span>8 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/10-rag-is-not-a-strategy/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

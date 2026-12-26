@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Location intelligence beyond the heat map: scoring demand, presence and opportunity by catchment | Anirudh Syal</title><meta name="description" content="How about 5,800 stores became 1,300 catchments and a short list of 70. Three formulas, their limits, and where an AI agent earns its place.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/geospatial-intelligence.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="Location intelligence beyond the heat map: scoring demand, presence and opportunity by catchment | Anirudh Syal"><meta property="og:description" content="How about 5,800 stores became 1,300 catchments and a short list of 70. Three formulas, their limits, and where an AI agent earns its place."><meta property="og:url" content="https://anirudhsyal.dev/writing/geospatial-intelligence.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/geospatial-intelligence.html", "@type": "Article", "headline": "\"Location intelligence\" is usually a heat map. Here is what it takes to make it a decision.", "description": "How about 5,800 stores became 1,300 catchments and a short list of 70. Three formulas, their limits, and where an AI agent earns its place.", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Location intelligence", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Location intelligence</small></div>
+ <h1>&quot;Location intelligence&quot; is usually a heat map. Here is what it takes to make it a decision.</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-24">24 December 2026</time><span>7 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>Opportunity = demand × (1 − presence), scored per hexagon catchment.</li>
+<li>About 60 of the 70 priority clusters were markets the brand had already entered.</li>
+<li>Use a formula for the map and an agent for reading, watching and explaining.</li>
+</ul>
+<p><strong>From theory to practice: the geospatial piece.</strong></p>
+<p><strong>The theory:</strong> "Our AI-powered location intelligence platform identifies your next high-growth markets in real time."</p>
+<p><strong>The practice:</strong> it is a heat map. It is red where the cities are. You already knew where the cities are.</p>
+<p>I have sat through this demo many times. A map of the country, a glow over the metros, a confident voice. Then someone from finance asks, "Which three pin codes, and why those three?" and the glow has no answer.</p>
+<p>Here is the version that does have an answer. I have built it for a tyre brand: a national network of tyre shops, a few thousand doors counting rivals'. It is not magic. It is three small formulas and a great deal of cleaning.</p>
+<h2 id="start-with-every-door-not-just-yours">Start with every door, not just yours</h2>
+<p>The study began with about 5,800 store records: the brand's own stores and its rivals'. Ten had a location that did not match their address and were removed.</p>
+<p>That first step is where most "intelligence" quietly dies. If the pins are wrong, everything after is decoration. In another build I once shipped a gap of 1,232 "missing services" that turned out to be cash machines, which are not supposed to have that field at all. The number was computed correctly. It was computed from the wrong kind of thing.</p>
+<p>Clean first. Count what you dropped. Say so.</p>
+<h2 id="cut-the-country-into-catchments">Cut the country into catchments</h2>
+<p>A state is not a market. A city is barely one. A person buys within a few kilometres.</p>
+<p>So the country was cut into hexagons, the same grid ride-hailing and delivery companies use, and every store was dropped into its cell. About 5,800 stores became about 1,300 clusters across more than 30 states.</p>
+<p>More than half of those clusters, hold three or more stores. That matters. With fewer than three you are reading noise, so those cells stay in the data and stay off the action maps.</p>
+<h2 id="score-each-cluster-with-three-numbers">Score each cluster with three numbers</h2>
+<p><strong>Demand.</strong> How much is happening here? The signal is review volume: a person who reviews a store has visited it. It is public, it is the same for every brand, and nobody can inflate it from inside. It is log-scaled, because a handful of metro clusters would otherwise drown the rest, then set between 0 and 1.</p>
+<p><strong>Presence.</strong> How much of it is ours? Our stores divided by all the stores in the cluster. Zero is whitespace. One is dominance.</p>
+<p><strong>Opportunity.</strong> Demand × (1 − presence).</p>
+<p>That last line is the whole idea. High demand where you are absent scores high. High demand where you already dominate scores near zero. Low demand scores low whatever you do. One multiplication, and it cannot be fooled by a busy market you already own or an empty one nobody wants.</p>
+<h2 id="then-let-the-arithmetic-choose-the-action">Then let the arithmetic choose the action</h2>
+<p>Every cluster falls into a track by rule, not by opinion:</p>
+<ul>
+<li><strong>Expand:</strong> strong demand, and we are not there at all.</li>
+<li><strong>Cannot miss:</strong> strong demand, we are there, and we hold under 40%.</li>
+<li><strong>Defend:</strong> strong demand, and we hold over 40%.</li>
+<li><strong>Ignore for now:</strong> low demand.</li>
+<li><strong>Monitor:</strong> everything else.</li>
+</ul>
+<p>Across the country, the result was this:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Clusters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cannot miss</td>
+<td>about 60</td>
+</tr>
+<tr>
+<td>Expand or defend</td>
+<td>under 10</td>
+</tr>
+<tr>
+<td>Monitor</td>
+<td>about 200</td>
+</tr>
+<tr>
+<td>Ignore for now</td>
+<td>about 1,000</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>about 1,300</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Read that table again, because it is the opposite of a heat map.</p>
+<p>Seventy clusters deserve money now. One thousand and nineteen can be left alone. And the biggest group that matters is not new markets. It is about 60 places the brand <strong>already entered and under-served</strong>. The growth was not in the whitespace. It was in the gap between demand and share, in markets already proven.</p>
+<p>A heat map would have told this brand to open in big cities. The arithmetic told it to fix sixty-two catchments it was already standing in.</p>
+<h2 id="what-this-does-not-do-said-plainly">What this does not do, said plainly</h2>
+<p>I hold my own work to the same standard I hold the vendors to.</p>
+<ul>
+<li><strong>Review volume is a proxy for demand, not sales.</strong> It favours older stores and denser cities. Until it is tested against a quarter of real sales, it is a strong signal, not a measurement.</li>
+<li><strong>It is a snapshot.</strong> It was true on the day the data was read.</li>
+<li><strong>It counts reviews. It does not read them.</strong></li>
+<li><strong>Every store counts as one door</strong>, flagship or kiosk.</li>
+<li><strong>The thresholds are judgement.</strong> Sensible, and still chosen.</li>
+</ul>
+<p>If your location-intelligence supplier cannot give you their version of this list, they have not looked.</p>
+<h2 id="where-ai-actually-earns-its-place">Where AI actually earns its place</h2>
+<p>Not in drawing the map. A formula draws the map, and a formula is cheaper, faster and the same every time. If automation is enough, use automation.</p>
+<p>The agent earns its place in what a formula cannot do:</p>
+<ol>
+<li><strong>Reading what people wrote.</strong> Not how many reviews, but what they asked for and did not find.</li>
+<li><strong>Watching.</strong> Re-reading each priority catchment every week and saying what changed: a rival opened, a rating slid, a listing lost its hours.</li>
+<li><strong>Checking our own doors.</strong> Is each store findable, in the right category, with the right pin?</li>
+<li><strong>Answering the follow-up.</strong> "Why those three?" in plain words, with the rows behind it, and one proposed action that waits for a yes.</li>
+</ol>
+<p>That is scanning. It sits on top of the scoring. It does not replace it, and it should never be allowed to invent a number the scoring did not produce.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>The scoring here has a long academic line behind it, and the research also marks its limits.</p>
+<p>Catchment thinking goes back to 1964, to the model that treats a trading area as a matter of probability: the chance a shopper uses a place rises with what it offers and falls with the travel time to reach it [1]. That is why I plan by hexagon and not by city. A city boundary is an administrative fact. A catchment is a behavioural one.</p>
+<p>Using reviews as a demand signal is supported, with a warning attached. Economists showed that data from a review platform can track local business activity ahead of official statistics, and that it works better in denser, wealthier and more educated areas [2]. So the signal is real and it is uneven. It is the caveat I listed: review volume favours dense cities.</p>
+<p>A second warning. A study of restaurant revenue found that a one-star rise in rating went with a 5 to 9 percent rise in revenue, but only for independent businesses. For chains it found no such effect [3]. Reviews do not mean the same thing for every kind of business. A model built for one sector should not be carried to another unchanged.</p>
+<p>That is why the last step on my list is a test against real sales.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>Put every store on the map: yours and theirs. Count what you had to throw away.</li>
+<li>Plan by catchment, not by city.</li>
+<li>Score demand, presence and opportunity separately. Multiply only at the end.</li>
+<li>Let a written rule assign the action. Publish the rule.</li>
+<li>Look hardest at where you already are. That is usually where the money is.</li>
+<li>Tag every figure: measured, derived or estimated.</li>
+<li>Add the agent for reading, watching and explaining. Keep it away from the arithmetic.</li>
+<li>Test the demand signal against real sales before you call it predictive.</li>
+</ol>
+<p>Location intelligence is not a colour on a map. It is a short list, a reason for each line, and the nerve to say which thousand places you are going to ignore.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Huff, D. L. (1964). Defining and Estimating a Trading Area. <em>Journal of Marketing, 28</em>(3), 34–38.</li>
+<li>Glaeser, E. L., Kim, H., &amp; Luca, M. (2017). Nowcasting the Local Economy: Using Yelp Data to Measure Economic Activity. NBER Working Paper 24010.</li>
+<li>Luca, M. (2011). Reviews, Reputation, and Revenue: The Case of Yelp.com. Harvard Business School Working Paper 12-016.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 5 of 5 in the series: <strong>Applications</strong>. Read next: 19, Is the pin true? · 20, Where to open the next store. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>Opportunity = demand × (1 − presence), scored per hexagon catchment.</li>
+<li>About 60 of the 70 priority clusters were markets the brand had already entered.</li>
+<li>Use a formula for the map and an agent for reading, watching and explaining.</li>
+</ol>
+<p><em>Part of the series “From theory to practice”: what I learned building an enterprise product with a team of AI agents. Every event is real and dated.</em></p>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#start-with-every-door-not-just-yours">Start with every door, not just yours</a><a href="#cut-the-country-into-catchments">Cut the country into catchments</a><a href="#score-each-cluster-with-three-numbers">Score each cluster with three numbers</a><a href="#then-let-the-arithmetic-choose-the-action">Then let the arithmetic choose the action</a><a href="#what-this-does-not-do-said-plainly">What this does not do, said plainly</a><a href="#where-ai-actually-earns-its-place">Where AI actually earns its place</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/geo-zoom.html">Watch From the country to one street corner</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/was-the-branch-closure-a-mistake.html" class="row"><small>Read</small>You closed the branch. Was it a mistake?<span>7 min</span></a><a href="../writing/open-merge-relocate-renew-store-network.html" class="row"><small>Read</small>Open, merge, relocate, renew: the four decisions a store network keeps getting wrong<span>7 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/13-geospatial-intelligence/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

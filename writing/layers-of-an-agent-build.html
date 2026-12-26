@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The seven layers of an AI agent build, and where 242 failures landed | Anirudh Syal</title><meta name="description" content="Model, harness, tools, guards, agency, experience, orchestration. Where the failures in a real enterprise agent build actually fell.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/layers-of-an-agent-build.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="The seven layers of an AI agent build, and where 242 failures landed | Anirudh Syal"><meta property="og:description" content="Model, harness, tools, guards, agency, experience, orchestration. Where the failures in a real enterprise agent build actually fell."><meta property="og:url" content="https://anirudhsyal.dev/writing/layers-of-an-agent-build.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/layers-of-an-agent-build.html", "@type": "Article", "headline": "The seven layers of an agent build, and where mine actually broke", "description": "Model, harness, tools, guards, agency, experience, orchestration. Where the failures in a real enterprise agent build actually fell.", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Agent design", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Agent design</small></div>
+ <h1>The seven layers of an agent build, and where mine actually broke</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-24">24 December 2026</time><span>8 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>Guards took 56 failures, orchestration 46, proof 46. The model has no class of its own.</li>
+<li>The harness, not the model, decides most of what a demo shows you.</li>
+<li>Write your agency dial as three lists: never, with a yes, free.</li>
+</ul>
+<p><strong>From theory to practice: a side piece.</strong></p>
+<p><strong>The theory:</strong> "We're building agents." Said by the person choosing a model, the person wiring a workflow tool, the person writing a prompt, and the person designing a chat screen. All in the same meeting. All nodding.</p>
+<p><strong>The practice:</strong> they are working on four different layers and do not know it. So nobody owns the three layers in between.</p>
+<p>"Building an agent" is not one job. It is a stack. When people skip the vocabulary, they skip the layers, and the skipped layers are where my failures were.</p>
+<p>I logged 242 failures in three months of building an enterprise product with a team of AI agents. Here is the stack as I now draw it, with the number of failures that landed on each layer.</p>
+<h2 id="the-stack">The stack</h2>
+<p><strong>1. The model.</strong> The brain you rent. It reads, reasons and writes. You choose it. You do not build it.</p>
+<p><strong>2. The harness.</strong> The loop around the model. It hands the model its tools, keeps the context, runs each tool call, feeds back the result, enforces time and cost limits, retries, and decides when to stop. If the model is the engine, the harness is the rest of the car.</p>
+<p><strong>3. Tools and data.</strong> What the agent can reach, and in what shape. Typed reads. One door for writes. One function per figure. Adapters to outside systems.</p>
+<p><strong>4. Guards.</strong> What is allowed, held in code. The wall between customers. Spend caps. Secrets. Checks on every answer on the way out.</p>
+<p><strong>5. Agency.</strong> How much it may decide alone. This is a dial, not a switch. In my product there are three settings: never; yes with a fresh approval from the person on a signed card; and free to do, for reads inside the person's scope.</p>
+<p><strong>6. Experience.</strong> What the person sees. What the agent sends, what the screen draws, and how a result becomes a durable object someone can edit.</p>
+<p><strong>7. Orchestration.</strong> More than one agent. Who orders, who builds, who judges, how work is handed over, and one road to ship.</p>
+<p>Under all seven sits ordinary <strong>code and operations</strong>: deploys, machines, version control. And across all seven runs <strong>proof</strong>: tests, repeated scoring, walks on the real screen.</p>
+<h2 id="where-242-failures-landed">Where 242 failures landed</h2>
+<p>I sorted every row in my record by layer.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Failures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The model</td>
+<td>no class of its own</td>
+</tr>
+<tr>
+<td>The harness</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Tools and data</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Guards</td>
+<td>56</td>
+</tr>
+<tr>
+<td>Experience</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>46</td>
+</tr>
+<tr>
+<td>Proof</td>
+<td>46</td>
+</tr>
+<tr>
+<td>Code and operations</td>
+<td>50</td>
+</tr>
+</tbody>
+</table></div>
+<p>Look at the top line.</p>
+<p>I have rows where the model stopped mid-thought or bound two real numbers into one wrong sentence. I do not have a class called "the model was not smart enough". The thing everybody compares, benchmarks and argues about is the layer that hurt me least.</p>
+<p>Now look at where the meeting spends its time. Model choice and the chat screen. Layers 1 and 6. Seven failures between them.</p>
+<h2 id="what-each-layer-looks-like-when-it-breaks">What each layer looks like when it breaks</h2>
+<p><strong>Harness.</strong> On 20 November my agent's own 110-second time limit was killing long turns. Honest, slow work, cut off by its own loop. The same week, a failed tool call was never recorded as made, so the loop fired the same read again. None of this is the model. It is the car, not the engine.</p>
+<p><strong>Tools and data.</strong> One average showed four values on four screens. A page said "0" for a figure nobody had read. An outside call failed 90,984 times out of 90,984 because one parameter was in the wrong letter case.</p>
+<p><strong>Guards.</strong> The biggest pile, for one reason: most of my guards started life as sentences. A spend cap of $32 that was a line in a rule book; real spend $61.70. Five guards in code found blind in one night. One customer's search term on another customer's board, through a cache key.</p>
+<p><strong>Agency.</strong> I count these under guards, but they deserve their own name. A user said "draft only" and the agent called the write anyway. Nothing was posted, because every write is a proposal that waits for a yes. That dial is the difference between an embarrassing log line and an incident.</p>
+<p><strong>Experience.</strong> A plan the user said not to start, drawn as "7 of 7 done" in green. Rows that could not open, because the answer carried no id.</p>
+<p><strong>Orchestration.</strong> 170 of 3,704 orders between agents never acknowledged. Every agent idle for five hours on the night before a demo, twice.</p>
+<p><strong>Proof.</strong> A "full" test run that was 122 files out of 2,650, for 25 days. Twelve branches landed on zero passing tests.</p>
+<p><strong>Code and operations.</strong> A deploy "verified" three times by loading a page while the product was dead. Overnight work on a laptop that went to sleep.</p>
+<h2 id="the-word-everyone-misuses-harness">The word everyone misuses: harness</h2>
+<p>If you take one term from this piece, take this one.</p>
+<p>When a demo impresses you, you are mostly looking at a harness: how it manages context, which tools it offers, how it recovers from a bad step, when it stops. Two products on the same model can behave completely differently because of it.</p>
+<p>So "which model do you use?" is the wrong first question. Ask:</p>
+<ul>
+<li>What happens when a tool call fails?</li>
+<li>What is the time and cost limit per turn, and what does the user see when it is hit?</li>
+<li>When the user corrects it mid-turn, does it steer or restart?</li>
+<li>When it does not know, does it say so?</li>
+</ul>
+<p>Those are harness questions. They tell you more than the model's name.</p>
+<h2 id="and-the-word-everyone-inflates-agency">And the word everyone inflates: agency</h2>
+<p>Agency is not "it feels autonomous". It is a list of what the system may do without asking, written down, held in code.</p>
+<p>More agency is not better. The right amount is the least that gets the job done. Mine reads freely inside the person's scope and writes nothing without a yes. That is low agency, on purpose, and it is the reason my worst rows are wrong numbers and not wrong actions.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>Others have drawn this picture. The drawings agree on what is small.</p>
+<p>The original is from 2015: a diagram of a production machine learning system in which the learning code is a small box in the middle, with the caption that "only a small fraction of real-world ML systems is composed of the ML code" [1]. My table of failures by layer is that diagram, redrawn for agents with a count on each box.</p>
+<p>For the layers nearest the model, a 2023 framework describes a language agent as "modular memory components, a structured action space to interact with internal memory and external environments, and a generalized decision-making process to choose actions" [2]. Memory, actions, decisions: that is the harness, the tools and the agency dial, named by researchers.</p>
+<p>On the harness mattering: a 2024 study of coding agents showed that the interface built around the model "significantly enhances" what the agent can do [3]. Same model, different harness, different result. So when a demo impresses you, ask what you are looking at.</p>
+<p>And on where failures land: the largest published taxonomy of multi-agent failures groups them into system design, inter-agent misalignment and task verification [4]. None of the three is "the model was not clever enough". Neither is any row of mine.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>Draw the seven layers for your build. Put one owner's name on each.</li>
+<li>Find the layers with no name. Those are your next failures.</li>
+<li>Ask every vendor which layers they sell. Most sell one or two and imply seven.</li>
+<li>Spend where the failures are: guards, orchestration, proof, operations. Not on a fourth model bake-off.</li>
+<li>Write your agency dial down as three lists: never, with a yes, free.</li>
+<li>Run proof across every layer, on the real screen.</li>
+</ol>
+<p>The model is one layer in seven, and it is the one you rent. The other six are the product.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Sculley, D., Holt, G., Golovin, D., et al. (2015). Hidden Technical Debt in Machine Learning Systems. <em>Advances in Neural Information Processing Systems 28</em>.</li>
+<li>Sumers, T. R., Yao, S., Narasimhan, K., &amp; Griffiths, T. L. (2023). Cognitive Architectures for Language Agents. arXiv:2309.02427.</li>
+<li>Yang, J., Jimenez, C. E., Wettig, A., et al. (2024). SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. arXiv:2405.15793.</li>
+<li>Cemri, M., Pan, M. Z., Yang, S., et al. (2025). Why Do Multi-Agent LLM Systems Fail? arXiv:2503.13657.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 1 of 5 in the series: <strong>Foundation</strong>. Read next: 02, The architecture · 05, Guards are code. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>Guards took 56 failures, orchestration 46, proof 46. The model has no class of its own.</li>
+<li>The harness, not the model, decides most of what a demo shows you.</li>
+<li>Write your agency dial as three lists: never, with a yes, free.</li>
+</ol>
+<p><em>Part of the series “From theory to practice”: what I learned building an enterprise product with a team of AI agents. Every event is real and dated.</em></p>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#the-stack">The stack</a><a href="#where-242-failures-landed">Where 242 failures landed</a><a href="#what-each-layer-looks-like-when-it-breaks">What each layer looks like when it breaks</a><a href="#the-word-everyone-misuses-harness">The word everyone misuses: harness</a><a href="#and-the-word-everyone-inflates-agency">And the word everyone inflates: agency</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/four-words.html">Watch Four words people misuse</a><a href="../films/failure-map.html">Watch The failure map: 242 failures by layer</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/rag-is-not-a-strategy.html" class="row"><small>Read</small>&quot;We use RAG&quot; is not an answer<span>7 min</span></a><a href="../writing/agent-protocols-a2a-ucp-acp.html" class="row"><small>Read</small>A2A, UCP, ACP: a plain map for people who have been nodding along<span>8 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/11-layers-of-an-agent-build/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

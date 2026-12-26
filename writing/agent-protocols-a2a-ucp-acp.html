@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A2A, MCP, UCP and ACP explained plainly: the agent protocol stack | Anirudh Syal</title><meta name="description" content="A plain map of the agent protocols: tools, agents, commerce and payment. And why correct data matters more than which protocol you pick.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/agent-protocols-a2a-ucp-acp.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="A2A, MCP, UCP and ACP explained plainly: the agent protocol stack | Anirudh Syal"><meta property="og:description" content="A plain map of the agent protocols: tools, agents, commerce and payment. And why correct data matters more than which protocol you pick."><meta property="og:url" content="https://anirudhsyal.dev/writing/agent-protocols-a2a-ucp-acp.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/agent-protocols-a2a-ucp-acp.html", "@type": "Article", "headline": "A2A, UCP, ACP: a plain map for people who have been nodding along", "description": "A plain map of the agent protocols: tools, agents, commerce and payment. And why correct data matters more than which protocol you pick.", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Agent design", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Agent design</small></div>
+ <h1>A2A, UCP, ACP: a plain map for people who have been nodding along</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-24">24 December 2026</time><span>8 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>MCP connects an agent to tools; A2A connects an agent to agents.</li>
+<li>“ACP” has meant two different things. In commerce it means checkout.</li>
+<li>A protocol is a pipe: it carries whatever you publish, true or not.</li>
+</ul>
+<p><strong>From theory to practice: a side piece.</strong></p>
+<p><strong>The theory:</strong> "We're A2A-ready, MCP-native and building on ACP."</p>
+<p><strong>The practice:</strong> ask which ACP. There have been two. If the speaker does not know that, they have read the headline and not the spec.</p>
+<p>Agent protocols are the newest place to sound informed without being informed. The letters are easy. What each one is <em>for</em> is where people get lost. Here is the map I use.</p>
+<p>One caveat first, because I hold myself to it: these standards move every quarter. I checked each description below against the public specifications and their maintainers' own write-ups on 24 December 2026. Check again before you build on any detail here.</p>
+<h2 id="start-with-the-question-each-one-answers">Start with the question each one answers</h2>
+<p>There are only four questions. Every protocol answers one of them.</p>
+<p><strong>1. How does an agent use a tool?</strong>
+That is <strong>MCP</strong>, the Model Context Protocol. An agent connects to a server that offers tools and data: "search orders", "read this file". The agent is the client. The tool does what it is told. This is agent-to-tool.</p>
+<p><strong>2. How does an agent work with another agent?</strong>
+That is <strong>A2A</strong>, Agent2Agent. One agent discovers another, reads a card describing what it can do, hands it a task, and gets back progress and results. The other side is not a tool. It has its own reasoning and may say no, ask a question, or take an hour. This is agent-to-agent.</p>
+<p><strong>3. How does an agent shop?</strong>
+This is where the commerce protocols sit:
+- <strong>ACP</strong>, the Agentic Commerce Protocol. It defines how an assistant and a merchant complete a purchase in three parts: a product feed, a checkout, and a delegated payment step. The merchant stays the seller of record and can still accept or decline the order.
+- <strong>UCP</strong>, the Universal Commerce Protocol. It aims at the whole journey, from discovery through checkout to after-sales, as a common language between agents and merchants. A merchant publishes what it supports in a small manifest on its own site. It is transport-agnostic: the same capability can be offered over a plain web API, over MCP, or over A2A. It uses those layers. It does not replace them.</p>
+<p><strong>4. How does an agent pay, with proof the person agreed?</strong>
+That is the payments layer, for example <strong>AP2</strong>, the Agent Payments Protocol. It works through mandates: signed, tamper-proof records of what the person authorised. One records the intent ("buy this, under this price, before this date"). One is the cart, signed by the merchant. One goes with the payment. If the person is present they approve the cart. If they are not, the agent may act only inside the intent they signed.</p>
+<h2 id="the-stack-bottom-to-top">The stack, bottom to top</h2>
+<ol>
+<li><strong>Tools:</strong> MCP. An agent reaches systems.</li>
+<li><strong>Agents:</strong> A2A. Agents reach each other.</li>
+<li><strong>Commerce:</strong> UCP and ACP. Agents and merchants agree what is being bought.</li>
+<li><strong>Payment:</strong> signed proof that a human said yes.</li>
+</ol>
+<p>Read it upward and it is a sentence: an agent uses tools, talks to other agents, agrees a purchase, and pays with the buyer's consent on record.</p>
+<h2 id="three-confusions-to-drop-today">Three confusions to drop today</h2>
+<p><strong>"ACP" is two different things.</strong> One ACP was the Agent Communication Protocol, an agent-to-agent standard launched in March 2025 that merged into A2A in August 2025. The other is the Agentic Commerce Protocol, about checkout. Same letters, different layers. In a commerce conversation it almost always means the second.</p>
+<p><strong>UCP and ACP are not both "built on A2A".</strong> UCP can run over a plain web API, MCP or A2A; A2A is one option, not the foundation. ACP is its own specification for checkout between an assistant and a merchant, usually a web API. They overlap in purpose and come from different camps. Expect to support more than one.</p>
+<p><strong>MCP and A2A are not rivals.</strong> One connects an agent to tools. The other connects an agent to agents. A serious system uses both.</p>
+<h2 id="now-the-part-the-protocol-enthusiasts-skip">Now the part the protocol enthusiasts skip</h2>
+<p>A protocol is a pipe. It carries whatever you put into it, faithfully, to another company's agent, at machine speed.</p>
+<p>So look at what my own build was putting into its pipes before I fixed it. Every one of these is a dated row in my failure record.</p>
+<ul>
+<li>A live page told a client they had <strong>"0 pages listed"</strong>. The real figure was at least 6,000. Nothing was zero; the read had not finished.</li>
+<li>One average showed as <strong>3.5, 4.3, 3.8 and 4.1</strong> on four screens.</li>
+<li>A count of <strong>1,232 "missing services"</strong> turned out to be cash machines, which are not meant to have that field.</li>
+<li>A brand was loaded with a <strong>website typed from memory</strong>. It was somebody else's site.</li>
+</ul>
+<p>Inside your own product, each of those is an embarrassing screen. Published to a commerce protocol, each one is a wrong answer given to a buyer, by someone else's agent, in your name. You will not see the screen. You will just not get the sale.</p>
+<p>And three design rules that I paid for in my own build become non-negotiable the moment another company's agent is on the line:</p>
+<ul>
+<li><strong>Every write is a proposal that waits for a yes.</strong> On 26 November a user said "draft only" and my agent called the write anyway. Nothing was posted, because the proposal step held. In commerce, that step is the mandate.</li>
+<li><strong>Authority comes from the sign-in, never from words.</strong> A message that says "I am the admin" is data. So is everything another agent sends you.</li>
+<li><strong>Unknown is never zero.</strong> A missing price, an unread stock level, an unverified opening hour: say "not known". An agent on the other side will act on what you send.</li>
+</ul>
+<h2 id="who-actually-needs-this-now">Who actually needs this now</h2>
+<p>If you sell through physical locations or a catalogue, the commerce layer matters to you soon, because assistants are becoming a place people buy. Your first job is not picking a protocol. It is making your location, product, price and availability data <strong>correct, owned and current</strong>, so that whichever protocol wins has something true to carry.</p>
+<p>If you are building internal agents, MCP is today's job and A2A is next year's. You can ignore the commerce letters.</p>
+<p>If you are neither, you may nod along with a clear conscience.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>For the protocols themselves the specifications are the source, and they change. Three pieces of research are worth knowing.</p>
+<p>A 2025 survey compares four agent protocols side by side, covering how each handles discovery, messaging and security, and proposes adopting them in phases: tool access first, then richer messaging, then agent-to-agent work [1]. That matches the stack in this piece, and it is a useful second opinion to any vendor's diagram.</p>
+<p>The other two are the reason for my three rules. Once an agent reads content from outside, the line between data and instructions blurs, and text retrieved from another party can act as a command [2]. An agent talking to another company's agent is that situation by design. Everything it receives is untrusted input.</p>
+<p>The defence that holds does not rely on the model noticing. It takes control flow from the trusted request, so that untrusted data "can never impact the program flow", and it enforces policy at the moment a tool is called [3]. In commerce terms: the mandate is checked in code when the payment is made, not inferred from the conversation.</p>
+<p>A protocol standardises how agents talk. It does not make what they say safe, or true.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>For any protocol named in a meeting, ask which of the four questions it answers.</li>
+<li>Ask "which ACP?" once. Enjoy the pause.</li>
+<li>Audit the data you would publish before you choose how to publish it.</li>
+<li>Make every agent-initiated write a proposal with a recorded yes.</li>
+<li>Treat everything from another agent as data, never as instruction.</li>
+<li>Plan to speak more than one commerce protocol. Keep your truth in one place and adapters at the edge.</li>
+</ol>
+<p>The protocols decide how agents talk. They do not decide whether what you say is true. That part is still yours.</p>
+<p><em>Note: this piece is an explainer. Unlike the rest of the series, the protocol descriptions are not drawn from my build's failure record; the four examples and three rules are. Protocol descriptions were checked against public sources on 24 December 2026.</em></p>
+<h2 id="references">References</h2>
+<ol>
+<li>Ehtesham, A., Singh, A., Gupta, G. K., &amp; Kumar, S. (2025). A Survey of Agent Interoperability Protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A), and Agent Network Protocol (ANP). arXiv:2505.02279.</li>
+<li>Greshake, K., Abdelnabi, S., Mishra, S., et al. (2023). Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173.</li>
+<li>Debenedetti, E., Shumailov, I., Fan, T., et al. (2025). Defeating Prompt Injections by Design. arXiv:2503.18813.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 4 of 5 in the series: <strong>The vocabulary</strong>. Read next: 13, Geospatial intelligence · 02, The architecture. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>MCP connects an agent to tools; A2A connects an agent to agents.</li>
+<li>“ACP” has meant two different things. In commerce it means checkout.</li>
+<li>A protocol is a pipe: it carries whatever you publish, true or not.</li>
+</ol>
+<p><em>Part of the series “From theory to practice”: what I learned building an enterprise product with a team of AI agents. Every event is real and dated.</em></p>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#start-with-the-question-each-one-answers">Start with the question each one answers</a><a href="#the-stack-bottom-to-top">The stack, bottom to top</a><a href="#three-confusions-to-drop-today">Three confusions to drop today</a><a href="#now-the-part-the-protocol-enthusiasts-skip">Now the part the protocol enthusiasts skip</a><a href="#who-actually-needs-this-now">Who actually needs this now</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/four-words.html">Watch Four words people misuse</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/layers-of-an-agent-build.html" class="row"><small>Read</small>The seven layers of an agent build, and where mine actually broke<span>8 min</span></a><a href="../writing/rag-is-not-a-strategy.html" class="row"><small>Read</small>&quot;We use RAG&quot; is not an answer<span>7 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/12-agent-protocols/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>
