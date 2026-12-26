@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /players/
+Sitemap: https://anirudhsyal.dev/sitemap.xml

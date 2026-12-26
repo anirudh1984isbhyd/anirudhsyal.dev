@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auditing branch closures with geospatial data: eight dimensions against three | Anirudh Syal</title><meta name="description" content="A network closed branches on three variables. Scored on eight, most of a sample sat in catchments with live demand. How to audit a closure honestly.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/was-the-branch-closure-a-mistake.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="Auditing branch closures with geospatial data: eight dimensions against three | Anirudh Syal"><meta property="og:description" content="A network closed branches on three variables. Scored on eight, most of a sample sat in catchments with live demand. How to audit a closure honestly."><meta property="og:url" content="https://anirudhsyal.dev/writing/was-the-branch-closure-a-mistake.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/was-the-branch-closure-a-mistake.html", "@type": "Article", "headline": "You closed the branch. Was it a mistake?", "description": "A network closed branches on three variables. Scored on eight, most of a sample sat in catchments with live demand. How to audit a closure honestly.", "datePublished": "2026-12-25", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Location intelligence", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Location intelligence</small></div>
+ <h1>You closed the branch. Was it a mistake?</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-25">25 December 2026</time><span>7 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>A network chose its closures on three variables. Scored on eight, 83 of a sample of 100 sat in catchments with live demand.</li>
+<li>Rivals who stay are evidence of demand. A neglected listing can make a good branch look quiet enough to close.</li>
+<li>The sample was not random, and every closure failed something. Score the branches you kept before you believe the table.</li>
+</ul>
+<p><strong>From theory to practice: the geospatial layer, part two.</strong></p>
+<p><strong>The theory:</strong> "We rationalised the network using data."</p>
+<p><strong>The practice:</strong> the data was three columns. Latitude, longitude, and how long the branch had been open.</p>
+<p>Closing a branch is the most confident decision a network makes. It is rarely revisited, because the evidence that it was wrong belongs to someone else: the rival who stayed. Here is what it looks like when you go back and check.</p>
+<h2 id="the-audit">The audit</h2>
+<p><em>Network figures are rounded so the network cannot be identified. The pattern is exact; the counts are approximate.</em></p>
+<p>A stock-broking firm had closed several thousand partner locations. Its model for choosing them used three variables: where the branch was, and its tenure.</p>
+<p>We took a sample of 100 closed locations across more than 20 cities and a dozen states and scored each one on eight things the original decision had not seen:</p>
+<ol>
+<li><strong>Catchment demand.</strong> Are people nearby searching, calling and asking for directions for this service?</li>
+<li><strong>Affluence.</strong> Can the people here afford it?</li>
+<li><strong>Road network.</strong> Can they actually reach the branch?</li>
+<li><strong>Long-run prosperity.</strong> Has this area been well-off for years, or only recently?</li>
+<li><strong>Associated buying.</strong> Are people here buying the neighbouring products?</li>
+<li><strong>Footfall.</strong> How many people pass the commercial streets around it?</li>
+<li><strong>Competitor density.</strong> How many rivals are within 2.5 km?</li>
+<li><strong>Establishment density.</strong> How much business is there at all?</li>
+</ol>
+<p>Each is scored from 0 to 1 against the whole country, with a line above which closing looks questionable.</p>
+<h2 id="what-came-back">What came back</h2>
+<p>Out of the 100:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Closures above the line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catchment demand</td>
+<td>83</td>
+</tr>
+<tr>
+<td>Affluence</td>
+<td>68</td>
+</tr>
+<tr>
+<td>Road network</td>
+<td>59</td>
+</tr>
+<tr>
+<td>Long-run prosperity</td>
+<td>55</td>
+</tr>
+<tr>
+<td>Associated buying</td>
+<td>54</td>
+</tr>
+<tr>
+<td>Footfall</td>
+<td>51</td>
+</tr>
+<tr>
+<td>Competitor density</td>
+<td>46</td>
+</tr>
+<tr>
+<td>Establishment density</td>
+<td>37</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thirty closures were above the line on six or more of the eight. Fifty-eight on three to five. Twelve on two.</p>
+<p>One location scored between 0.71 and 0.99 on every dimension. Seventeen rival outlets sat within 2.5 km of it. They stayed. The network left.</p>
+<h2 id="the-idea-that-turns-the-usual-logic-over">The idea that turns the usual logic over</h2>
+<p>Most closure models treat rivals as a reason to go. Crowded market, thin share, leave.</p>
+<p>This audit reads rivals the other way. Seventeen competitors paying rent on the same streets is seventeen independent votes that the demand is real. They have done your market research and published the result as a shopfront.</p>
+<p>And the opposite case is not a reason to leave either. One closed location had almost no rivals near it, with affluence at 0.88 and demand at 0.82. No competition in a rich, searching catchment is not an empty market. It is an unclaimed one.</p>
+<h2 id="the-part-nobody-expects-a-bad-listing-can-close-a-good-branch">The part nobody expects: a bad listing can close a good branch</h2>
+<p>This is the finding I would put on the first slide.</p>
+<p>Demand in this model is read partly from calls and direction requests on each branch's public listing. Those only happen when someone finds the listing. A branch with no reviews ranks lower, is found less, and so generates fewer calls.</p>
+<p>In some clusters, half the network's branches had no reviews at all. Rivals in one cluster were collecting about 20 reviews per branch per year against the network's 12.</p>
+<p>Follow the chain. A neglected listing makes a branch look quiet. A quiet-looking branch goes on the closure list. The closure "confirms" the model. Nobody ever learns that the demand was there and simply could not find the door.</p>
+<p>That is why hygiene work and strategy work are the same work. If your listings are wrong, your network decisions are being made on a distorted picture of your own demand.</p>
+<h2 id="now-the-honest-part">Now the honest part</h2>
+<p>I have shown you a striking table. Here is how I would attack it if a supplier showed it to me. I hold my own work to this.</p>
+<p><strong>The sample was not random.</strong> It was weighted toward the cities where closures were heaviest. So "83 of 100" describes this sample. It does not describe the thousands not examined, and nobody should multiply it out.</p>
+<p><strong>Every one of the 100 was above the line on at least two dimensions.</strong> A test that everything fails is not yet separating good closures from bad ones. The check that matters: score 100 branches the network kept open. If most of those look the same, the model is describing cities, not mistakes.</p>
+<p><strong>Seven of the eight lines sit at 0.70.</strong> That is a starting value, not a fitted one.</p>
+<p><strong>The eight overlap.</strong> Affluence, prosperity, establishment density and associated buying tend to rise together. "Above the line on four" may be one fact counted four times.</p>
+<p><strong>Above the line is not the same as wrong.</strong> A branch can sit in a rich, busy catchment and still lose money because of its rent, its manager or its floor. The audit shows which closures to re-examine. It does not prove any single one was a mistake. Only an outcome does that: what happened to demand in that catchment in the year after, and who captured it.</p>
+<p>None of this weakens the method. It is what turns a strong slide into a result a finance head will sign.</p>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>Three old results and one recent one sit behind this piece.</p>
+<p>Why read rivals as a signal? Because sellers cluster for a reason. A 1929 paper showed that competing sellers are drawn toward the same location, and it has shaped location theory since [1]. Seventeen rivals on your street are not an accident. They are where the customers are.</p>
+<p>Why do I insist the sample cannot be multiplied out? Because a result estimated from a sample that was not chosen at random is biased in a way that has a name and a Nobel prize attached: sample selection bias [2]. A sample weighted toward the heaviest closures tells you about the heaviest closures.</p>
+<p>Why is "above the line" not "wrong"? A useful distinction from economics: some decisions need a prediction and some need a cause [3]. "Is there demand in this catchment?" is a prediction, and the audit answers it. "Did closing this branch lose us money?" is a causal question. Only an outcome, or a comparison with branches that stayed open, answers that.</p>
+<p>And on the demand signal: review-platform data does track local business activity, but more reliably in dense, well-off areas [4]. Which is where most of this sample sat. Another reason to test it elsewhere.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>List what your last closure decision actually used. If it fits on one hand, go back.</li>
+<li>Score closed locations on demand, wealth, access and rivals, not on tenure.</li>
+<li>Read rival density as evidence of demand before reading it as a threat.</li>
+<li>Check listing health before you trust any demand figure taken from listings.</li>
+<li>Score a matching set of branches you kept. Without it you cannot tell a mistake from a city.</li>
+<li>Follow one closed catchment for a year. Who got the customers?</li>
+<li>Put a gate on the next closure: no branch closes without this check.</li>
+</ol>
+<p>The cheapest branch to open is the one you should not have closed.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Hotelling, H. (1929). Stability in Competition. <em>The Economic Journal, 39</em>(153), 41–57.</li>
+<li>Heckman, J. J. (1979). Sample Selection Bias as a Specification Error. <em>Econometrica, 47</em>(1), 153–161.</li>
+<li>Kleinberg, J., Ludwig, J., Mullainathan, S., &amp; Obermeyer, Z. (2015). Prediction Policy Problems. <em>American Economic Review, 105</em>(5), 491–495.</li>
+<li>Glaeser, E. L., Kim, H., &amp; Luca, M. (2017). Nowcasting the Local Economy: Using Yelp Data to Measure Economic Activity. NBER Working Paper 24010.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 5 of 5 in the series: <strong>Applications</strong>. Read next: 17, Open, merge, relocate, renew · 20, Where to open the next store. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>A network chose its closures on three variables. Scored on eight, 83 of a sample of 100 sat in catchments with live demand.</li>
+<li>Rivals who stay are evidence of demand. A neglected listing can make a good branch look quiet enough to close.</li>
+<li>The sample was not random, and every closure failed something. Score the branches you kept before you believe the table.</li>
+</ol>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#the-audit">The audit</a><a href="#what-came-back">What came back</a><a href="#the-idea-that-turns-the-usual-logic-over">The idea that turns the usual logic over</a><a href="#the-part-nobody-expects-a-bad-listing-can-close-a-good-branch">The part nobody expects: a bad listing can close a good branch</a><a href="#now-the-honest-part">Now the honest part</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/geo-decisions.html">Watch Six decisions a map should make</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/open-merge-relocate-renew-store-network.html" class="row"><small>Read</small>Open, merge, relocate, renew: the four decisions a store network keeps getting wrong<span>7 min</span></a><a href="../writing/two-questions-one-map-buyers-and-makers.html" class="row"><small>Read</small>Two questions, one map: where the buyers are missed, and where the makers have no outlet<span>7 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/16-was-the-closure-a-mistake/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

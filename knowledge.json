@@ -1,0 +1,227 @@
+[
+  {
+    "name": "Why agentic builds fail in enterprises",
+    "type": "article",
+    "topic": "Engineering",
+    "description": "Three months building an enterprise product with AI agents, and 242 logged failures. Almost none were the model. Here is what actually broke.",
+    "url": "https://anirudhsyal.dev/writing/agentic-builds-fail.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "The right enterprise architecture for an agent",
+    "type": "article",
+    "topic": "Engineering",
+    "description": "The architecture that makes an AI agent safe in front of a customer, and the dated failure that paid for each part of it.",
+    "url": "https://anirudhsyal.dev/writing/enterprise-agent-architecture.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "The orchestration layer: one lead, lanes, contracts, one road to ship",
+    "type": "article",
+    "topic": "Engineering",
+    "description": "170 of 3,704 orders between my AI agents were never acknowledged. What it takes to make a team of agents work as a team.",
+    "url": "https://anirudhsyal.dev/writing/agent-orchestration-layer.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "How the UI is hydrated: what the agent sends, what the screen draws",
+    "type": "article",
+    "topic": "Engineering",
+    "description": "An agentic screen has three parties: what the experience needs, what the agent sends, and what the front end draws. Most bugs live between them.",
+    "url": "https://anirudhsyal.dev/writing/agent-ui-hydration.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "Guards are code: why a rule in a prompt is not built",
+    "type": "article",
+    "topic": "Engineering",
+    "description": "Four behaviours argued with the model in the prompt, four losses. Why guardrails belong in code, and where code guards go wrong too.",
+    "url": "https://anirudhsyal.dev/writing/guards-are-code.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "What I got right",
+    "type": "article",
+    "topic": "Engineering",
+    "description": "Of 242 logged failures, 16 were caught before they cost anything. Each was caught by a second, independent check that read evidence.",
+    "url": "https://anirudhsyal.dev/writing/what-i-got-right.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "How I learned not to break it: the failures, and the rule each one made",
+    "type": "article",
+    "topic": "Engineering",
+    "description": "I traced every rule my failures produced. 95 broke again and 23 held. The ones that held had become part of a tool.",
+    "url": "https://anirudhsyal.dev/writing/rules-that-broke.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "The checklist: what to do to get an enterprise agent build right",
+    "type": "article",
+    "topic": "Engineering",
+    "description": "The list I would hand myself on day one of an enterprise agent build. One test for every line: if someone ignores it, does something fail?",
+    "url": "https://anirudhsyal.dev/writing/agent-build-checklist.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "That is not an agent. That is a flowchart with a chat box.",
+    "type": "article",
+    "topic": "Agent design",
+    "description": "Most “AI agents” are workflows with a chat box. One test to tell them apart, and the cases where automation is the better tool.",
+    "url": "https://anirudhsyal.dev/writing/agents-vs-automation.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "\"We use RAG\" is not an answer",
+    "type": "article",
+    "topic": "Agent design",
+    "description": "In 242 logged failures, the right data almost always existed. Scope, plumbing and arithmetic broke the answer, not retrieval.",
+    "url": "https://anirudhsyal.dev/writing/rag-is-not-a-strategy.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "The seven layers of an agent build, and where mine actually broke",
+    "type": "article",
+    "topic": "Agent design",
+    "description": "Model, harness, tools, guards, agency, experience, orchestration. Where the failures in a real enterprise agent build actually fell.",
+    "url": "https://anirudhsyal.dev/writing/layers-of-an-agent-build.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "A2A, UCP, ACP: a plain map for people who have been nodding along",
+    "type": "article",
+    "topic": "Agent design",
+    "description": "A plain map of the agent protocols: tools, agents, commerce and payment. And why correct data matters more than which protocol you pick.",
+    "url": "https://anirudhsyal.dev/writing/agent-protocols-a2a-ucp-acp.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "\"Location intelligence\" is usually a heat map. Here is what it takes to make it a decision.",
+    "type": "article",
+    "topic": "Location intelligence",
+    "description": "How about 5,800 stores became 1,300 catchments and a short list of 70. Three formulas, their limits, and where an AI agent earns its place.",
+    "url": "https://anirudhsyal.dev/writing/geospatial-intelligence.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "Your company's memory lives in inboxes. Agents forget everything. That is the opportunity.",
+    "type": "article",
+    "topic": "Memory",
+    "description": "Agents forget everything between sessions. Built properly, that forces a company to turn emails, decisions, tickets and chats into a real record.",
+    "url": "https://anirudhsyal.dev/writing/institutional-memory-ai-agents.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "What a company that remembers can do",
+    "type": "article",
+    "topic": "Memory",
+    "description": "Patterns you can query, work that compounds, newcomers useful on day one, decisions made once. What a wired company memory buys, with dated examples.",
+    "url": "https://anirudhsyal.dev/writing/what-institutional-memory-buys.html",
+    "date": "2026-12-24"
+  },
+  {
+    "name": "You closed the branch. Was it a mistake?",
+    "type": "article",
+    "topic": "Location intelligence",
+    "description": "A network closed branches on three variables. Scored on eight, most of a sample sat in catchments with live demand. How to audit a closure honestly.",
+    "url": "https://anirudhsyal.dev/writing/was-the-branch-closure-a-mistake.html",
+    "date": "2026-12-25"
+  },
+  {
+    "name": "Open, merge, relocate, renew: the four decisions a store network keeps getting wrong",
+    "type": "article",
+    "topic": "Location intelligence",
+    "description": "About 350 stores within a kilometre of a sister store, each healthy on paper. How to make the four big network decisions from the map, and prove them.",
+    "url": "https://anirudhsyal.dev/writing/open-merge-relocate-renew-store-network.html",
+    "date": "2026-12-25"
+  },
+  {
+    "name": "Two questions, one map: where the buyers are missed, and where the makers have no outlet",
+    "type": "article",
+    "topic": "Location intelligence",
+    "description": "A sales outlet needs buyers. A production unit needs makers. Why one location score is wrong for both, and how to score a map twice.",
+    "url": "https://anirudhsyal.dev/writing/two-questions-one-map-buyers-and-makers.html",
+    "date": "2026-12-25"
+  },
+  {
+    "name": "Before you score a single market: is the pin even true?",
+    "type": "article",
+    "topic": "Location intelligence",
+    "description": "Every store appears in a dozen places online and most disagree. The six-step loop that keeps a location true, and why the store must confirm it.",
+    "url": "https://anirudhsyal.dev/writing/is-the-store-location-pin-true.html",
+    "date": "2026-12-25"
+  },
+  {
+    "name": "Where do we open the next store? The whole answer, end to end",
+    "type": "article",
+    "topic": "Location intelligence",
+    "description": "The full method for choosing the next store: true pins, catchments, scores, a site test, format, approval and proof at 90 days. With its limits.",
+    "url": "https://anirudhsyal.dev/writing/where-to-open-the-next-store.html",
+    "date": "2026-12-25"
+  },
+  {
+    "name": "Tools, MCP and skills: three words for three different things",
+    "type": "article",
+    "topic": "Agent design",
+    "description": "Tools, MCP and skills are three different things. A plain guide: what each is, what it costs, how each fails, and why none of them is a guard.",
+    "url": "https://anirudhsyal.dev/writing/tools-vs-mcp-vs-skills.html",
+    "date": "2026-12-25"
+  },
+  {
+    "name": "The next store is a different question for a tyre shop and a jeweller",
+    "type": "article",
+    "topic": "Location intelligence",
+    "description": "Where to open the next store depends on how customers buy. Tyres, jewellery, cars, electronics, furniture, eyewear and beauty, compared.",
+    "url": "https://anirudhsyal.dev/writing/store-location-strategy-by-category.html",
+    "date": "2026-12-25"
+  },
+  {
+    "name": "Eight lessons from an agentic build",
+    "type": "film",
+    "topic": "Engineering",
+    "description": "Eight decisions from building an enterprise product with a team of AI agents.",
+    "url": "https://anirudhsyal.dev/films/theory-to-practice.html"
+  },
+  {
+    "name": "Four words people misuse",
+    "type": "film",
+    "topic": "Agent design",
+    "description": "Work through four terms that often cause confusion in agent design.",
+    "url": "https://anirudhsyal.dev/films/four-words.html"
+  },
+  {
+    "name": "Tools, MCP and skills",
+    "type": "film",
+    "topic": "Agent design",
+    "description": "See what a tool does, how an agent reaches it through MCP and where a skill helps.",
+    "url": "https://anirudhsyal.dev/films/agent-stack.html"
+  },
+  {
+    "name": "Institutional memory",
+    "type": "film",
+    "topic": "Memory",
+    "description": "Follow a decision from a conversation into a record another agent can use.",
+    "url": "https://anirudhsyal.dev/films/memory.html"
+  },
+  {
+    "name": "The failure map: 242 failures by layer",
+    "type": "film",
+    "topic": "Agent design",
+    "description": "Explore 242 failures by layer, from tool calls to verification.",
+    "url": "https://anirudhsyal.dev/films/failure-map.html"
+  },
+  {
+    "name": "From the country to one street corner",
+    "type": "film",
+    "topic": "Location intelligence",
+    "description": "Follow the evidence from a national store network down to a single catchment.",
+    "url": "https://anirudhsyal.dev/films/geo-zoom.html"
+  },
+  {
+    "name": "Six decisions a map should make",
+    "type": "film",
+    "topic": "Location intelligence",
+    "description": "Compare six decisions a retail team can make with location data.",
+    "url": "https://anirudhsyal.dev/films/geo-decisions.html"
+  }
+]

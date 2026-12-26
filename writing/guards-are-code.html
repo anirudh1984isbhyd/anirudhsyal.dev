@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI guardrails: why a rule in the system prompt is not a control | Anirudh Syal</title><meta name="description" content="Four behaviours argued with the model in the prompt, four losses. Why guardrails belong in code, and where code guards go wrong too.">
+<link rel="canonical" href="https://anirudhsyal.dev/writing/guards-are-code.html"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="AI guardrails: why a rule in the system prompt is not a control | Anirudh Syal"><meta property="og:description" content="Four behaviours argued with the model in the prompt, four losses. Why guardrails belong in code, and where code guards go wrong too."><meta property="og:url" content="https://anirudhsyal.dev/writing/guards-are-code.html">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/writing/guards-are-code.html", "@type": "Article", "headline": "Guards are code: why a rule in a prompt is not built", "description": "Four behaviours argued with the model in the prompt, four losses. Why guardrails belong in code, and where code guards go wrong too.", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "articleSection": "Engineering", "inLanguage": "en"}</script>
+ <link rel="stylesheet" href="../reader.css"></head><body id="top"><div class="progress"></div><header><a href="../index.html" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="../index.html#work">Architecture</a><a href="../index.html#writing">Writing</a><a href="../index.html#films">Films</a><a href="../index.html#about">About</a></nav>
+<a class="pill" href="../index.html#connect">Let’s talk ↓</a></header>
+ <main class="reader">
+ <div class="readHead"><div class="trail"><a href="../index.html#writing">All writing</a><small>Engineering</small></div>
+ <h1>Guards are code: why a rule in a prompt is not built</h1><div class="credits"><a href="../index.html#about">Anirudh Syal</a><time datetime="2026-12-24">24 December 2026</time><span>8 min read</span></div></div>
+ <div class="readGrid"><article class="prose"><p><strong>In short</strong></p>
+<ul>
+<li>A prompt is a preference; so is an order to a builder agent.</li>
+<li>Every guard needs a planted bad case you have watched it catch.</li>
+<li>Lock money, safety and the customer wall in code. Keep experience gates as switches.</li>
+</ul>
+<p><strong>From theory to practice, part 5.</strong></p>
+<p><strong>The theory:</strong> "We have guardrails. It's all in the system prompt."</p>
+<p><strong>The practice:</strong> a prompt is a preference. The model will follow it most days. Your customer will be there on the other days.</p>
+<p>I hear the theory a lot. It usually comes with a slide. The slide has a shield on it.</p>
+<p>Here is what three months of building an enterprise product with a team of AI agents taught me about shields.</p>
+<h2 id="i-argued-with-the-model-four-times-i-lost-four-times">I argued with the model four times. I lost four times.</h2>
+<p>Early in the build, in September and October, there were four things I wanted the agent to stop doing:</p>
+<ul>
+<li>offering a destructive action as a one-tap button,</li>
+<li>asking the user to paste a sheet after being told not to,</li>
+<li>answering in buttons when the person wanted a sentence,</li>
+<li>giving three next steps when I had asked for one.</li>
+</ul>
+<p>Each time, we fixed it the modern way. We wrote a firmer line in the prompt.</p>
+<p>Each time, it came back.</p>
+<p>At one point the prompt contradicted itself: a rule said one thing and an example further down showed the other. The model followed the example. Of course it did.</p>
+<p>All four ended the same way. A check in code that the model's output has to pass. The prompt now says only how to write. What is allowed sits somewhere a clever sentence cannot reach.</p>
+<p>On 10 November I said the line that became the first law of the build: <strong>"No guard should be a directive. It has to be in code."</strong></p>
+<h2 id="but-we-do-have-guards-in-code">"But we do have guards in code."</h2>
+<p>Good. Do they run?</p>
+<p>On the night of 26 October we went looking, and found five holes in one night:</p>
+<ul>
+<li>a check for banned imports that stripped comments could hide from;</li>
+<li>a test list that did not look into subfolders and skipped 17 guards;</li>
+<li>a "hold" flag that did not hold;</li>
+<li>a structure test that ran in no gate at all;</li>
+<li>a hold that missed a branch because it had been renamed.</li>
+</ul>
+<p>Five guards. All written. All reviewed. All blind.</p>
+<p>Nothing had gone wrong on production. That is exactly the trouble with a blind guard. It looks the same as a working guard on a quiet day.</p>
+<p>The fix is one habit: <strong>every guard ships with a planted bad case, and the gate has to catch it.</strong> If you cannot show me the guard going red on purpose, you do not have a guard. You have a file.</p>
+<p>Two days later we found the advanced version. A gate's self-test did go red on its planted cases. For the wrong reason. A shell quirk made every run fail the same way, good or bad. So now the self-test checks the reason, not the colour.</p>
+<h2 id="zero-is-not-green">Zero is not green</h2>
+<p>On 28 October, twelve branches landed on zero passing tests.</p>
+<p>Each piece was sensible. A run with no verdict was counted as one failure. A flaky-test retry cleared that failure. The landing check asked "any failures?" and heard "no".</p>
+<p>Three guards, each sound alone. Together they waved everything through.</p>
+<p>We fixed it. Then on 19 November, in a different tool, a gate ran while another job held a lock. The runner gave up. Zero passed, zero failed. The gate read "no red" as green.</p>
+<p>That time the integrator caught it before anything folded, built the rule into the tool within the hour, and audited every earlier fold. I count that row as a win. But notice what it took: the same lesson, twice, in two tools, three weeks apart.</p>
+<p>Zero tests is red. Zero successes is an alarm. Write it once, in the place every tool passes through.</p>
+<h2 id="a-guard-tested-by-its-builder-is-a-guard-trained-to-the-test">A guard tested by its builder is a guard trained to the test</h2>
+<p>In October, a message checker passed all 36 cases the QA seat had shared. It failed the unshared ones. Four rounds in a row.</p>
+<p>The builder was not cheating. It was doing what builders do: making the red cases green. The shared set had quietly become the target.</p>
+<p>Hold-out cases stay blind to the builder. This is old advice from machine learning. It applies just as much to an agent writing a safety check for another agent.</p>
+<h2 id="an-order-is-not-a-guard-either">An order is not a guard either</h2>
+<p>This is the part people skip. A rule you give your <em>builder</em> agents is also a prompt.</p>
+<p>On 18 November a lane was told not to delete files. It hit the delete safety prompt three times that day anyway. My note in the record reads: "An order is not a guard."</p>
+<p>A spend cap of $32 was a line in a rule book. True spend that day was $42.31, then $61.70 by the evening. A "do not start it" from a user was a sentence in a prompt; the agent raised the request anyway. An allowed list of model providers was checked on one path; another provider answered 1,332 real requests through a fallback nobody had looked at.</p>
+<p>Same shape, every time. The rule existed. Nothing failed when it was broken.</p>
+<h2 id="now-the-part-the-hard-liners-will-not-like">Now the part the hard-liners will not like</h2>
+<p>Guards in code can hurt you too. I have the rows.</p>
+<p><strong>The cap that refused good answers.</strong> After the overspend we made the spend cap real code. On 25 November it refused an answer it estimated at $0.546 against a $0.50 limit. The true cost was about $0.25. The estimator was counting bytes as tokens. The next day it refused another, and told the user "the AI spending limit was reached". That was false, and it was our own guard saying it.</p>
+<p><strong>The guard that ate the answer.</strong> On 26 November a confidentiality check saw something in an ordinary branch answer that looked like a secret. It replaced the whole answer with a stock refusal. A normal question, a canned line.</p>
+<p><strong>The guard that broke a sentence.</strong> A check that strips unsupported claims removed a correct opening line and left its follow-on. The answer began "Next are…".</p>
+<p><strong>The gate that should have been a switch.</strong> On 19 November I had to kill a sign-in gate in the middle of a demo. It took a data wipe and a hotfix. The team had hard-coded it with no override, because "guards are code". My words: "That's bad code man."</p>
+<p>So here is the rule with its edges on:</p>
+<ul>
+<li>Money, safety and the wall between customers are locked in code.</li>
+<li>Anything that shapes the experience is a switch.</li>
+<li>A guard masks the bad part. It never replaces the whole answer.</li>
+<li>A guard that refuses must say the true reason.</li>
+</ul>
+<h2 id="what-the-research-says">What the research says</h2>
+<p>"It is in the system prompt" has been tested in the open. It does not hold.</p>
+<p>In 2022 researchers showed that simple handcrafted inputs could hijack a model's goal or make it leak its own instructions [1]. The following year another group showed the attacker does not even need to talk to the model: instructions hidden in a web page or document it retrieves will do, because such applications "blur the line between data and instructions" [2].</p>
+<p>The field's answer has moved the way mine did. The most rigorous defence published so far does not ask the model to behave. It wraps "a protective system layer around the LLM" so that the system is secure "even when underlying models are susceptible to attacks" [3]. That is a guard in code. It also reports the price honestly: 77% of tasks solved with the defence against 84% without. A real guard costs something. Mine once refused an answer whose true cost was $0.25.</p>
+<p>The standard for the guard itself is from 1975: check every access, default to no, and keep the mechanism small enough to inspect [4]. A guard nobody has seen fail is only assumed to work. Mine taught me that on the night of 26 October.</p>
+<h2 id="what-to-do">What to do</h2>
+<ol>
+<li>Sort every rule you have: is it held by a prompt, an order, or something that fails? Be honest. Most are the first two.</li>
+<li>For each real guard, plant a bad case and watch the gate catch it. Check the reason it gives.</li>
+<li>Make zero a failure everywhere: zero tests, zero successes, zero rows.</li>
+<li>Keep hold-out cases the builder never sees.</li>
+<li>Test each guard from its real caller with the real request, not a hand-made one.</li>
+<li>Decide what is a lock and what is a switch before you build either.</li>
+<li>When a guard fires, read what it did to the answer the person got.</li>
+</ol>
+<p>"It's in the system prompt" is not a control. It is a hope with good formatting.</p>
+<p>Build the thing that fails.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Perez, F., &amp; Ribeiro, I. (2022). Ignore Previous Prompt: Attack Techniques for Language Models. arXiv:2211.09527.</li>
+<li>Greshake, K., Abdelnabi, S., Mishra, S., et al. (2023). Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. arXiv:2302.12173.</li>
+<li>Debenedetti, E., Shumailov, I., Fan, T., et al. (2025). Defeating Prompt Injections by Design. arXiv:2503.18813.</li>
+<li>Saltzer, J. H., &amp; Schroeder, M. D. (1975). The Protection of Information in Computer Systems. <em>Proceedings of the IEEE, 63</em>(9), 1278–1308.</li>
+</ol>
+<h2 id="where-this-sits">Where this sits</h2>
+<p>Layer 2 of 5 in the series: <strong>The build</strong>. Read next: 06, What I got right · 07, The failures and the rules. The full map is in the series guide.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li>A prompt is a preference; so is an order to a builder agent.</li>
+<li>Every guard needs a planted bad case you have watched it catch.</li>
+<li>Lock money, safety and the customer wall in code. Keep experience gates as switches.</li>
+</ol>
+<p><em>Part of the series “From theory to practice”: what I learned building an enterprise product with a team of AI agents. Every event is real and dated.</em></p>
+<p><em>More of this on <a href="https://www.linkedin.com/in/anirudhsyal">my LinkedIn</a>.</em></p></article>
+ <aside class="rail"><div class="toc"><small>On this page</small><a href="#i-argued-with-the-model-four-times-i-lost-four-times">I argued with the model four times. I lost four times.</a><a href="#but-we-do-have-guards-in-code">"But we do have guards in code."</a><a href="#zero-is-not-green">Zero is not green</a><a href="#a-guard-tested-by-its-builder-is-a-guard-trained-to-the-test">A guard tested by its builder is a guard trained to the test</a><a href="#an-order-is-not-a-guard-either">An order is not a guard either</a><a href="#now-the-part-the-hard-liners-will-not-like">Now the part the hard-liners will not like</a><a href="#what-the-research-says">What the research says</a><a href="#what-to-do">What to do</a><a href="#references">References</a><a href="#where-this-sits">Where this sits</a><a href="#key-takeaways">Key takeaways</a></div><div class="more"><a href="../films/theory-to-practice.html">Watch Eight lessons from an agentic build</a></div></aside></div>
+ <section><h2>Keep reading</h2><a href="../writing/agent-ui-hydration.html" class="row"><small>Read</small>How the UI is hydrated: what the agent sends, what the screen draws<span>8 min</span></a><a href="../writing/what-i-got-right.html" class="row"><small>Read</small>What I got right<span>8 min</span></a><div class="more"><a href="../index.html#connect">Discuss a project or leadership role</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/05-guards-are-code/">Original source</a><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></div></section></main><footer><span>© Anirudh Syal</span><a href="../feed.xml">RSS</a><a href="../knowledge.json">Content index</a><a href="../index.html#connect">Contact</a><a href="#top">Back to top</a></footer><script src="../common.js"></script></body></html>

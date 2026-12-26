@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anirudh Syal | AI-native products, agents and backend architecture</title><meta name="description" content="Explore how enterprise AI works through 242 logged failures, a live architecture comparison, 22 essays and seven interactive films.">
+<link rel="canonical" href="https://anirudhsyal.dev/"><link rel="alternate" type="application/rss+xml" href="https://anirudhsyal.dev/feed.xml" title="Anirudh Syal">
+<meta property="og:title" content="Anirudh Syal | AI-native products, agents and backend architecture"><meta property="og:description" content="Explore how enterprise AI works through 242 logged failures, a live architecture comparison, 22 essays and seven interactive films."><meta property="og:url" content="https://anirudhsyal.dev/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "url": "https://anirudhsyal.dev/", "@type": "CollectionPage", "name": "Anirudh Syal | Field notes", "author": {"@type": "Person", "name": "Anirudh Syal", "sameAs": ["https://www.linkedin.com/in/anirudhsyal", "https://github.com/anirudh1984isbhyd"]}, "hasPart": [{"@type": "Article", "url": "https://anirudhsyal.dev/writing/agentic-builds-fail.html", "name": "Why agentic builds fail in enterprises"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/enterprise-agent-architecture.html", "name": "The right enterprise architecture for an agent"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/agent-orchestration-layer.html", "name": "The orchestration layer: one lead, lanes, contracts, one road to ship"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/agent-ui-hydration.html", "name": "How the UI is hydrated: what the agent sends, what the screen draws"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/guards-are-code.html", "name": "Guards are code: why a rule in a prompt is not built"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/what-i-got-right.html", "name": "What I got right"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/rules-that-broke.html", "name": "How I learned not to break it: the failures, and the rule each one made"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/agent-build-checklist.html", "name": "The checklist: what to do to get an enterprise agent build right"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/agents-vs-automation.html", "name": "That is not an agent. That is a flowchart with a chat box."}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/rag-is-not-a-strategy.html", "name": "\"We use RAG\" is not an answer"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/layers-of-an-agent-build.html", "name": "The seven layers of an agent build, and where mine actually broke"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/agent-protocols-a2a-ucp-acp.html", "name": "A2A, UCP, ACP: a plain map for people who have been nodding along"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/geospatial-intelligence.html", "name": "\"Location intelligence\" is usually a heat map. Here is what it takes to make it a decision."}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/institutional-memory-ai-agents.html", "name": "Your company's memory lives in inboxes. Agents forget everything. That is the opportunity."}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/what-institutional-memory-buys.html", "name": "What a company that remembers can do"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/was-the-branch-closure-a-mistake.html", "name": "You closed the branch. Was it a mistake?"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/open-merge-relocate-renew-store-network.html", "name": "Open, merge, relocate, renew: the four decisions a store network keeps getting wrong"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/two-questions-one-map-buyers-and-makers.html", "name": "Two questions, one map: where the buyers are missed, and where the makers have no outlet"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/is-the-store-location-pin-true.html", "name": "Before you score a single market: is the pin even true?"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/where-to-open-the-next-store.html", "name": "Where do we open the next store? The whole answer, end to end"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/tools-vs-mcp-vs-skills.html", "name": "Tools, MCP and skills: three words for three different things"}, {"@type": "Article", "url": "https://anirudhsyal.dev/writing/store-location-strategy-by-category.html", "name": "The next store is a different question for a tyre shop and a jeweller"}, {"@type": "CreativeWork", "url": "https://anirudhsyal.dev/films/theory-to-practice.html", "name": "Eight lessons from an agentic build"}, {"@type": "CreativeWork", "url": "https://anirudhsyal.dev/films/four-words.html", "name": "Four words people misuse"}, {"@type": "CreativeWork", "url": "https://anirudhsyal.dev/films/agent-stack.html", "name": "Tools, MCP and skills"}, {"@type": "CreativeWork", "url": "https://anirudhsyal.dev/films/memory.html", "name": "Institutional memory"}, {"@type": "CreativeWork", "url": "https://anirudhsyal.dev/films/failure-map.html", "name": "The failure map: 242 failures by layer"}, {"@type": "CreativeWork", "url": "https://anirudhsyal.dev/films/geo-zoom.html", "name": "From the country to one street corner"}, {"@type": "CreativeWork", "url": "https://anirudhsyal.dev/films/geo-decisions.html", "name": "Six decisions a map should make"}]}</script><style>
+*{box-sizing:border-box}
+:root{--bg:#0c1928;--ink:#f4f1e9;--light:#bac7d4;--gold:#ebc69b;--line:#314151;color-scheme:dark;scroll-padding-top:28px}
+body{background:var(--bg);color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0}
+main,header,footer{width:min(88%,1320px);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--gold)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+header,nav,footer,.actions,.logo{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--line)}
+nav{gap:clamp(24px,3vw,48px);font-size:15px;color:#d5dfe8}
+.logo{gap:12px;font-weight:600;letter-spacing:-.045em;font-size:22px}
+.pill,.actions a{display:inline-flex;gap:14px;align-items:center;font-weight:500;font-size:15px;white-space:nowrap}
+.pill{border:1px solid #75818d;border-radius:50px;padding:10px 22px}
+.dark,.pill:hover{background:var(--gold);border-color:var(--gold);color:#0c1928}
+.dark{padding:13px 25px;font-weight:600}.dark:hover{background:#f5dabc}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(62px,7.25vw,109px);line-height:.99;letter-spacing:-.057em;margin:28px 0}
+em{color:var(--gold)}
+h2{font-size:clamp(38px,4vw,60px);letter-spacing:-.046em;line-height:1.08}
+h3{font-size:clamp(27px,2.32vw,34px);line-height:1.14;letter-spacing:-.033em;margin:14px 0}
+p{color:var(--light);text-wrap:pretty}
+small,.label{font:500 11px/1.6 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:var(--gold)}
+.hero{position:relative;isolation:isolate;padding:clamp(68px,6vw,96px) 0}
+.label{display:flex;gap:14px;align-items:center}
+.label:before{content:"";width:30px;height:1px;background:var(--gold)}
+.intro{font-size:clamp(17px,1.34vw,20px);width:min(43%,42ch);line-height:1.63}
+.actions{flex-wrap:wrap;gap:22px;margin-top:32px}
+.under{font-size:15px;display:inline-block;border-bottom:1px solid #798696;padding:3px 0}
+section+section,footer{border-top:1px solid var(--line);padding:clamp(48px,5vw,80px) 0}
+
+
+
+
+
+
+
+
+
+.split{display:grid;grid-template-columns:35% minmax(0,1fr);gap:4%}
+.split p{max-width:61ch;font-size:clamp(17px,1.35vw,20px);margin-bottom:22px}
+summary{list-style:none;cursor:pointer;font-size:23px;letter-spacing:-.025em;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{float:right;content:"+"}
+details[open] summary:after{content:"−"}
+summary small{margin-left:10px}
+details{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:32px 1fr auto;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding:18px 0;color:#d3dee8}
+.row span{color:var(--gold)}
+footer{padding:32px 0;color:var(--light);font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ a,button{transition:color .3s,background-color .3s,border-color .3s}
+
+
+}
+@media(max-width:960px){
+ .intro{width:47%}
+
+
+
+
+ .split{grid-template-columns:28% minmax(0,1fr)}
+}
+@media(max-width:760px){
+ header{flex-wrap:wrap;height:auto;gap:14px;padding:18px 0 12px}
+ nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:14px}nav a{padding:11px 0}
+ .logo{font-size:20px;gap:8px}.logo svg{width:26px}
+ .pill,.actions a{font-size:14px}.pill{padding:10px 16px}
+ .actions{gap:20px;margin-top:24px}
+ .hero{padding:44px 0 12px}
+ h1{font-size:clamp(48px,13vw,82px);margin:21px 0}
+ .intro{width:100%;max-width:42ch}
+ .label{font-size:10px;letter-spacing:.13em}
+ .split{display:block}.split h2{margin-bottom:26px}
+ .row{grid-template-columns:22px 1fr auto;font-size:16px}
+
+}
+@media(max-width:560px){
+
+
+}
+@media(max-width:370px){.logo{font-size:17px}.actions{gap:15px}.pill{padding:10px 12px}.actions a{font-size:13px}.label{letter-spacing:.08em}}
+
+.archHead{display:grid;grid-template-columns:minmax(0,1fr) 23%;gap:5%;align-items:center}
+.archHead h2{margin:17px 0 19px;font-size:clamp(36px,4vw,58px)}
+.archHead p{max-width:66ch;font-size:clamp(17px,1.38vw,20px)}
+.archHead svg{width:100%;opacity:.86}
+.sources,.filters{display:flex;flex-wrap:wrap;align-items:center}
+.sources{gap:10px 24px;margin-top:18px}
+.sources a,.application a{color:var(--gold);border-color:#756854}
+.filters{gap:8px;margin:36px 0 0}
+.filters[hidden],.case[hidden]{display:none}
+.filters button{background:transparent;color:#d1deeb;font:inherit;font-size:14px;line-height:1.35;padding:10px 16px;border:1px solid #425466;border-radius:26px;cursor:pointer}
+.filters button:hover{border-color:var(--gold)}
+.filters button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.questionHead{display:flex;align-items:center;justify-content:space-between;margin-top:38px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#matches{font-size:14px;color:var(--light)}
+.case summary{display:grid;align-items:center;grid-template-columns:21% minmax(0,1fr) 22% 24px;gap:18px;padding:24px 6px;font-size:16px;letter-spacing:0}
+.case summary:after{font:300 23px/1 Arial;text-align:center;color:var(--gold)}
+.layer,.terms{font-size:14px;color:var(--light)}
+.layer small{margin:0 12px 0 0}
+.terms{font-size:13px;letter-spacing:.015em}
+.q{font:normal clamp(21px,1.75vw,26px)/1.24 Georgia,serif;letter-spacing:-.02em}
+.case[open]{background:linear-gradient(105deg,#14283b70,transparent)}
+.case[open] .q{color:var(--gold)}
+.answer{padding:0 24px 30px 0;margin-left:calc(21% + 22px);max-width:68ch}
+.answer p+p{margin-top:12px;color:#e1e7ed}
+.flow{margin-top:20px;font:14px/1.7 ui-monospace,monospace;color:#bbd5ea;border-left:2px solid #799ab7;padding:4px 14px}
+.application+.application{border-top:1px solid var(--line);margin-top:32px;padding-top:32px}
+@media(max-width:1000px){
+ .case summary{grid-template-columns:1fr auto 24px;gap:8px 14px;padding:21px 6px}
+ .case summary:after{grid-column:3;grid-row:1/3}
+ .q{grid-row:2;grid-column:1/3;font-size:24px}
+ .answer{margin-left:6px}
+}
+@media(max-width:760px){
+ .archHead{display:block}.archHead svg{display:none}
+ .filters{margin-top:26px;gap:7px}.filters button{padding:10px 13px}
+ .archHead .label{font-size:11px}
+ .case summary{grid-template-columns:minmax(0,1fr) 22px;padding:20px 0}
+ .case summary:after{grid-column:2;grid-row:1/4}
+ .q{grid-column:1;font-size:22px}.terms{grid-column:1;grid-row:3;font-size:12px}
+ .answer{margin-left:0;padding-right:8px;font-size:16px}
+ .questionHead{margin-top:26px}
+}
+
+.hero{display:grid;grid-template-columns:43fr 57fr;gap:4%;align-items:center;padding:clamp(38px,4.8vw,80px) 0}
+.hero>div{min-width:0}
+.hero h1{font-size:clamp(54px,6.65vw,100px)}
+.hero .intro{width:100%;max-width:39ch}
+.demo{position:relative;border-radius:24px;border:1px solid #33495f;background:radial-gradient(ellipse at 24% 42%,#1c3953,transparent 51%),linear-gradient(135deg,#122539,#0c1928);padding:clamp(16px,2vw,30px);box-shadow:0 24px 64px #040c151f}
+.demo button{font:inherit;cursor:pointer;color:inherit;line-height:1.35;background:none;border:0}
+.switch{display:grid;grid-template-columns:1fr 1fr;border:1px solid #45596c;background:#0b1724;padding:4px;border-radius:32px}
+.switch button{border-radius:25px;padding:10px 4px;font-size:clamp(13px,1.06vw,16px);font-weight:500;color:#c7d4e0;min-height:42px}
+.switch button[aria-pressed=true]{background:var(--gold);color:#102132}
+.request{display:grid;gap:3px;margin:20px 2px 8px}
+.request q{font:normal clamp(18px,1.55vw,23px)/1.3 Georgia,serif;color:var(--ink)}
+.diagram{display:grid;grid-template-columns:44% 56%;align-items:stretch;margin:10px 0 12px;height:clamp(320px,27vw,390px)}
+.diagram>svg{width:100%;height:100%;overflow:visible}
+.steps{display:grid;grid-template-rows:repeat(5,1fr);padding:0;min-width:0}
+.steps .step{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;border-radius:10px;padding:3px 10px;width:100%}
+.step strong{font-size:clamp(15px,1.14vw,18px);font-weight:550}
+.step span{font-size:clamp(13px,1.04vw,16px);color:var(--light)}
+.step:nth-child(2) strong,.step[aria-pressed=true] strong,.step:hover strong{color:var(--gold)}
+.step[aria-pressed=true],.step:hover{background:#ffffff0c;box-shadow:inset 2px 0 #ebc69b}
+.plate{transition:opacity .42s}
+.demo[data-mode=chat] .plate:nth-of-type(n+3){opacity:.27}
+.demo[data-mode=chat] .plate:nth-of-type(2)>g>path:nth-last-child(-n+2){display:none}
+.demo[data-mode=chat] .step:nth-child(n+3) strong{color:#abbccc}
+.result{border-top:1px solid var(--line);padding-top:14px;line-height:1.55;font-size:15px;color:#c6d4e1;min-height:90px}
+.result strong{color:var(--gold);display:block;margin-bottom:3px;font-weight:500}
+.demo .replay{font-size:14px;color:var(--gold);padding:10px 0 0;min-height:36px}
+.replay:hover{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+ .diagram.play .plate{animation:join .68s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:var(--at)}
+ .diagram.play .step{animation:readstep .8s ease;animation-delay:var(--at)}
+ .demo[data-mode=chat] .diagram.play .plate:nth-of-type(n+3),.demo[data-mode=chat] .diagram.play .step:nth-child(n+3){animation:none}
+ @keyframes join{from{opacity:.25;translate:0 -8px}60%{filter:brightness(1.45)}to{translate:0 0}}
+ @keyframes readstep{45%{background:#ebc69b19}}
+}
+@media(max-width:1000px){
+ .hero{grid-template-columns:40fr 60fr;gap:3%}.hero h1{font-size:5.95vw}.hero .actions{gap:16px;flex-wrap:wrap}
+ .hero .label{font-size:10px;letter-spacing:.07em;gap:8px}
+ .hero .label:before{width:14px}
+}
+@media(max-width:820px){
+ .hero{display:block}.demo{margin:38px auto 0;max-width:620px}
+ .hero h1{font-size:clamp(48px,12vw,80px)}
+ .hero .intro{max-width:46ch}.diagram{height:360px}
+}
+@media(max-width:530px){
+ .demo{margin:32px -3.5% 0;padding:16px 13px}.diagram{grid-template-columns:38% 62%;height:340px}
+ .steps .step{padding:3px 4px 3px 8px}.switch button{font-size:12px}
+ .step strong{font-size:14px}.step span{font-size:12px}
+ .request q{font-size:18px}.result{font-size:14px}
+}
+.demo .diagram .plate.focusLayer{filter:brightness(1.4);opacity:1}
+.inspectHint{font-size:13px;color:var(--light);margin-top:14px}
+.demo .result{min-height:106px}
+@media(max-width:450px){.diagram{height:320px}.demo .result{min-height:118px}}
+
+.switch{grid-template-columns:.8fr 1.2fr 1fr}
+.demo .switch button{font-size:clamp(12px,1.05vw,15px)}
+.demo .switch button:focus-visible{outline-offset:0}
+.demo .replay{min-height:44px}.demo .plate{cursor:pointer}
+.demo[data-mode=pre] .plate:nth-of-type(2){filter:grayscale(1)}
+.demo[data-mode=pre] .step:nth-child(2) strong{color:var(--ink)}
+.demo:not([data-mode=pre]) .manual,.demo[data-mode=pre] .machine{display:none}
+.modeActions{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.modeActions .next{font-size:14px;color:var(--gold);min-height:44px}
+#automation h2,#connect h2{margin:16px 0}
+.thesis{max-width:66ch;font-size:clamp(17px,1.45vw,21px)}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+.paths>div{border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#13273a,#101e30);padding:clamp(21px,2.4vw,38px);display:flex;align-items:flex-start;flex-direction:column}
+.paths p{margin-bottom:24px}.paths .flow,.paths a{margin-top:auto}
+.paths a{color:var(--gold)}.n8n{margin-top:42px}.n8n h3{margin-top:0}
+@media(max-width:760px){.paths{grid-template-columns:1fr}.demo .switch button{font-size:12px;line-height:1.25}.modeActions .next,.demo .replay{font-size:13px}}
+
+
+html{scroll-padding-top:22px}
+footer{gap:18px;flex-wrap:wrap}
+a.under:hover,.sources a:hover,footer a:hover{border-color:var(--ink);color:var(--ink)}
+nav a,.shelf button,.step{touch-action:manipulation}
+#library{display:block}
+#library h2{margin:12px 0 24px}
+#library .shelf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.shelf input{font:inherit;background:#102338;padding:13px 16px;border-radius:10px;border:1px solid #45607a;color:var(--ink);width:min(100%,450px);margin-right:auto}
+.shelf input::placeholder{color:#b9c7d3}
+.shelf button{border:1px solid #486078;border-radius:24px;color:var(--ink);padding:11px 16px;font:inherit;font-size:14px;cursor:pointer;background:transparent}
+.shelf button[aria-pressed=true]{color:var(--bg);background:var(--gold)}
+#total{display:block;color:var(--light);font-size:14px;margin:0 0 22px}
+#library summary{font:normal clamp(26px,2.3vw,34px)/1.3 Georgia,serif}
+#library .row{grid-template-columns:155px minmax(0,1fr) 85px;align-items:center;gap:18px}
+#library .row span{line-height:1.3;color:inherit;font:normal clamp(20px,1.6vw,25px)/1.25 Georgia,serif}
+#library .row small{font-size:11px;letter-spacing:.09em}
+.row time{font-size:13px;text-align:right;color:var(--light)}
+[hidden]{display:none!important}
+.reader{max-width:1160px;margin:0 auto}
+.readHead{padding:clamp(42px,6vw,86px) 0 38px;max-width:970px}
+.readHead h1,.lost h1{font:normal clamp(38px,5vw,76px)/1.06 Georgia,serif;letter-spacing:-.044em;overflow-wrap:anywhere;margin:20px 0 25px}
+.credits,.trail{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--light);font-size:14px}
+.trail a,.credits a,.reader .more a{color:var(--gold)}
+.readGrid{display:grid;grid-template-columns:minmax(0,760px) minmax(180px,1fr);gap:7%;align-items:start;border-top:1px solid var(--line);padding:42px 0}
+.prose{overflow-wrap:anywhere;color:#d6e0e8;font:normal clamp(19px,1.52vw,22px)/1.72 Georgia,serif}
+.prose p,.prose ul,.prose ol,.prose blockquote{margin:0 0 1.15em;color:inherit}
+.prose li{margin:.4em 0}
+.prose ul,.prose ol{padding-left:1.3em}
+.prose h2,.prose h3{margin:1.4em 0 .65em;letter-spacing:-.028em;color:var(--ink);font-size:clamp(28px,2.5vw,38px);line-height:1.18}
+.prose h3{font-size:1.15em}
+.prose strong{color:var(--ink)}
+.prose p:first-child>strong:only-child{display:block;font:500 13px/1.5 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.prose a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.prose blockquote{padding-left:20px;border-left:2px solid var(--gold)}
+.prose pre,.tablewrap{overflow-x:auto;max-width:100%;margin-bottom:26px}
+.prose pre{background:#15273b;border-radius:12px;padding:20px;font:15px/1.55 monospace}
+.prose table{border-collapse:collapse;width:100%;min-width:390px;font:16px/1.55 system-ui}
+td,th{padding:12px 15px;border:1px solid var(--line);text-align:left}
+th{background:#172c41;color:var(--gold)}
+.prose hr{border:0;border-top:1px solid var(--line);margin:38px 0}
+.rail{position:sticky;top:24px;max-height:90vh;overflow:auto}
+.rail a{display:block;font-size:14px;line-height:1.45;margin-top:14px;color:var(--light)}
+.rail a:hover,.rail a:focus{color:var(--gold)}
+.more{display:flex;flex-wrap:wrap;gap:10px 28px;margin:30px 0}
+.more a{font-size:15px;border-bottom:1px solid #728496}
+.progress{position:fixed;top:0;left:0;z-index:4;height:3px;background:var(--gold);width:100%;transform-origin:left;transform:scaleX(0)}
+.player{display:block;width:100%;height:76vh;min-height:460px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.lost{min-height:60vh;padding:12vh 0}
+@media(max-width:950px){.readGrid{display:flex;flex-direction:column;gap:20px}.rail{position:static;order:-1;width:100%;max-height:none}.rail .toc{display:none}.prose{max-width:100%;width:100%}.shelf input{min-width:100%}}
+@media(max-width:680px){#library .row{grid-template-columns:1fr auto;gap:7px 12px}#library .row span{grid-column:1/3;grid-row:2}.readGrid{padding-top:22px}.shelf button{font-size:13px;padding:10px 14px}.readHead h1{font-size:36px}.readHead{padding-bottom:25px}.hero .actions{gap:16px}.hero .label{letter-spacing:.05em}footer{justify-content:flex-start}}
+</style></head>
+<body id="top">
+<header><a href="#top" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
+<nav><a href="#work">Architecture</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="#about">About</a></nav>
+<a class="pill" href="#connect">Let’s talk ↓</a></header>
+<main>
+<section class="hero"><div><div class="label">Founder &nbsp; · &nbsp; Engineer &nbsp; · &nbsp; Operator</div>
+<h1>I start where<br>most people<br><em>stop.</em></h1>
+<p class="intro">I’m Anirudh Syal. I co-founded Gigforce. Today I build AI-native products and write about which decisions to give an agent and which to keep in code.</p>
+<div class="actions"><a class="pill dark" href="#automation">Automation vs agents &nbsp; ↓</a><a class="under" href="#about">My journey ↘</a></div></div>
+<div class="demo" data-mode="pre" aria-label="Compare three ways to handle the same request" role="group">
+<div class="switch" role="group" aria-label="Architecture">
+<button type="button" data-view="pre" aria-pressed="true">Pre-AI</button><button type="button" data-view="chat" aria-pressed="false">Thin chatbot</button>
+<button type="button" data-view="native" aria-pressed="false">AI-native</button>
+</div>
+<div class="request"><small>One request · Three architectures</small><q>Set today’s closing time for Jaipur Central to 7 pm.</q></div>
+<div class="inspectHint">Select a layer to see what it controls</div>
+<div class="diagram"><svg viewBox="0 0 292 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#4986a7"/><stop offset=".5" stop-color="#193f5d"/><stop offset="1" stop-color="#30546e"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#2d5975"/><stop offset=".5" stop-color="#4682a0"/><stop offset=".51" stop-color="#16354e"/><stop offset="1" stop-color="#102a42"/></linearGradient>
+<linearGradient id="brass"><stop stop-color="#bb843f"/><stop offset=".5" stop-color="#dba86a"/><stop offset=".51" stop-color="#916244"/><stop offset="1" stop-color="#694730"/></linearGradient>
+<radialGradient id="amber"><stop stop-color="#b57948"/><stop offset="1" stop-color="#573e34"/></radialGradient>
+</defs>
+<g class="plate" transform="translate(0 60) scale(1 .84)" opacity="1">
+<path d="M226 0H280" stroke="#93ccea" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="280" cy="0" r="3" fill="#93ccea"/>
+<path d="M20 0V11L126 55L232 11V0L126 44Z" stroke="#93ccea" stroke-width="1" fill="url(#edge)"/>
+<path d="M126 44v11" stroke="#93ccea"/>
+<path d="M20 0L126 -44L232 0L126 44Z" fill="url(#glass)" stroke="#93ccea" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 0L126-37L215 0L126 37Z" fill="none" stroke="#93ccea" stroke-opacity=".42"/>
+<g transform="translate(126 0) scale(1.16 .86)" fill="none" color="#c5e9ff" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-17" width="48" height="34" rx="5"/><path d="M-24 -7H24M-15 1H-2M-15 9H10"/></g>
+<path d="M57 0h23m92 0h23" stroke="#93ccea" stroke-dasharray="3 4"/>
+<path d="M72 34v60M180 34v60" stroke="#92cde5" stroke-opacity=".72" stroke-dasharray="2 3"/><path d="M72 78l-4-6h8ZM180 78l-4-6h8Z" fill="#c2e6f8"/>
+</g><g class="plate" transform="translate(0 160) scale(1 .84)" opacity="1">
+<path d="M226 0H280" stroke="#ffcf90" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="280" cy="0" r="3" fill="#ffcf90"/>
+<path d="M20 0V11L126 55L232 11V0L126 44Z" stroke="#ffcf90" stroke-width="1" fill="url(#brass)"/>
+<path d="M126 44v11" stroke="#ffcf90"/>
+<path d="M20 0L126 -44L232 0L126 44Z" fill="url(#amber)" stroke="#ffcf90" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 0L126-37L215 0L126 37Z" fill="none" stroke="#ffcf90" stroke-opacity=".42"/>
+<g transform="translate(126 0) scale(1.16 .86)" fill="none" color="#ffe0a6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="machine"><path d="M0-24Q3 -4 23 0Q3 4 0 24Q-3 4 -23 0Q-3 -4 0-24Z" fill="currentColor"/><path d="M20-22v12M14-16h12"/></g><g class="manual"><circle cy="-10" r="9"/><path d="M-20 17C-20 -2 20 -2 20 17Z"/></g></g>
+<path d="M57 0h23m92 0h23" stroke="#ffcf90" stroke-dasharray="3 4"/>
+<path d="M72 34v60M180 34v60" stroke="#92cde5" stroke-opacity=".72" stroke-dasharray="2 3"/><path d="M72 78l-4-6h8ZM180 78l-4-6h8Z" fill="#c2e6f8"/>
+</g><g class="plate" transform="translate(0 260) scale(1 .84)" opacity="1">
+<path d="M226 0H280" stroke="#93ccea" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="280" cy="0" r="3" fill="#93ccea"/>
+<path d="M20 0V11L126 55L232 11V0L126 44Z" stroke="#93ccea" stroke-width="1" fill="url(#edge)"/>
+<path d="M126 44v11" stroke="#93ccea"/>
+<path d="M20 0L126 -44L232 0L126 44Z" fill="url(#glass)" stroke="#93ccea" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 0L126-37L215 0L126 37Z" fill="none" stroke="#93ccea" stroke-opacity=".42"/>
+<g transform="translate(126 0) scale(1.16 .86)" fill="none" color="#c5e9ff" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-21" y="-20" width="12" height="12" rx="2"/><rect x="10" y="-20" width="12" height="12" rx="2"/><rect x="-6" y="10" width="12" height="12" rx="2"/><path d="M-15-8V0H16V-8M0 0V10"/></g>
+<path d="M57 0h23m92 0h23" stroke="#93ccea" stroke-dasharray="3 4"/>
+<path d="M72 34v60M180 34v60" stroke="#92cde5" stroke-opacity=".72" stroke-dasharray="2 3"/><path d="M72 78l-4-6h8ZM180 78l-4-6h8Z" fill="#c2e6f8"/>
+</g><g class="plate" transform="translate(0 360) scale(1 .84)" opacity="1">
+<path d="M226 0H280" stroke="#93ccea" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="280" cy="0" r="3" fill="#93ccea"/>
+<path d="M20 0V11L126 55L232 11V0L126 44Z" stroke="#93ccea" stroke-width="1" fill="url(#edge)"/>
+<path d="M126 44v11" stroke="#93ccea"/>
+<path d="M20 0L126 -44L232 0L126 44Z" fill="url(#glass)" stroke="#93ccea" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 0L126-37L215 0L126 37Z" fill="none" stroke="#93ccea" stroke-opacity=".42"/>
+<g transform="translate(126 0) scale(1.16 .86)" fill="none" color="#c5e9ff" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -23L20-15V-2Q19 12 0 24Q-19 12-20-2V-15Z M-10 0L-3 7L11-7"/></g>
+<path d="M57 0h23m92 0h23" stroke="#93ccea" stroke-dasharray="3 4"/>
+<path d="M72 34v60M180 34v60" stroke="#92cde5" stroke-opacity=".72" stroke-dasharray="2 3"/><path d="M72 78l-4-6h8ZM180 78l-4-6h8Z" fill="#c2e6f8"/>
+</g><g class="plate" transform="translate(0 460) scale(1 .84)" opacity="1">
+<path d="M226 0H280" stroke="#93ccea" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="280" cy="0" r="3" fill="#93ccea"/>
+<path d="M20 0V11L126 55L232 11V0L126 44Z" stroke="#93ccea" stroke-width="1" fill="url(#edge)"/>
+<path d="M126 44v11" stroke="#93ccea"/>
+<path d="M20 0L126 -44L232 0L126 44Z" fill="url(#glass)" stroke="#93ccea" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 0L126-37L215 0L126 37Z" fill="none" stroke="#93ccea" stroke-opacity=".42"/>
+<g transform="translate(126 0) scale(1.16 .86)" fill="none" color="#c5e9ff" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-14" rx="21" ry="8"/><path d="M-21-14V14A21 8 0 0 0 21 14V-14M-21 0A21 8 0 0 0 21 0"/></g>
+<path d="M57 0h23m92 0h23" stroke="#93ccea" stroke-dasharray="3 4"/>
+
+</g>
+</svg>
+<div class="steps" role="group" aria-label="Explore each layer">
+<button type="button" class="step" aria-pressed="false" aria-controls="explain"><strong>Store settings</strong><span>Selects the store</span></button>
+<button type="button" class="step" aria-pressed="false" aria-controls="explain"><strong>Manager</strong><span>Chooses the change</span></button>
+<button type="button" class="step" aria-pressed="false" aria-controls="explain"><strong>Workflow</strong><span>Validates the form</span></button>
+<button type="button" class="step" aria-pressed="false" aria-controls="explain"><strong>Backend service</strong><span>Checks access and writes</span></button>
+<button type="button" class="step" aria-pressed="false" aria-controls="explain"><strong>Database &amp; audit log</strong><span>Records the update</span></button>
+</div></div>
+<div class="result" id="explain" aria-live="polite" aria-atomic="true">
+<strong>Manual update</strong><span>The manager enters 7 pm in a form. A fixed workflow validates the change and saves it through the store service.</span>
+</div><div class="modeActions"><button class="replay" type="button">↻ &nbsp; Replay request</button><button class="next" type="button">Thin chatbot →</button></div>
+</div></section>
+<section id="automation" aria-labelledby="automation-title">
+<div class="label">Automation and agency</div>
+<h2 id="automation-title">Who decides the next step?</h2>
+<p class="thesis">A product can use AI throughout a workflow and still follow a fixed sequence. To see where an agent adds value, change one detail. Two stores match “Jaipur Central”. What happens next?</p>
+<div class="paths">
+<div><small>01 · Fixed automation</small><h3>The engineer chose the branch.</h3><p>A rule checks the number of matches. If there’s more than one, the workflow sends the request to a manager. A model could extract the store name and the route would still be fixed.</p><div class="flow">Two matches → Escalate for review</div></div>
+<div><small>02 · Agentic workflow</small><h3>The agent chooses how to resolve it.</h3><p>The agent can look up the manager’s assigned stores, compare the addresses or ask which branch they meant. What it learns determines its next action. The service still owns permission to write.</p><div class="flow">Two matches → Choose a check → Reassess</div></div>
+</div>
+<div class="split n8n"><h3>Where does n8n fit?</h3><div><p>n8n can orchestrate either design. Its visual canvas shows how steps connect. In a fixed workflow, the author specifies the branches. Inside an AI Agent node, a model can choose which available tool to call next.</p>
+<p>My rule is simple. If a store ID resolves the question reliably, write the lookup. Give an agent discretion where the next useful question depends on the evidence.</p>
+<div class="sources"><a class="under" href="writing/agents-vs-automation.html">Read the flowchart test ↗</a><a class="under" href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">n8n’s AI Agent documentation ↗</a></div>
+</div></div></section>
+<section id="work" aria-labelledby="architecture-title">
+<div class="archHead">
+<div><div class="label">Field notes · 242 failures in one build</div>
+<h2 id="architecture-title">Where AI meets the backend</h2>
+<p>In a pre-AI product, the manager fills in a form. A thin chatbot explains how to fill it in. In the AI-native design above, the model proposes a change that the product can validate, approve and execute. The backend owns the numbers, permissions and record of what happened.</p>
+<div class="sources"><a href="writing/layers-of-an-agent-build.html" class="under">Read the seven-layer architecture ↗</a><a href="films/failure-map.html" class="under">Explore the failure map ↗</a></div></div>
+<svg aria-hidden="true" viewBox="0 0 300 172" fill="none" stroke-width=".85"><path d="M35 44l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#84b7dc"/><path d="M35 68l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#84b7dc"/><path d="M35 92l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#ffc38f"/><path d="M110 58V19M193 99V43" stroke="#ffd2a1" stroke-dasharray="3 2"/><circle cx="110" cy="19" r="5" fill="#ffc087"/><circle cx="193" cy="43" r="5" fill="#ffc087"/></svg></div>
+<div class="filters" hidden role="group" aria-label="Filter engineering questions by topic">
+<button type="button" aria-pressed="true">All topics</button>
+<button type="button" aria-pressed="false">MCP</button>
+<button type="button" aria-pressed="false">Skills</button>
+<button type="button" aria-pressed="false">Schema</button>
+<button type="button" aria-pressed="false">A2A</button>
+<button type="button" aria-pressed="false">Tools</button>
+<button type="button" aria-pressed="false">Guardrails</button>
+<button type="button" aria-pressed="false">RAG</button>
+<button type="button" aria-pressed="false">Memory</button>
+<button type="button" aria-pressed="false">Execution state</button>
+<button type="button" aria-pressed="false">Handoffs</button>
+<button type="button" aria-pressed="false">Retries</button>
+</div>
+<div class="questionHead"><small>Engineering questions</small><span role="status" id="matches">7 questions</span></div>
+<div id="questions">
+<details class="case" open>
+<summary><span class="layer"><small>01</small> UI & state</span><span class="q">Why did the screen show “7 of 7 done” before anything ran?</span><span class="terms">Schema · Execution state</span></summary>
+<div class="answer"><p>The user asked for a plan. Our widget counted seven reads the agent made while drafting it and showed them as completed tasks.</p><p>Give the plan and the execution record separate schemas. The backend owns each step’s status. The screen can show “done” only when the execution record says so.</p><div class="flow">Server execution record → Step status → UI</div>
+<div class="sources"><a href="writing/agent-ui-hydration.html" class="under">Read the UI case study ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>02</small> Tool design</span><span class="q">Do I need a tool, an MCP server or a skill?</span><span class="terms">MCP · Skills · Tools</span></summary>
+<div class="answer"><p>Suppose an agent needs to review store performance. It needs a way to fetch the numbers and a method for deciding which stores deserve attention.</p><p>Write a tool to fetch store metrics. Expose it through MCP if several compatible clients need access. Put the review procedure in a skill. Check permissions each time the backend runs the tool.</p><div class="flow">Skill → Tool call via MCP → Backend service</div>
+<div class="sources"><a href="writing/tools-vs-mcp-vs-skills.html" class="under">Read the design guide ↗</a><a href="films/agent-stack.html" class="under">Watch the walkthrough ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>03</small> Business logic</span><span class="q">Why did four screens show four different averages?</span><span class="terms">RAG · Schema · Tools</span></summary>
+<div class="answer"><p>Each screen and each tool calculated the same metric independently. Retrieving the right documents still left us with four definitions of the average.</p><p>Define the calculation once in the service layer. Return a typed result with its source, scope and read time. Reserve zero for a measured zero. Mark missing values explicitly.</p><div class="flow">Data source → Shared calculation → Typed result</div>
+<div class="sources"><a href="writing/enterprise-agent-architecture.html" class="under">Read the architecture ↗</a><a href="writing/rag-is-not-a-strategy.html" class="under">Where RAG falls short ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>04</small> Permissions</span><span class="q">Why did “draft only” still let the agent write?</span><span class="terms">Guardrails · Skills · Tools</span></summary>
+<div class="answer"><p>The user asked for a draft. The agent called the write tool anyway. A procedure can describe a constraint while leaving the operation available.</p><p>Let the agent prepare a proposal. Before any write, the service checks the caller’s permissions and verifies approval for that exact proposal. Reject a changed or unapproved request.</p><div class="flow">Proposal → Approval check → Write</div>
+<div class="sources"><a href="writing/guards-are-code.html" class="under">Read about guards in code ↗</a><a href="writing/agent-build-checklist.html" class="under">Explore the checklist ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>05</small> Orchestration</span><span class="q">What happens when another agent never picks up the task?</span><span class="terms">A2A · Handoffs · Execution state</span></summary>
+<div class="answer"><p>In my build, 170 of 3,704 orders between agents went unacknowledged. Sending an instruction gave me no evidence that anyone had picked it up.</p><p>Use A2A when independent agents need a common way to exchange tasks. In the orchestrator, give every task an owner, track acknowledgement separately from completion and flag overdue work.</p><div class="flow">Task → Acknowledgement → Verified output</div>
+<div class="sources"><a href="writing/agent-orchestration-layer.html" class="under">Read the orchestration case ↗</a><a href="writing/agent-protocols-a2a-ucp-acp.html" class="under">Compare A2A and MCP ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>06</small> Agent runtime</span><span class="q">Why did the agent repeat a failed call?</span><span class="terms">Retries · Tools · Execution state</span></summary>
+<div class="answer"><p>Our loop recorded successful reads. When a call failed, the next turn saw no record of the attempt and made the same call again.</p><p>Record the attempt before dispatch. Store its outcome, classify the error and give the loop a retry limit. For a write with an unknown outcome, check what happened before trying again.</p><div class="flow">Attempt → Outcome → Retry decision</div>
+<div class="sources"><a href="writing/layers-of-an-agent-build.html" class="under">Explore the seven layers ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>07</small> Memory</span><span class="q">How does a new session know which decision still holds?</span><span class="terms">Memory · RAG · Schema</span></summary>
+<div class="answer"><p>A search can return an old decision alongside the correction that replaced it. Both passages can match the question.</p><p>Keep the decision in a record with an owner, scope, source and review date. Link it to the decision it supersedes. Give the agent the current record and a way to inspect its history.</p><div class="flow">Source → Decision record → Current context</div>
+<div class="sources"><a href="writing/institutional-memory-ai-agents.html" class="under">Read about institutional memory ↗</a><a href="films/memory.html" class="under">Watch the film ↗</a></div></div>
+</details>
+</div></section>
+<section id="applications" class="split"><div><h2>In the field</h2></div><div>
+<div class="application"><small>Location intelligence · Case study</small><h3>Where should the next store go?</h3>
+<p>About 60 of our 70 priority catchments already had a store. We needed to distinguish areas where we lacked a location from those where our existing stores were underperforming.</p>
+<div class="sources"><a href="films/geo-zoom.html" class="under">Explore the map ↗</a><a href="writing/where-to-open-the-next-store.html" class="under">Read the site selection method ↗</a></div></div>
+<div class="application"><small>Agentic marketing · Planned experiment</small><h3>Can an agent find the right readers?</h3><p>I want to test whether an agent can match a reader’s question to a useful article. I’ll review every draft and measure the conversations it starts.</p><a class="under" href="#experiment">Read the experiment plan ↓</a></div>
+</div></section>
+<section id="library"><div class="label">22 articles · 7 interactive films</div><h2>Field notes</h2>
+<div class="shelf"><input id="find" type="search" aria-label="Search articles and films" placeholder="Search topics, questions or titles">
+<button type="button" data-type="all" aria-pressed="true">All</button><button type="button" data-type="writing" aria-pressed="false">Articles</button><button type="button" data-type="films" aria-pressed="false">Films</button><button type="button" id="clear">Reset</button></div>
+<span id="total" role="status">29 resources</span>
+<details id="writing"><summary>Writing</summary><a class="row" href="writing/agentic-builds-fail.html" data-keywords="Three months building an enterprise product with AI agents, and 242 logged failures. Almost none were the model. Here is what actually broke."><small>Engineering</small><span>Why agentic builds fail in enterprises</span><time>8 min read</time></a><a class="row" href="writing/enterprise-agent-architecture.html" data-keywords="The architecture that makes an AI agent safe in front of a customer, and the dated failure that paid for each part of it."><small>Engineering</small><span>The right enterprise architecture for an agent</span><time>8 min read</time></a><a class="row" href="writing/agent-orchestration-layer.html" data-keywords="170 of 3,704 orders between my AI agents were never acknowledged. What it takes to make a team of agents work as a team."><small>Engineering</small><span>The orchestration layer: one lead, lanes, contracts, one road to ship</span><time>8 min read</time></a><a class="row" href="writing/agent-ui-hydration.html" data-keywords="An agentic screen has three parties: what the experience needs, what the agent sends, and what the front end draws. Most bugs live between them."><small>Engineering</small><span>How the UI is hydrated: what the agent sends, what the screen draws</span><time>8 min read</time></a><a class="row" href="writing/guards-are-code.html" data-keywords="Four behaviours argued with the model in the prompt, four losses. Why guardrails belong in code, and where code guards go wrong too."><small>Engineering</small><span>Guards are code: why a rule in a prompt is not built</span><time>8 min read</time></a><a class="row" href="writing/what-i-got-right.html" data-keywords="Of 242 logged failures, 16 were caught before they cost anything. Each was caught by a second, independent check that read evidence."><small>Engineering</small><span>What I got right</span><time>8 min read</time></a><a class="row" href="writing/rules-that-broke.html" data-keywords="I traced every rule my failures produced. 95 broke again and 23 held. The ones that held had become part of a tool."><small>Engineering</small><span>How I learned not to break it: the failures, and the rule each one made</span><time>8 min read</time></a><a class="row" href="writing/agent-build-checklist.html" data-keywords="The list I would hand myself on day one of an enterprise agent build. One test for every line: if someone ignores it, does something fail?"><small>Engineering</small><span>The checklist: what to do to get an enterprise agent build right</span><time>7 min read</time></a><a class="row" href="writing/agents-vs-automation.html" data-keywords="Most “AI agents” are workflows with a chat box. One test to tell them apart, and the cases where automation is the better tool."><small>Agent design</small><span>That is not an agent. That is a flowchart with a chat box.</span><time>8 min read</time></a><a class="row" href="writing/rag-is-not-a-strategy.html" data-keywords="In 242 logged failures, the right data almost always existed. Scope, plumbing and arithmetic broke the answer, not retrieval."><small>Agent design</small><span>&quot;We use RAG&quot; is not an answer</span><time>7 min read</time></a><a class="row" href="writing/layers-of-an-agent-build.html" data-keywords="Model, harness, tools, guards, agency, experience, orchestration. Where the failures in a real enterprise agent build actually fell."><small>Agent design</small><span>The seven layers of an agent build, and where mine actually broke</span><time>8 min read</time></a><a class="row" href="writing/agent-protocols-a2a-ucp-acp.html" data-keywords="A plain map of the agent protocols: tools, agents, commerce and payment. And why correct data matters more than which protocol you pick."><small>Agent design</small><span>A2A, UCP, ACP: a plain map for people who have been nodding along</span><time>8 min read</time></a><a class="row" href="writing/geospatial-intelligence.html" data-keywords="How about 5,800 stores became 1,300 catchments and a short list of 70. Three formulas, their limits, and where an AI agent earns its place."><small>Location intelligence</small><span>&quot;Location intelligence&quot; is usually a heat map. Here is what it takes to make it a decision.</span><time>7 min read</time></a><a class="row" href="writing/institutional-memory-ai-agents.html" data-keywords="Agents forget everything between sessions. Built properly, that forces a company to turn emails, decisions, tickets and chats into a real record."><small>Memory</small><span>Your company&#x27;s memory lives in inboxes. Agents forget everything. That is the opportunity.</span><time>9 min read</time></a><a class="row" href="writing/what-institutional-memory-buys.html" data-keywords="Patterns you can query, work that compounds, newcomers useful on day one, decisions made once. What a wired company memory buys, with dated examples."><small>Memory</small><span>What a company that remembers can do</span><time>9 min read</time></a><a class="row" href="writing/was-the-branch-closure-a-mistake.html" data-keywords="A network closed branches on three variables. Scored on eight, most of a sample sat in catchments with live demand. How to audit a closure honestly."><small>Location intelligence</small><span>You closed the branch. Was it a mistake?</span><time>7 min read</time></a><a class="row" href="writing/open-merge-relocate-renew-store-network.html" data-keywords="About 350 stores within a kilometre of a sister store, each healthy on paper. How to make the four big network decisions from the map, and prove them."><small>Location intelligence</small><span>Open, merge, relocate, renew: the four decisions a store network keeps getting wrong</span><time>7 min read</time></a><a class="row" href="writing/two-questions-one-map-buyers-and-makers.html" data-keywords="A sales outlet needs buyers. A production unit needs makers. Why one location score is wrong for both, and how to score a map twice."><small>Location intelligence</small><span>Two questions, one map: where the buyers are missed, and where the makers have no outlet</span><time>7 min read</time></a><a class="row" href="writing/is-the-store-location-pin-true.html" data-keywords="Every store appears in a dozen places online and most disagree. The six-step loop that keeps a location true, and why the store must confirm it."><small>Location intelligence</small><span>Before you score a single market: is the pin even true?</span><time>7 min read</time></a><a class="row" href="writing/where-to-open-the-next-store.html" data-keywords="The full method for choosing the next store: true pins, catchments, scores, a site test, format, approval and proof at 90 days. With its limits."><small>Location intelligence</small><span>Where do we open the next store? The whole answer, end to end</span><time>8 min read</time></a><a class="row" href="writing/tools-vs-mcp-vs-skills.html" data-keywords="Tools, MCP and skills are three different things. A plain guide: what each is, what it costs, how each fails, and why none of them is a guard."><small>Agent design</small><span>Tools, MCP and skills: three words for three different things</span><time>10 min read</time></a><a class="row" href="writing/store-location-strategy-by-category.html" data-keywords="Where to open the next store depends on how customers buy. Tyres, jewellery, cars, electronics, furniture, eyewear and beauty, compared."><small>Location intelligence</small><span>The next store is a different question for a tyre shop and a jeweller</span><time>8 min read</time></a></details>
+<details id="films"><summary>Interactive films</summary><a class="row" href="films/theory-to-practice.html" data-keywords="Eight decisions from building an enterprise product with a team of AI agents."><small>Engineering</small><span>Eight lessons from an agentic build</span><time>Play film</time></a><a class="row" href="films/four-words.html" data-keywords="Work through four terms that often cause confusion in agent design."><small>Agent design</small><span>Four words people misuse</span><time>Play film</time></a><a class="row" href="films/agent-stack.html" data-keywords="See what a tool does, how an agent reaches it through MCP and where a skill helps."><small>Agent design</small><span>Tools, MCP and skills</span><time>Play film</time></a><a class="row" href="films/memory.html" data-keywords="Follow a decision from a conversation into a record another agent can use."><small>Memory</small><span>Institutional memory</span><time>Play film</time></a><a class="row" href="films/failure-map.html" data-keywords="Explore 242 failures by layer, from tool calls to verification."><small>Agent design</small><span>The failure map: 242 failures by layer</span><time>Play film</time></a><a class="row" href="films/geo-zoom.html" data-keywords="Follow the evidence from a national store network down to a single catchment."><small>Location intelligence</small><span>From the country to one street corner</span><time>Play film</time></a><a class="row" href="films/geo-decisions.html" data-keywords="Compare six decisions a retail team can make with location data."><small>Location intelligence</small><span>Six decisions a map should make</span><time>Play film</time></a></details></section><section id="experiment" class="split"><h2>The first test</h2><div><p>Take one question. How do you stop an AI agent from repeating a mistake? Give an agent my failure log analysis and ask it to draft a short answer for the people who need it.</p><p>I’ll compare its draft with one I write myself, review both before sharing, and track how many readers open the full analysis and start a relevant conversation. I’ll also record how much time I spend editing.</p><a class="under" href="writing/rules-that-broke.html">Read the original analysis ↗</a></div></section>
+<section class="split" id="about"><h2>My journey</h2><div><p>I studied chemical engineering at IIT Kanpur, mechanical engineering at IFP School in France and business at ISB. I went on to co-found Gigforce, where we raised $8 million to build a platform for flexible work.</p><p>At SingleInterface, I work on how enterprise brands manage thousands of locations. That’s where questions about AI get concrete for me. How do we know a store pin is right? Who catches an error before it reaches a customer?</p><a href="https://www.linkedin.com/in/anirudhsyal" class="pill dark">Connect on LinkedIn ↗</a></div></section>
+<section id="connect"><div class="label">Work with me</div><h2>Start a conversation</h2>
+<div class="paths"><div><small>Paid consultation</small><h3>Review your AI architecture</h3>
+<p>Bring one workflow and the decision you’re struggling with. We’ll map what the model can decide, what the backend must enforce and how to verify the outcome.</p>
+<a class="under" href="https://www.linkedin.com/in/anirudhsyal">Ask about a paid review on LinkedIn ↗</a></div>
+<div><small>Leadership</small><h3>Building an AI-native business?</h3>
+<p>I’ve co-founded a venture-backed business and worked on enterprise products at SingleInterface. If you’re shaping a product or AI leadership role, tell me what the team needs to deliver in its first year.</p>
+<a class="under" href="https://www.linkedin.com/in/anirudhsyal">Discuss a role on LinkedIn ↗</a></div></div></section>
+</main><footer><span>© Anirudh Syal</span><a href="feed.xml">RSS</a><a href="knowledge.json">Content index</a><a href="#connect">Contact</a><a href="#top">Back to top</a></footer>
+<script>
+// Each topic is taken from the terms readers can see beside the question.
+const filters=document.querySelector('.filters');
+const choices=Array.from(filters.querySelectorAll('button'));
+const cases=Array.from(document.querySelectorAll('.case'));
+function filterBy(choice){
+ const topic=choice.textContent;
+ choices.forEach(button=>button.setAttribute('aria-pressed',String(button===choice)));
+ let count=0;
+ cases.forEach(item=>{
+  const terms=item.querySelector('.terms').textContent.split(' · ');
+  item.hidden=choice!==choices[0]&&!terms.includes(topic);
+  item.open=!item.hidden&&count===0;
+  if(!item.hidden) count++;
+ });
+ document.querySelector('#matches').textContent=count+(count===1?' question':' questions');
+}
+choices.forEach(choice=>choice.addEventListener('click',()=>filterBy(choice)));
+filters.hidden=false;
+
+// One illustrative request, two paths. No action is submitted.
+const layers=[
+ [
+  "Product interface",
+  "Captures the request",
+  "Opens a chat panel",
+  "The person is signed in. The app passes their identity and the selected store to the workflow. The model never decides who they are.",
+  "The person can ask for help. The chat panel can read help articles but has no route to change store hours."
+ ],
+ [
+  "AI model",
+  "Proposes a change",
+  "Explains the manual steps",
+  "The model proposes an update with three fields — store ID, local date and closing time. If two stores match the name, the agent asks which one you mean.",
+  "The model replies, “Open Store settings, select today’s hours and enter 7 pm.” The request ends here."
+ ],
+ [
+  "Workflow",
+  "Validates and seeks approval",
+  "No task created",
+  "The workflow resolves “today” in Jaipur’s time zone, validates the fields and asks the manager to approve this exact change.",
+  "The chatbot creates no task. A person must open the hours editor and start the update."
+ ],
+ [
+  "Backend service",
+  "Checks access and writes",
+  "No write requested",
+  "After approval, the store service checks permissions and business rules, then applies the change. It rejects unauthorised or stale requests.",
+  "The store service still enforces permissions. In this example, the chat has no tool that can call it."
+ ],
+ [
+  "Database & audit log",
+  "Stores the change and receipt",
+  "Hours unchanged",
+  "The service reads the saved hours back and returns a receipt to the interface. Only then can the app show the new closing time.",
+  "The database has no update to report. A helpful answer is the only thing the chatbot has produced."
+ ]
+];
+const demo=document.querySelector('.demo');
+const graph=demo.querySelector('.diagram');
+const modes=Array.from(demo.querySelectorAll('[data-view]'));
+const steps=Array.from(demo.querySelectorAll('.step'));
+const plates=Array.from(graph.querySelectorAll('.plate'));
+const outcome=demo.querySelector('.result strong');
+const note=demo.querySelector('.result span');
+const manual=[["Store settings","Selects the store","The manager opens the store record, chooses today’s date and enters 7 pm in a form."],["Manager","Chooses the change","The person interprets the request and identifies the right store. The software only receives values entered in the form."],["Workflow","Validates the form","A fixed workflow checks the fields and routes the proposed change for approval. The engineer defines each branch."],["Backend service","Checks access and writes","The backend verifies the manager can edit this store, checks the hours and writes the approved change."],["Database & audit log","Records the update","The service reads back the new hours and returns the result. A user can verify the stored value without any AI."]];
+const nextView=demo.querySelector('.next');
+const outcomes={
+ pre:['Manual update','The manager enters 7 pm in a form. A fixed workflow validates the change and saves it through the store service.'],
+ native:['Verified update','The model proposes 7 pm. The manager approves it. The app confirms only after the backend checks the saved hours.'],
+ chat:['Advice only','The assistant explains how to edit the hours. Someone still has to make the change.']
+};
+function inspectLayer(i){
+ const native=demo.dataset.mode==='native';
+ const [title,description]=i<0?outcomes[demo.dataset.mode]:
+  demo.dataset.mode==='pre'?[manual[i][0],manual[i][2]]:[layers[i][0],layers[i][native?3:4]];
+ steps.forEach((button,k)=>{
+  button.setAttribute('aria-pressed',String(i===k));
+  plates[k].classList.toggle('focusLayer',i===k);
+ });
+ outcome.textContent=title;
+ note.textContent=description;
+}
+function trace(mode){
+ demo.dataset.mode=mode;
+ modes.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===mode)));
+ steps.forEach((button,i)=>{
+  button.querySelector('strong').textContent=mode==='pre'?manual[i][0]:layers[i][0];
+  button.querySelector('span').textContent=mode==='pre'?manual[i][1]:layers[i][mode==='native'?1:2];
+ });
+ nextView.textContent=({pre:'Thin chatbot →',chat:'AI-native →',native:'Back to Pre-AI ↺'})[mode];
+ inspectLayer(-1);
+ graph.classList.remove('play');
+ void graph.offsetWidth;
+ graph.classList.add('play');
+}
+modes.forEach(button=>button.addEventListener('click',()=>trace(button.dataset.view)));
+steps.forEach((button,i)=>{
+ const delay=(i*.45)+'s';
+ button.style.setProperty('--at',delay);
+ plates[i].style.setProperty('--at',delay);
+ button.addEventListener('click',()=>inspectLayer(button.getAttribute('aria-pressed')==='true'?-1:i));
+});
+demo.querySelector('.replay').addEventListener('click',()=>trace(demo.dataset.mode));
+nextView.addEventListener('click',()=>trace(({pre:'chat',chat:'native',native:'pre'})[demo.dataset.mode]));
+plates.forEach((plate,i)=>plate.addEventListener('click',()=>steps[i].click()));
+trace('pre');
+// Local interactions only. Analytics remain disabled until a collector and consent are configured.
+const chosenLibrary=document.getElementById('library');
+if(chosenLibrary){
+ const input=document.getElementById('find');
+ const types=Array.from(chosenLibrary.querySelectorAll('[data-type]'));
+ const groups=Array.from(chosenLibrary.querySelectorAll('details'));
+ let format='all';
+ function showResults(){
+  const words=input.value.toLowerCase().trim().split(/\s+/);
+  let total=0;
+  types.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===format)));
+  groups.forEach(group=>{
+   let n=0;
+   group.querySelectorAll('.row').forEach(row=>{
+    const label=(row.innerText+' '+row.textContent+' '+row.dataset.keywords).toLowerCase();
+    row.hidden=!(format==='all'||format===group.id)||!words.every(w=>label.includes(w));
+    if(!row.hidden)n++;
+   });
+   group.hidden=n===0;
+   group.open=!!n;
+   total+=n;
+  });
+  document.getElementById('total').textContent=total?total+(total===1?' result':' results'):'No results. Try “MCP”, “memory” or “store”.';
+ }
+ input.addEventListener('input',showResults);
+ types.forEach(b=>b.addEventListener('click',()=>{format=b.dataset.type;showResults()}));
+ document.getElementById('clear').onclick=()=>{input.value='';format='all';showResults();input.focus()};
+ function route(){
+  const id=location.hash.slice(1);
+  if(!['writing','films','library'].includes(id))return;
+  input.value='';format=id==='library'?'all':id;
+  showResults();
+  chosenLibrary.scrollIntoView();
+ }
+ addEventListener('hashchange',route);
+ document.querySelectorAll('a[href="#writing"],a[href="#films"],a[href="#library"]').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.hash)route()}));
+ route();
+}
+const bar=document.querySelector('.progress');
+if(bar){
+ function progress(){
+  const size=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  bar.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/size))+')';
+ }
+ addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
+}
+</script></body></html>
