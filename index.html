@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anirudh Syal — Founder, engineer and operator</title>
+<title>Anirudh Syal | AI-native products, agents and backend architecture</title>
 <meta name="description" content="Anirudh Syal’s field notes and interactive films on building enterprise AI systems, choosing retail locations and experimenting with agentic marketing.">
 <style>
 *{box-sizing:border-box}
@@ -32,17 +32,8 @@ small,.label{font:500 11px/1.6 -apple-system,BlinkMacSystemFont,Arial,sans-serif
 .label{display:flex;gap:14px;align-items:center}
 .label:before{content:"";width:30px;height:1px;background:var(--gold)}
 .intro{font-size:clamp(17px,1.34vw,20px);width:min(43%,42ch);line-height:1.63}
-.actions{gap:28px;margin-top:32px}
+.actions{flex-wrap:wrap;gap:22px;margin-top:32px}
 .under{font-size:15px;display:inline-block;border-bottom:1px solid #798696;padding:3px 0}
-.scene{position:absolute;right:-6.78%;width:79%;height:100%;top:0;z-index:-1;overflow:hidden;pointer-events:none;
- mask-image:linear-gradient(to right,transparent 3%,#000 45%),linear-gradient(transparent,#000 14%,#000 73%,transparent 99%);mask-composite:intersect}
-.camera{position:absolute;inset:0;perspective:1300px}
-#terrain{width:100%;height:100%;display:block;transform:rotateY(var(--yaw,0deg)) rotateX(var(--tilt,0deg));transition:transform 1.6s cubic-bezier(.22,.6,.32,1)}
-.plane{animation:drift 22s ease-in-out infinite alternate;animation-play-state:paused}
-.moving .plane{animation-play-state:running}
-@keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(var(--offset))}}
-#motion{position:absolute;right:0;bottom:22px;line-height:1.55;font-family:inherit;font-size:13px;border:0;color:var(--light);cursor:pointer;background:transparent;min-height:44px;padding:0 4px;white-space:pre}
-#motion:hover{color:var(--ink)}
 section+section,footer{border-top:1px solid var(--line);padding:clamp(48px,5vw,80px) 0}
 
 
@@ -69,7 +60,6 @@ footer{padding:32px 0;color:var(--light);font-size:14px}
 
 
 }
-@media(prefers-reduced-motion:reduce){#terrain{transition:none}}
 @media(max-width:960px){
  .intro{width:47%}
 
@@ -87,8 +77,7 @@ footer{padding:32px 0;color:var(--light);font-size:14px}
  .hero{padding:44px 0 12px}
  h1{font-size:clamp(48px,13vw,82px);margin:21px 0}
  .intro{width:100%;max-width:42ch}
- .scene{position:relative;width:113.55%;right:auto;margin:0 -6.78%;aspect-ratio:1.62;height:auto;mask-image:linear-gradient(transparent,#000 18%,#000 76%,transparent);mask-composite:add}
- #motion{bottom:0}.label{font-size:10px;letter-spacing:.13em}
+ .label{font-size:10px;letter-spacing:.13em}
  .split{display:block}.split h2{margin-bottom:26px}
  .row{grid-template-columns:22px 1fr auto;font-size:16px}
 
@@ -141,24 +130,336 @@ footer{padding:32px 0;color:var(--light);font-size:14px}
  .answer{margin-left:0;padding-right:8px;font-size:16px}
  .questionHead{margin-top:26px}
 }
-</style></head>
+
+.hero{display:grid;grid-template-columns:43fr 57fr;gap:4%;align-items:center;padding:clamp(38px,4.8vw,80px) 0}
+.hero>div{min-width:0}
+.hero h1{font-size:clamp(54px,6.65vw,100px)}
+.hero .intro{width:100%;max-width:39ch}
+.demo{position:relative;border-radius:24px;border:1px solid #33495f;background:radial-gradient(ellipse at 24% 42%,#1c3953,transparent 51%),linear-gradient(135deg,#122539,#0c1928);padding:clamp(16px,2vw,30px);box-shadow:0 24px 64px #040c151f}
+.demo button{font:inherit;cursor:pointer;color:inherit;line-height:1.35;background:none;border:0}
+.switch{display:grid;grid-template-columns:1fr 1fr;border:1px solid #45596c;background:#0b1724;padding:4px;border-radius:32px}
+.switch button{border-radius:25px;padding:10px 4px;font-size:clamp(13px,1.06vw,16px);font-weight:500;color:#c7d4e0;min-height:42px}
+.switch button[aria-pressed=true]{background:var(--gold);color:#102132}
+.request{display:grid;gap:3px;margin:20px 2px 8px}
+.request q{font:normal clamp(18px,1.55vw,23px)/1.3 Georgia,serif;color:var(--ink)}
+.diagram{display:grid;grid-template-columns:44% 56%;align-items:stretch;margin:10px 0 12px;height:clamp(320px,27vw,390px)}
+.diagram>svg{width:100%;height:100%;overflow:visible}
+.steps{display:grid;grid-template-rows:repeat(5,1fr);padding:0;min-width:0}
+.steps .step{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;border-radius:10px;padding:3px 10px;width:100%}
+.step strong{font-size:clamp(15px,1.14vw,18px);font-weight:550}
+.step span{font-size:clamp(13px,1.04vw,16px);color:var(--light)}
+.step:nth-child(2) strong,.step[aria-pressed=true] strong,.step:hover strong{color:var(--gold)}
+.step[aria-pressed=true],.step:hover{background:#ffffff0c;box-shadow:inset 2px 0 #ebc69b}
+.plate{transition:opacity .42s}
+.demo[data-mode=chat] .plate:nth-of-type(n+3){opacity:.27}
+.demo[data-mode=chat] .plate:nth-of-type(2)>g>path:nth-last-child(-n+2){display:none}
+.demo[data-mode=chat] .step:nth-child(n+3) strong{color:#abbccc}
+.result{border-top:1px solid var(--line);padding-top:14px;line-height:1.55;font-size:15px;color:#c6d4e1;min-height:90px}
+.result strong{color:var(--gold);display:block;margin-bottom:3px;font-weight:500}
+.demo .replay{font-size:14px;color:var(--gold);padding:10px 0 0;min-height:36px}
+.replay:hover{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+ .diagram.play .plate{animation:join .68s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:var(--at)}
+ .diagram.play .step{animation:readstep .8s ease;animation-delay:var(--at)}
+ .demo[data-mode=chat] .diagram.play .plate:nth-of-type(n+3),.demo[data-mode=chat] .diagram.play .step:nth-child(n+3){animation:none}
+ @keyframes join{from{opacity:.25;translate:0 -8px}60%{filter:brightness(1.45)}to{translate:0 0}}
+ @keyframes readstep{45%{background:#ebc69b19}}
+}
+@media(max-width:1000px){
+ .hero{grid-template-columns:40fr 60fr;gap:3%}.hero h1{font-size:5.95vw}.hero .actions{gap:16px;flex-wrap:wrap}
+ .hero .label{font-size:10px;letter-spacing:.07em;gap:8px}
+ .hero .label:before{width:14px}
+}
+@media(max-width:820px){
+ .hero{display:block}.demo{margin:38px auto 0;max-width:620px}
+ .hero h1{font-size:clamp(48px,12vw,80px)}
+ .hero .intro{max-width:46ch}.diagram{height:360px}
+}
+@media(max-width:530px){
+ .demo{margin:32px -3.5% 0;padding:16px 13px}.diagram{grid-template-columns:38% 62%;height:340px}
+ .steps .step{padding:3px 4px 3px 8px}.switch button{font-size:12px}
+ .step strong{font-size:14px}.step span{font-size:12px}
+ .request q{font-size:18px}.result{font-size:14px}
+}
+.demo .diagram .plate.focusLayer{filter:brightness(1.4);opacity:1}
+.inspectHint{font-size:13px;color:var(--light);margin-top:14px}
+.demo .result{min-height:106px}
+@media(max-width:450px){.diagram{height:320px}.demo .result{min-height:118px}}
+
+.switch{grid-template-columns:.8fr 1.2fr 1fr}
+.demo .switch button{font-size:clamp(12px,1.05vw,15px)}
+.demo .switch button:focus-visible{outline-offset:0}
+.demo .replay{min-height:44px}.demo .plate{cursor:pointer}
+.demo[data-mode=pre] .plate:nth-of-type(2){filter:grayscale(1)}
+.demo[data-mode=pre] .step:nth-child(2) strong{color:var(--ink)}
+.demo:not([data-mode=pre]) .manual,.demo[data-mode=pre] .machine{display:none}
+.modeActions{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.modeActions .next{font-size:14px;color:var(--gold);min-height:44px}
+#automation h2,#connect h2{margin:16px 0}
+.thesis{max-width:66ch;font-size:clamp(17px,1.45vw,21px)}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+.paths>div{border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#13273a,#101e30);padding:clamp(21px,2.4vw,38px);display:flex;align-items:flex-start;flex-direction:column}
+.paths p{margin-bottom:24px}.paths .flow,.paths a{margin-top:auto}
+.paths a{color:var(--gold)}.n8n{margin-top:42px}.n8n h3{margin-top:0}
+@media(max-width:760px){.paths{grid-template-columns:1fr}.demo .switch button{font-size:12px;line-height:1.25}.modeActions .next,.demo .replay{font-size:13px}}
+</style><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Anirudh Syal | AI-native products, agents and backend architecture",
+ "author": {
+  "@type": "Person",
+  "name": "Anirudh Syal",
+  "sameAs": [
+   "https://www.linkedin.com/in/anirudhsyal",
+   "https://github.com/anirudh1984isbhyd"
+  ]
+ },
+ "hasPart": [
+  {
+   "@type": "Article",
+   "name": "Why agentic builds fail in enterprises",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/01-why-agentic-builds-fail/"
+  },
+  {
+   "@type": "Article",
+   "name": "The right enterprise architecture for an agent",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/02-architecture/"
+  },
+  {
+   "@type": "Article",
+   "name": "The orchestration layer: one lead, lanes, contracts, one road to ship",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/03-orchestration/"
+  },
+  {
+   "@type": "Article",
+   "name": "How the UI is hydrated: what the agent sends, what the screen draws",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/04-ui-hydration/"
+  },
+  {
+   "@type": "Article",
+   "name": "Guards are code: why a rule in a prompt is not built",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/05-guards-are-code/"
+  },
+  {
+   "@type": "Article",
+   "name": "What I got right",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/06-what-i-got-right/"
+  },
+  {
+   "@type": "Article",
+   "name": "How I learned not to break it: the failures, and the rule each one made",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/07-failures-and-rules/"
+  },
+  {
+   "@type": "Article",
+   "name": "The checklist: what to do to get an enterprise agent build right",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/08-checklist/"
+  },
+  {
+   "@type": "Article",
+   "name": "That is not an agent. That is a flowchart with a chat box.",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/09-agents-vs-automation/"
+  },
+  {
+   "@type": "Article",
+   "name": "\"We use RAG\" is not an answer",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/10-rag-is-not-a-strategy/"
+  },
+  {
+   "@type": "Article",
+   "name": "The seven layers of an agent build, and where mine actually broke",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/11-layers-of-an-agent-build/"
+  },
+  {
+   "@type": "Article",
+   "name": "A2A, UCP, ACP: a plain map for people who have been nodding along",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/12-agent-protocols/"
+  },
+  {
+   "@type": "Article",
+   "name": "Tools, MCP and skills: three words for three different things",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/21-tools-mcp-skills/"
+  },
+  {
+   "@type": "Article",
+   "name": "Your company's memory lives in inboxes. Agents forget everything. That is the opportunity.",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/14-institutional-memory/"
+  },
+  {
+   "@type": "Article",
+   "name": "What a company that remembers can do",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/15-what-memory-buys/"
+  },
+  {
+   "@type": "Article",
+   "name": "Before you score a single market: is the pin even true?",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/19-is-the-pin-true/"
+  },
+  {
+   "@type": "Article",
+   "name": "\"Location intelligence\" is usually a heat map. Here is what it takes to make it a decision.",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/13-geospatial-intelligence/"
+  },
+  {
+   "@type": "Article",
+   "name": "Where do we open the next store? The whole answer, end to end",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/20-where-to-open-the-next-store/"
+  },
+  {
+   "@type": "Article",
+   "name": "Open, merge, relocate, renew: the four decisions a store network keeps getting wrong",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/17-open-merge-relocate-renew/"
+  },
+  {
+   "@type": "Article",
+   "name": "You closed the branch. Was it a mistake?",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/16-was-the-closure-a-mistake/"
+  },
+  {
+   "@type": "Article",
+   "name": "Two questions, one map: where the buyers are missed, and where the makers have no outlet",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/18-two-questions-one-map/"
+  },
+  {
+   "@type": "Article",
+   "name": "The next store is a different question for a tyre shop and a jeweller",
+   "url": "https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/22-next-store-by-category/"
+  },
+  {
+   "@type": "CreativeWork",
+   "name": "Eight lessons from an agentic build",
+   "url": "https://anirudh1984isbhyd.github.io/agentic-build-hub/films/theory-to-practice.html"
+  },
+  {
+   "@type": "CreativeWork",
+   "name": "Four words people misuse",
+   "url": "https://anirudh1984isbhyd.github.io/agentic-build-hub/films/four-words.html"
+  },
+  {
+   "@type": "CreativeWork",
+   "name": "Tools, MCP and skills",
+   "url": "https://anirudh1984isbhyd.github.io/agentic-build-hub/films/agent-stack.html"
+  },
+  {
+   "@type": "CreativeWork",
+   "name": "Institutional memory",
+   "url": "https://anirudh1984isbhyd.github.io/agentic-build-hub/films/memory.html"
+  },
+  {
+   "@type": "CreativeWork",
+   "name": "The failure map: 242 failures by layer",
+   "url": "https://anirudh1984isbhyd.github.io/agentic-build-hub/films/failure-map.html"
+  },
+  {
+   "@type": "CreativeWork",
+   "name": "From the country to one street corner",
+   "url": "https://anirudh1984isbhyd.github.io/agentic-build-hub/films/geo-zoom.html"
+  },
+  {
+   "@type": "CreativeWork",
+   "name": "Six decisions a map should make",
+   "url": "https://anirudh1984isbhyd.github.io/agentic-build-hub/films/geo-decisions.html"
+  }
+ ]
+}</script></head>
 <body id="top">
 <header><a href="#top" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
 <nav><a href="#work">Architecture</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="#about">About</a></nav>
-<a class="pill" href="https://www.linkedin.com/in/anirudhsyal">Let’s talk ↗</a></header>
+<a class="pill" href="#connect">Let’s talk ↓</a></header>
 <main>
 <section class="hero"><div><div class="label">Founder &nbsp; · &nbsp; Engineer &nbsp; · &nbsp; Operator</div>
 <h1>I start where<br>most people<br><em>stop.</em></h1>
-<p class="intro">I’m Anirudh Syal. I build businesses and write about what it takes to make AI work inside them.</p>
-<div class="actions"><a class="pill dark" href="#work">Explore the work &nbsp; ↓</a><a class="under" href="#about">My journey ↘</a></div></div>
-<div class="scene" aria-hidden="true"><div class="camera">
-<svg id="terrain" viewBox="0 0 1000 635" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
-</div></div><button id="motion" type="button" hidden>Pause motion</button></section>
+<p class="intro">I’m Anirudh Syal. I co-founded Gigforce. Today I build AI-native products and write about which decisions to give an agent and which to keep in code.</p>
+<div class="actions"><a class="pill dark" href="#automation">Automation vs agents &nbsp; ↓</a><a class="under" href="#about">My journey ↘</a></div></div>
+<div class="demo" data-mode="pre" aria-label="Compare three ways to handle the same request" role="group">
+<div class="switch" role="group" aria-label="Architecture">
+<button type="button" data-view="pre" aria-pressed="true">Pre-AI</button><button type="button" data-view="chat" aria-pressed="false">Thin chatbot</button>
+<button type="button" data-view="native" aria-pressed="false">AI-native</button>
+</div>
+<div class="request"><small>One request · Three architectures</small><q>Set today’s closing time for Jaipur Central to 7 pm.</q></div>
+<div class="inspectHint">Select a layer to see what it controls</div>
+<div class="diagram"><svg viewBox="0 0 292 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#4986a7"/><stop offset=".5" stop-color="#193f5d"/><stop offset="1" stop-color="#30546e"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#2d5975"/><stop offset=".5" stop-color="#4682a0"/><stop offset=".51" stop-color="#16354e"/><stop offset="1" stop-color="#102a42"/></linearGradient>
+<linearGradient id="brass"><stop stop-color="#bb843f"/><stop offset=".5" stop-color="#dba86a"/><stop offset=".51" stop-color="#916244"/><stop offset="1" stop-color="#694730"/></linearGradient>
+<radialGradient id="amber"><stop stop-color="#b57948"/><stop offset="1" stop-color="#573e34"/></radialGradient>
+</defs>
+<g class="plate" transform="translate(0 60) scale(1 .84)" opacity="1">
+<path d="M226 0H280" stroke="#93ccea" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="280" cy="0" r="3" fill="#93ccea"/>
+<path d="M20 0V11L126 55L232 11V0L126 44Z" stroke="#93ccea" stroke-width="1" fill="url(#edge)"/>
+<path d="M126 44v11" stroke="#93ccea"/>
+<path d="M20 0L126 -44L232 0L126 44Z" fill="url(#glass)" stroke="#93ccea" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 0L126-37L215 0L126 37Z" fill="none" stroke="#93ccea" stroke-opacity=".42"/>
+<g transform="translate(126 0) scale(1.16 .86)" fill="none" color="#c5e9ff" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-17" width="48" height="34" rx="5"/><path d="M-24 -7H24M-15 1H-2M-15 9H10"/></g>
+<path d="M57 0h23m92 0h23" stroke="#93ccea" stroke-dasharray="3 4"/>
+<path d="M72 34v60M180 34v60" stroke="#92cde5" stroke-opacity=".72" stroke-dasharray="2 3"/><path d="M72 78l-4-6h8ZM180 78l-4-6h8Z" fill="#c2e6f8"/>
+</g><g class="plate" transform="translate(0 160) scale(1 .84)" opacity="1">
+<path d="M226 0H280" stroke="#ffcf90" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="280" cy="0" r="3" fill="#ffcf90"/>
+<path d="M20 0V11L126 55L232 11V0L126 44Z" stroke="#ffcf90" stroke-width="1" fill="url(#brass)"/>
+<path d="M126 44v11" stroke="#ffcf90"/>
+<path d="M20 0L126 -44L232 0L126 44Z" fill="url(#amber)" stroke="#ffcf90" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 0L126-37L215 0L126 37Z" fill="none" stroke="#ffcf90" stroke-opacity=".42"/>
+<g transform="translate(126 0) scale(1.16 .86)" fill="none" color="#ffe0a6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g class="machine"><path d="M0-24Q3 -4 23 0Q3 4 0 24Q-3 4 -23 0Q-3 -4 0-24Z" fill="currentColor"/><path d="M20-22v12M14-16h12"/></g><g class="manual"><circle cy="-10" r="9"/><path d="M-20 17C-20 -2 20 -2 20 17Z"/></g></g>
+<path d="M57 0h23m92 0h23" stroke="#ffcf90" stroke-dasharray="3 4"/>
+<path d="M72 34v60M180 34v60" stroke="#92cde5" stroke-opacity=".72" stroke-dasharray="2 3"/><path d="M72 78l-4-6h8ZM180 78l-4-6h8Z" fill="#c2e6f8"/>
+</g><g class="plate" transform="translate(0 260) scale(1 .84)" opacity="1">
+<path d="M226 0H280" stroke="#93ccea" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="280" cy="0" r="3" fill="#93ccea"/>
+<path d="M20 0V11L126 55L232 11V0L126 44Z" stroke="#93ccea" stroke-width="1" fill="url(#edge)"/>
+<path d="M126 44v11" stroke="#93ccea"/>
+<path d="M20 0L126 -44L232 0L126 44Z" fill="url(#glass)" stroke="#93ccea" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 0L126-37L215 0L126 37Z" fill="none" stroke="#93ccea" stroke-opacity=".42"/>
+<g transform="translate(126 0) scale(1.16 .86)" fill="none" color="#c5e9ff" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-21" y="-20" width="12" height="12" rx="2"/><rect x="10" y="-20" width="12" height="12" rx="2"/><rect x="-6" y="10" width="12" height="12" rx="2"/><path d="M-15-8V0H16V-8M0 0V10"/></g>
+<path d="M57 0h23m92 0h23" stroke="#93ccea" stroke-dasharray="3 4"/>
+<path d="M72 34v60M180 34v60" stroke="#92cde5" stroke-opacity=".72" stroke-dasharray="2 3"/><path d="M72 78l-4-6h8ZM180 78l-4-6h8Z" fill="#c2e6f8"/>
+</g><g class="plate" transform="translate(0 360) scale(1 .84)" opacity="1">
+<path d="M226 0H280" stroke="#93ccea" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="280" cy="0" r="3" fill="#93ccea"/>
+<path d="M20 0V11L126 55L232 11V0L126 44Z" stroke="#93ccea" stroke-width="1" fill="url(#edge)"/>
+<path d="M126 44v11" stroke="#93ccea"/>
+<path d="M20 0L126 -44L232 0L126 44Z" fill="url(#glass)" stroke="#93ccea" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 0L126-37L215 0L126 37Z" fill="none" stroke="#93ccea" stroke-opacity=".42"/>
+<g transform="translate(126 0) scale(1.16 .86)" fill="none" color="#c5e9ff" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -23L20-15V-2Q19 12 0 24Q-19 12-20-2V-15Z M-10 0L-3 7L11-7"/></g>
+<path d="M57 0h23m92 0h23" stroke="#93ccea" stroke-dasharray="3 4"/>
+<path d="M72 34v60M180 34v60" stroke="#92cde5" stroke-opacity=".72" stroke-dasharray="2 3"/><path d="M72 78l-4-6h8ZM180 78l-4-6h8Z" fill="#c2e6f8"/>
+</g><g class="plate" transform="translate(0 460) scale(1 .84)" opacity="1">
+<path d="M226 0H280" stroke="#93ccea" stroke-opacity=".65" stroke-dasharray="3 4"/><circle cx="280" cy="0" r="3" fill="#93ccea"/>
+<path d="M20 0V11L126 55L232 11V0L126 44Z" stroke="#93ccea" stroke-width="1" fill="url(#edge)"/>
+<path d="M126 44v11" stroke="#93ccea"/>
+<path d="M20 0L126 -44L232 0L126 44Z" fill="url(#glass)" stroke="#93ccea" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 0L126-37L215 0L126 37Z" fill="none" stroke="#93ccea" stroke-opacity=".42"/>
+<g transform="translate(126 0) scale(1.16 .86)" fill="none" color="#c5e9ff" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-14" rx="21" ry="8"/><path d="M-21-14V14A21 8 0 0 0 21 14V-14M-21 0A21 8 0 0 0 21 0"/></g>
+<path d="M57 0h23m92 0h23" stroke="#93ccea" stroke-dasharray="3 4"/>
+
+</g>
+</svg>
+<div class="steps" role="group" aria-label="Explore each layer">
+<button type="button" class="step" aria-pressed="false" aria-controls="explain"><strong>Store settings</strong><span>Selects the store</span></button>
+<button type="button" class="step" aria-pressed="false" aria-controls="explain"><strong>Manager</strong><span>Chooses the change</span></button>
+<button type="button" class="step" aria-pressed="false" aria-controls="explain"><strong>Workflow</strong><span>Validates the form</span></button>
+<button type="button" class="step" aria-pressed="false" aria-controls="explain"><strong>Backend service</strong><span>Checks access and writes</span></button>
+<button type="button" class="step" aria-pressed="false" aria-controls="explain"><strong>Database &amp; audit log</strong><span>Records the update</span></button>
+</div></div>
+<div class="result" id="explain" aria-live="polite" aria-atomic="true">
+<strong>Manual update</strong><span>The manager enters 7 pm in a form. A fixed workflow validates the change and saves it through the store service.</span>
+</div><div class="modeActions"><button class="replay" type="button">↻ &nbsp; Replay request</button><button class="next" type="button">Thin chatbot →</button></div>
+</div></section>
+<section id="automation" aria-labelledby="automation-title">
+<div class="label">Automation and agency</div>
+<h2 id="automation-title">Who decides the next step?</h2>
+<p class="thesis">A product can use AI throughout a workflow and still follow a fixed sequence. To see where an agent adds value, change one detail. Two stores match “Jaipur Central”. What happens next?</p>
+<div class="paths">
+<div><small>01 · Fixed automation</small><h3>The engineer chose the branch.</h3><p>A rule checks the number of matches. If there’s more than one, the workflow sends the request to a manager. A model could extract the store name and the route would still be fixed.</p><div class="flow">Two matches → Escalate for review</div></div>
+<div><small>02 · Agentic workflow</small><h3>The agent chooses how to resolve it.</h3><p>The agent can look up the manager’s assigned stores, compare the addresses or ask which branch they meant. What it learns determines its next action. The service still owns permission to write.</p><div class="flow">Two matches → Choose a check → Reassess</div></div>
+</div>
+<div class="split n8n"><h3>Where does n8n fit?</h3><div><p>n8n can orchestrate either design. Its visual canvas shows how steps connect. In a fixed workflow, the author specifies the branches. Inside an AI Agent node, a model can choose which available tool to call next.</p>
+<p>My rule is simple. If a store ID resolves the question reliably, write the lookup. Give an agent discretion where the next useful question depends on the evidence.</p>
+<div class="sources"><a class="under" href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/09-agents-vs-automation/">Read the flowchart test ↗</a><a class="under" href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">n8n’s AI Agent documentation ↗</a></div>
+</div></div></section>
 <section id="work" aria-labelledby="architecture-title">
 <div class="archHead">
-<div><div class="label">Engineering field notes</div>
+<div><div class="label">Field notes · 242 failures in one build</div>
 <h2 id="architecture-title">Where AI meets the backend</h2>
-<p>The model proposes an action. The backend checks permissions, calculates the numbers and records what happened. I came to that division of work after logging 242 failures in one enterprise AI build.</p>
+<p>In a pre-AI product, the manager fills in a form. A thin chatbot explains how to fill it in. In the AI-native design above, the model proposes a change that the product can validate, approve and execute. The backend owns the numbers, permissions and record of what happened.</p>
 <div class="sources"><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/11-layers-of-an-agent-build/" class="under">Read the seven-layer architecture ↗</a><a href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/failure-map.html" class="under">Explore the failure map ↗</a></div></div>
 <svg aria-hidden="true" viewBox="0 0 300 172" fill="none" stroke-width=".85"><path d="M35 44l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#84b7dc"/><path d="M35 68l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#84b7dc"/><path d="M35 92l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#ffc38f"/><path d="M110 58V19M193 99V43" stroke="#ffd2a1" stroke-dasharray="3 2"/><circle cx="110" cy="19" r="5" fill="#ffc087"/><circle cx="193" cy="43" r="5" fill="#ffc087"/></svg></div>
 <div class="filters" hidden role="group" aria-label="Filter engineering questions by topic">
@@ -253,6 +554,13 @@ footer{padding:32px 0;color:var(--light);font-size:14px}
 <a class="row" href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/geo-decisions.html"><small>07</small>Six decisions a map should make<span>↗</span></a></details></div></section>
 <section id="experiment" class="split"><h2>The first test</h2><div><p>Take one question. How do you stop an AI agent from repeating a mistake? Give an agent my failure log analysis and ask it to draft a short answer for the people who need it.</p><p>I’ll compare its draft with one I write myself, review both before sharing, and track how many readers open the full analysis and start a relevant conversation. I’ll also record how much time I spend editing.</p><a class="under" href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/07-failures-and-rules/">Read the original analysis ↗</a></div></section>
 <section class="split" id="about"><h2>My journey</h2><div><p>I studied chemical engineering at IIT Kanpur, mechanical engineering at IFP School in France and business at ISB. I went on to co-found Gigforce, where we raised $8 million to build a platform for flexible work.</p><p>At SingleInterface, I work on how enterprise brands manage thousands of locations. That’s where questions about AI get concrete for me. How do we know a store pin is right? Who catches an error before it reaches a customer?</p><a href="https://www.linkedin.com/in/anirudhsyal" class="pill dark">Connect on LinkedIn ↗</a></div></section>
+<section id="connect"><div class="label">Work with me</div><h2>Start a conversation</h2>
+<div class="paths"><div><small>Paid consultation</small><h3>Review your AI architecture</h3>
+<p>Bring one workflow and the decision you’re struggling with. We’ll map what the model can decide, what the backend must enforce and how to verify the outcome.</p>
+<a class="under" href="https://www.linkedin.com/in/anirudhsyal">Ask about a paid review on LinkedIn ↗</a></div>
+<div><small>Leadership</small><h3>Building an AI-native business?</h3>
+<p>I’ve co-founded a venture-backed business and worked on enterprise products at SingleInterface. If you’re shaping a product or AI leadership role, tell me what the team needs to deliver in its first year.</p>
+<a class="under" href="https://www.linkedin.com/in/anirudhsyal">Discuss a role on LinkedIn ↗</a></div></div></section>
 </main><footer><span>© Anirudh Syal</span><a href="#top">Back to top ↑</a></footer>
 <script>
 // Each topic is taken from the terms readers can see beside the question.
@@ -274,95 +582,93 @@ function filterBy(choice){
 choices.forEach(choice=>choice.addEventListener('click',()=>filterBy(choice)));
 filters.hidden=false;
 
-function panorama(){
- const {sin,cos,exp,pow}=Math;
- let seed=93;
- function rand(){seed=seed*16807%2147483647;return seed/2147483647}
- let stars='';
- for(let i=0;i<100;i++)stars+='<circle cx="'+(rand()*1000|0)+'" cy="'+(rand()*260|0)+'" r="'+(.3+rand()*.85).toFixed(1)+'" opacity="'+(.18+rand()*.56).toFixed(2)+'"/>';
- let sky=`<defs>
- <radialGradient id="mist"><stop stop-color="#ecb580" stop-opacity=".8"/><stop offset=".29" stop-color="#c28768" stop-opacity=".55"/><stop offset=".64" stop-color="#587082" stop-opacity=".33"/><stop offset="1" stop-color="#142333" stop-opacity="0"/></radialGradient>
- <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fff1cd"/><stop offset="1" stop-color="#e99d6b"/></linearGradient>
- <linearGradient id="gold"><stop stop-color="#759bb6"/><stop offset=".43" stop-color="#95b7c7"/><stop offset=".64" stop-color="#ffe5bc"/><stop offset=".81" stop-color="#d59f77"/><stop offset="1" stop-color="#7a9cb5"/></linearGradient>
- </defs>
- <ellipse cx="620" cy="256" rx="555" ry="342" fill="url(#mist)"/>
- <g fill="#fbdeb4">${stars}</g>
- <circle cx="620" cy="236" r="120" fill="url(#light)"/>
- <g fill="none" stroke="#182637" stroke-width="2" stroke-linecap="round">
- <path d="M579 184q5 -1 9 3q3 -6 9 -6M615 169q3 0 6 3q3 -5 7 -4M620 194q4 0 6 2q3 -4 7 -4"/>
- </g>`;
- // Each row describes a separate ridgeline, back to front.
- const profiles=[
- [303,300,275,235,277,251,217,261,240,194,239],
- [330,314,271,292,236,192,226,294,271,248,224],
- [323,361,305,266,303,261,274,227,208,261,243],
- [368,321,347,324,281,244,292,342,312,273,282],
- [392,350,386,404,358,348,317,300,260,291,320],
- [436,423,393,368,340,325,369,417,392,375,360],
- [505,490,469,444,471,458,420,389,372,322,306],
- [503,487,454,424,408,426,475,498,494,469,402],
- [577,588,538,540,525,517,478,471,440,415,390]
- ];
- const colors=['#897e78','#686c73','#4b5d70','#384f66','#2a4259','#1d354a','#162b3f','#102234','#0c1b2b'];
- const ridges=profiles.map((p,i)=>{
-  function height(x){
-   const t=Math.max(0,Math.min(9.999,x/100)),k=Math.floor(t),f=t-k;
-   const a=p[k-1]??p[k],b=p[k],c=p[k+1],d=p[k+2]??c;
-   const base=b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)));
-   return base+sin(x*.042+i)*6+sin(x*.093+2*i)*3+sin(x*.195+i)*1.8+sin(x*.39+4*i)*.95+sin(x*.73)*.6;
-  }
-  const edge=Array.from({length:321},(_,k)=>height(k*4-140));
-  const shade=colors[Math.max(i-2,0)];
-  let lines='<defs><linearGradient id="h'+i+'" x2="0" gradientUnits="userSpaceOnUse" y1="'+Math.min(...p)+'" y2="'+(Math.min(...p)+180)+'"><stop stop-color="'+colors[i]+'"/><stop offset="1" stop-color="'+shade+'"/></linearGradient></defs>';
-  for(let j=0;j<(i<3?1:22);j++){
-   let path='';
-   const depth=j/22;
-   for(let k=0;k<edge.length;k++){
-    const x=k*4-140;
-    const y=edge[k]+j*5.2+depth*(10*sin(.017*x+i+depth*2)+.4*(p[5]-edge[k]));
-    path+=(k?'L':'M')+x+' '+y.toFixed(1);
-   }
-   if(!j)lines+='<path d="'+path+'V760H-140Z" fill="url(#h'+i+')"/>';
-   lines+='<path d="'+path+'" fill="none" stroke="url(#gold)" stroke-width="'+(j ? .82 : 1.1)+'" opacity="'+(j ? .22*pow(1-depth,1.65) : .47).toFixed(2)+'"/>';
-  }
-  return '<g class="plane">'+lines+'</g>';
+// One illustrative request, two paths. No action is submitted.
+const layers=[
+ [
+  "Product interface",
+  "Captures the request",
+  "Opens a chat panel",
+  "The person is signed in. The app passes their identity and the selected store to the workflow. The model never decides who they are.",
+  "The person can ask for help. The chat panel can read help articles but has no route to change store hours."
+ ],
+ [
+  "AI model",
+  "Proposes a change",
+  "Explains the manual steps",
+  "The model proposes an update with three fields — store ID, local date and closing time. If two stores match the name, the agent asks which one you mean.",
+  "The model replies, “Open Store settings, select today’s hours and enter 7 pm.” The request ends here."
+ ],
+ [
+  "Workflow",
+  "Validates and seeks approval",
+  "No task created",
+  "The workflow resolves “today” in Jaipur’s time zone, validates the fields and asks the manager to approve this exact change.",
+  "The chatbot creates no task. A person must open the hours editor and start the update."
+ ],
+ [
+  "Backend service",
+  "Checks access and writes",
+  "No write requested",
+  "After approval, the store service checks permissions and business rules, then applies the change. It rejects unauthorised or stale requests.",
+  "The store service still enforces permissions. In this example, the chat has no tool that can call it."
+ ],
+ [
+  "Database & audit log",
+  "Stores the change and receipt",
+  "Hours unchanged",
+  "The service reads the saved hours back and returns a receipt to the interface. Only then can the app show the new closing time.",
+  "The database has no update to report. A helpful answer is the only thing the chatbot has produced."
+ ]
+];
+const demo=document.querySelector('.demo');
+const graph=demo.querySelector('.diagram');
+const modes=Array.from(demo.querySelectorAll('[data-view]'));
+const steps=Array.from(demo.querySelectorAll('.step'));
+const plates=Array.from(graph.querySelectorAll('.plate'));
+const outcome=demo.querySelector('.result strong');
+const note=demo.querySelector('.result span');
+const manual=[["Store settings","Selects the store","The manager opens the store record, chooses today’s date and enters 7 pm in a form."],["Manager","Chooses the change","The person interprets the request and identifies the right store. The software only receives values entered in the form."],["Workflow","Validates the form","A fixed workflow checks the fields and routes the proposed change for approval. The engineer defines each branch."],["Backend service","Checks access and writes","The backend verifies the manager can edit this store, checks the hours and writes the approved change."],["Database & audit log","Records the update","The service reads back the new hours and returns the result. A user can verify the stored value without any AI."]];
+const nextView=demo.querySelector('.next');
+const outcomes={
+ pre:['Manual update','The manager enters 7 pm in a form. A fixed workflow validates the change and saves it through the store service.'],
+ native:['Verified update','The model proposes 7 pm. The manager approves it. The app confirms only after the backend checks the saved hours.'],
+ chat:['Advice only','The assistant explains how to edit the hours. Someone still has to make the change.']
+};
+function inspectLayer(i){
+ const native=demo.dataset.mode==='native';
+ const [title,description]=i<0?outcomes[demo.dataset.mode]:
+  demo.dataset.mode==='pre'?[manual[i][0],manual[i][2]]:[layers[i][0],layers[i][native?3:4]];
+ steps.forEach((button,k)=>{
+  button.setAttribute('aria-pressed',String(i===k));
+  plates[k].classList.toggle('focusLayer',i===k);
  });
- return '<g class="plane">'+sky+'</g>'+ridges.join('');
+ outcome.textContent=title;
+ note.textContent=description;
 }
-const terrain=document.querySelector('#terrain');
-const hero=document.querySelector('.hero');
-const motion=document.querySelector('#motion');
-terrain.innerHTML=panorama();
-terrain.querySelectorAll('.plane').forEach((plane,i)=>{
- plane.style.setProperty('--offset',(i*3-7)+'px');
+function trace(mode){
+ demo.dataset.mode=mode;
+ modes.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===mode)));
+ steps.forEach((button,i)=>{
+  button.querySelector('strong').textContent=mode==='pre'?manual[i][0]:layers[i][0];
+  button.querySelector('span').textContent=mode==='pre'?manual[i][1]:layers[i][mode==='native'?1:2];
+ });
+ nextView.textContent=({pre:'Thin chatbot →',chat:'AI-native →',native:'Back to Pre-AI ↺'})[mode];
+ inspectLayer(-1);
+ graph.classList.remove('play');
+ void graph.offsetWidth;
+ graph.classList.add('play');
+}
+modes.forEach(button=>button.addEventListener('click',()=>trace(button.dataset.view)));
+steps.forEach((button,i)=>{
+ const delay=(i*.45)+'s';
+ button.style.setProperty('--at',delay);
+ plates[i].style.setProperty('--at',delay);
+ button.addEventListener('click',()=>inspectLayer(button.getAttribute('aria-pressed')==='true'?-1:i));
 });
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let playing=!reduced.matches, visible=true;
-function centre(){
- terrain.style.removeProperty('--yaw');
- terrain.style.removeProperty('--tilt');
-}
-function update(){
- const moving=playing&&visible&&!document.hidden;
- terrain.classList.toggle('moving',moving);
- motion.textContent=playing?'Ⅱ   Pause motion':'▷   Play motion';
- if(!playing) centre();
-}
-motion.hidden=false;
-motion.addEventListener('click',()=>{playing=!playing;update()});
-reduced.addEventListener('change',()=>{playing=!reduced.matches;update()});
-document.addEventListener('visibilitychange',update);
-if('IntersectionObserver' in window){
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(hero);
-}
-hero.addEventListener('pointermove',event=>{
- if(!playing||!visible||event.pointerType!=='mouse'||reduced.matches)return;
- const rect=hero.getBoundingClientRect();
- terrain.style.setProperty('--yaw',((event.clientX-rect.left)/rect.width-.5)*3+'deg');
- terrain.style.setProperty('--tilt',(.5-(event.clientY-rect.top)/rect.height)*2+'deg');
-});
-hero.addEventListener('pointerleave',centre);
-update();
+demo.querySelector('.replay').addEventListener('click',()=>trace(demo.dataset.mode));
+nextView.addEventListener('click',()=>trace(({pre:'chat',chat:'native',native:'pre'})[demo.dataset.mode]));
+plates.forEach((plate,i)=>plate.addEventListener('click',()=>steps[i].click()));
+trace('pre');
 function openSection(){
  const panel=document.getElementById(location.hash.slice(1));
  if(panel?.tagName==='DETAILS'){panel.open=true;panel.scrollIntoView({block:"start"})}
