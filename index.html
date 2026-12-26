@@ -44,15 +44,15 @@ small,.label{font:500 11px/1.6 -apple-system,BlinkMacSystemFont,Arial,sans-serif
 #motion{position:absolute;right:0;bottom:22px;line-height:1.55;font-family:inherit;font-size:13px;border:0;color:var(--light);cursor:pointer;background:transparent;min-height:44px;padding:0 4px;white-space:pre}
 #motion:hover{color:var(--ink)}
 section+section,footer{border-top:1px solid var(--line);padding:clamp(48px,5vw,80px) 0}
-.sectionHead{display:flex;align-items:center;justify-content:space-between}
-.sectionHead a{font-size:15px;color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px);margin-top:36px}
-article{display:flex;flex-direction:column;align-items:flex-start;position:relative;background:linear-gradient(150deg,#16283b,#101f30);border:1px solid var(--line);padding:clamp(20px,2.1vw,34px);border-radius:14px}
-article svg{width:100%;height:144px;margin-bottom:28px;opacity:.84}
-article p{font-size:16px;margin-bottom:26px}
-article a{margin-top:auto}
-article a:after{content:"";position:absolute;inset:0}
-article:hover{border-color:#73899e}
+
+
+
+
+
+
+
+
+
 .split{display:grid;grid-template-columns:35% minmax(0,1fr);gap:4%}
 .split p{max-width:61ch;font-size:clamp(17px,1.35vw,20px);margin-bottom:22px}
 summary{list-style:none;cursor:pointer;font-size:23px;letter-spacing:-.025em;padding:16px 0}
@@ -65,17 +65,17 @@ details{border-bottom:1px solid var(--line)}
 .row span{color:var(--gold)}
 footer{padding:32px 0;color:var(--light);font-size:14px}
 @media(prefers-reduced-motion:no-preference){
- a,article,button{transition:color .3s,background-color .3s,border-color .3s}
- article svg{transition:transform .7s ease}
- article:hover svg{transform:translateY(-3px)}
+ a,button{transition:color .3s,background-color .3s,border-color .3s}
+
+
 }
 @media(prefers-reduced-motion:reduce){#terrain{transition:none}}
 @media(max-width:960px){
  .intro{width:47%}
- .grid{grid-template-columns:1fr}
- article{display:grid;grid-template-columns:31% minmax(0,1fr);column-gap:24px;justify-items:start;padding:26px}
- article svg{grid-row:1/5;margin:auto}
- article p{margin-bottom:15px}
+
+
+
+
  .split{grid-template-columns:28% minmax(0,1fr)}
 }
 @media(max-width:760px){
@@ -91,31 +91,133 @@ footer{padding:32px 0;color:var(--light);font-size:14px}
  #motion{bottom:0}.label{font-size:10px;letter-spacing:.13em}
  .split{display:block}.split h2{margin-bottom:26px}
  .row{grid-template-columns:22px 1fr auto;font-size:16px}
- .sectionHead{flex-wrap:wrap;gap:12px}.grid{margin-top:24px}
+
 }
 @media(max-width:560px){
- article{display:flex;padding:24px}article svg{height:120px;margin:0 0 24px}
- .sectionHead a{font-size:13px}
+
+
 }
 @media(max-width:370px){.logo{font-size:17px}.actions{gap:15px}.pill{padding:10px 12px}.actions a{font-size:13px}.label{letter-spacing:.08em}}
+
+.archHead{display:grid;grid-template-columns:minmax(0,1fr) 23%;gap:5%;align-items:center}
+.archHead h2{margin:17px 0 19px;font-size:clamp(36px,4vw,58px)}
+.archHead p{max-width:66ch;font-size:clamp(17px,1.38vw,20px)}
+.archHead svg{width:100%;opacity:.86}
+.sources,.filters{display:flex;flex-wrap:wrap;align-items:center}
+.sources{gap:10px 24px;margin-top:18px}
+.sources a,.application a{color:var(--gold);border-color:#756854}
+.filters{gap:8px;margin:36px 0 0}
+.filters[hidden],.case[hidden]{display:none}
+.filters button{background:transparent;color:#d1deeb;font:inherit;font-size:14px;line-height:1.35;padding:10px 16px;border:1px solid #425466;border-radius:26px;cursor:pointer}
+.filters button:hover{border-color:var(--gold)}
+.filters button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.questionHead{display:flex;align-items:center;justify-content:space-between;margin-top:38px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#matches{font-size:14px;color:var(--light)}
+.case summary{display:grid;align-items:center;grid-template-columns:21% minmax(0,1fr) 22% 24px;gap:18px;padding:24px 6px;font-size:16px;letter-spacing:0}
+.case summary:after{font:300 23px/1 Arial;text-align:center;color:var(--gold)}
+.layer,.terms{font-size:14px;color:var(--light)}
+.layer small{margin:0 12px 0 0}
+.terms{font-size:13px;letter-spacing:.015em}
+.q{font:normal clamp(21px,1.75vw,26px)/1.24 Georgia,serif;letter-spacing:-.02em}
+.case[open]{background:linear-gradient(105deg,#14283b70,transparent)}
+.case[open] .q{color:var(--gold)}
+.answer{padding:0 24px 30px 0;margin-left:calc(21% + 22px);max-width:68ch}
+.answer p+p{margin-top:12px;color:#e1e7ed}
+.flow{margin-top:20px;font:14px/1.7 ui-monospace,monospace;color:#bbd5ea;border-left:2px solid #799ab7;padding:4px 14px}
+.application+.application{border-top:1px solid var(--line);margin-top:32px;padding-top:32px}
+@media(max-width:1000px){
+ .case summary{grid-template-columns:1fr auto 24px;gap:8px 14px;padding:21px 6px}
+ .case summary:after{grid-column:3;grid-row:1/3}
+ .q{grid-row:2;grid-column:1/3;font-size:24px}
+ .answer{margin-left:6px}
+}
+@media(max-width:760px){
+ .archHead{display:block}.archHead svg{display:none}
+ .filters{margin-top:26px;gap:7px}.filters button{padding:10px 13px}
+ .archHead .label{font-size:11px}
+ .case summary{grid-template-columns:minmax(0,1fr) 22px;padding:20px 0}
+ .case summary:after{grid-column:2;grid-row:1/4}
+ .q{grid-column:1;font-size:22px}.terms{grid-column:1;grid-row:3;font-size:12px}
+ .answer{margin-left:0;padding-right:8px;font-size:16px}
+ .questionHead{margin-top:26px}
+}
 </style></head>
 <body id="top">
 <header><a href="#top" class="logo"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 26L14 3h6L7 26zm10 0L22 7l10 19h-6l-4-8-5 8Z" fill="#ebc69b"/></svg>Anirudh Syal</a>
-<nav><a href="#work">Work</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="#about">About</a></nav>
+<nav><a href="#work">Architecture</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="#about">About</a></nav>
 <a class="pill" href="https://www.linkedin.com/in/anirudhsyal">Let’s talk ↗</a></header>
 <main>
 <section class="hero"><div><div class="label">Founder &nbsp; · &nbsp; Engineer &nbsp; · &nbsp; Operator</div>
 <h1>I start where<br>most people<br><em>stop.</em></h1>
 <p class="intro">I’m Anirudh Syal. I build businesses and write about what it takes to make AI work inside them.</p>
-<div class="actions"><a class="pill dark" href="#work">Explore my work &nbsp; ↓</a><a class="under" href="#about">My journey ↘</a></div></div>
+<div class="actions"><a class="pill dark" href="#work">Explore the work &nbsp; ↓</a><a class="under" href="#about">My journey ↘</a></div></div>
 <div class="scene" aria-hidden="true"><div class="camera">
 <svg id="terrain" viewBox="0 0 1000 635" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
 </div></div><button id="motion" type="button" hidden>Pause motion</button></section>
-<section id="work"><div class="sectionHead"><h2>Selected work</h2><a href="#library">All field notes ↓</a></div>
-<div class="grid">
-<article><svg aria-hidden="true" viewBox="0 -36 300 210" fill="none" stroke-width=".85"><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-48 150 69)" stroke="#9bb6cd"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-43 150 69)" stroke="#9bb6cd"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-38 150 69)" stroke="#9bb6cd"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-33 150 69)" stroke="#9bb6cd"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-28 150 69)" stroke="#9bb6cd"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-23 150 69)" stroke="#9bb6cd"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-18 150 69)" stroke="#9bb6cd"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-13 150 69)" stroke="#9bb6cd"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-8 150 69)" stroke="#9bb6cd"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(-3 150 69)" stroke="#9bb6cd"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(2 150 69)" stroke="#ebc69b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(7 150 69)" stroke="#ebc69b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(12 150 69)" stroke="#ebc69b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(17 150 69)" stroke="#ebc69b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(22 150 69)" stroke="#ebc69b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(27 150 69)" stroke="#ebc69b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(32 150 69)" stroke="#ebc69b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(37 150 69)" stroke="#ebc69b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(42 150 69)" stroke="#ebc69b"/><ellipse cx="150" cy="69" rx="113" ry="32" transform="rotate(47 150 69)" stroke="#ebc69b"/></svg><small>01 / Enterprise AI</small><h3>What 242 failures taught me</h3><p>Over three months, I tracked where our AI agents went wrong. Of the 118 rules we wrote in response, only 23 held.</p><a class="under" href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/failure-map.html">Explore the failure map ↗</a></article>
-<article><svg aria-hidden="true" viewBox="0 0 300 172" fill="none" stroke-width=".85"><path d="M35 44l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#84b7dc"/><path d="M35 68l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#84b7dc"/><path d="M35 92l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#ffc38f"/><path d="M110 58V19M193 99V43" stroke="#ffd2a1" stroke-dasharray="3 2"/><circle cx="110" cy="19" r="5" fill="#ffc087"/><circle cx="193" cy="43" r="5" fill="#ffc087"/></svg><small>02 / Location intelligence</small><h3>Where should the next store go?</h3><p>We mapped roughly 5,800 stores and found 70 promising areas. We already served about 60 of them. Was opening another store the best way to grow?</p><a class="under" href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/geo-zoom.html">Zoom into a catchment ↗</a></article>
-<article><svg aria-hidden="true" viewBox="0 0 300 172" fill="none" stroke-width=".85"><path d="M0 30 C110 -80 190 240 300 102" stroke="#ebc69b"/><path d="M0 33 C110 -70 190 229 300 99" stroke="#9bb6cd"/><path d="M0 36 C110 -60 190 218 300 96" stroke="#9bb6cd"/><path d="M0 39 C110 -50 190 207 300 93" stroke="#9bb6cd"/><path d="M0 42 C110 -40 190 196 300 90" stroke="#ebc69b"/><path d="M0 45 C110 -30 190 185 300 87" stroke="#9bb6cd"/><path d="M0 48 C110 -20 190 174 300 84" stroke="#9bb6cd"/><path d="M0 51 C110 -10 190 163 300 81" stroke="#9bb6cd"/><path d="M0 54 C110 0 190 152 300 78" stroke="#ebc69b"/><path d="M0 57 C110 10 190 141 300 75" stroke="#9bb6cd"/><path d="M0 60 C110 20 190 130 300 72" stroke="#9bb6cd"/><path d="M0 63 C110 30 190 119 300 69" stroke="#9bb6cd"/><path d="M0 66 C110 40 190 108 300 66" stroke="#ebc69b"/><path d="M0 69 C110 50 190 97 300 63" stroke="#9bb6cd"/><path d="M0 72 C110 60 190 86 300 60" stroke="#9bb6cd"/><path d="M0 75 C110 70 190 75 300 57" stroke="#9bb6cd"/><path d="M0 78 C110 80 190 64 300 54" stroke="#ebc69b"/><path d="M0 81 C110 90 190 53 300 51" stroke="#9bb6cd"/><path d="M0 84 C110 100 190 42 300 48" stroke="#9bb6cd"/><path d="M0 87 C110 110 190 31 300 45" stroke="#9bb6cd"/><path d="M0 90 C110 120 190 20 300 42" stroke="#ebc69b"/><path d="M0 93 C110 130 190 9 300 39" stroke="#9bb6cd"/><path d="M0 96 C110 140 190 -2 300 36" stroke="#9bb6cd"/><path d="M0 99 C110 150 190 -13 300 33" stroke="#9bb6cd"/></svg><small>03 / Agentic marketing</small><h3>Can an agent find my readers?</h3><p>My next experiment starts here. Can an AI agent recognise when a question someone asks is one I’ve already answered?</p><a class="under" href="#experiment">Read the experiment plan ↓</a></article>
+<section id="work" aria-labelledby="architecture-title">
+<div class="archHead">
+<div><div class="label">Engineering field notes</div>
+<h2 id="architecture-title">Where AI meets the backend</h2>
+<p>The model proposes an action. The backend checks permissions, calculates the numbers and records what happened. I came to that division of work after logging 242 failures in one enterprise AI build.</p>
+<div class="sources"><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/11-layers-of-an-agent-build/" class="under">Read the seven-layer architecture ↗</a><a href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/failure-map.html" class="under">Explore the failure map ↗</a></div></div>
+<svg aria-hidden="true" viewBox="0 0 300 172" fill="none" stroke-width=".85"><path d="M35 44l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#84b7dc"/><path d="M35 68l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#84b7dc"/><path d="M35 92l115 -40 115 40 -115 40Z" fill="#122338" fill-opacity=".65" stroke="#ffc38f"/><path d="M110 58V19M193 99V43" stroke="#ffd2a1" stroke-dasharray="3 2"/><circle cx="110" cy="19" r="5" fill="#ffc087"/><circle cx="193" cy="43" r="5" fill="#ffc087"/></svg></div>
+<div class="filters" hidden role="group" aria-label="Filter engineering questions by topic">
+<button type="button" aria-pressed="true">All topics</button>
+<button type="button" aria-pressed="false">MCP</button>
+<button type="button" aria-pressed="false">Skills</button>
+<button type="button" aria-pressed="false">Schema</button>
+<button type="button" aria-pressed="false">A2A</button>
+<button type="button" aria-pressed="false">Tools</button>
+<button type="button" aria-pressed="false">Guardrails</button>
+<button type="button" aria-pressed="false">RAG</button>
+<button type="button" aria-pressed="false">Memory</button>
+<button type="button" aria-pressed="false">Execution state</button>
+<button type="button" aria-pressed="false">Handoffs</button>
+<button type="button" aria-pressed="false">Retries</button>
+</div>
+<div class="questionHead"><small>Engineering questions</small><span role="status" id="matches">7 questions</span></div>
+<div id="questions">
+<details class="case" open>
+<summary><span class="layer"><small>01</small> UI & state</span><span class="q">Why did the screen show “7 of 7 done” before anything ran?</span><span class="terms">Schema · Execution state</span></summary>
+<div class="answer"><p>The user asked for a plan. Our widget counted seven reads the agent made while drafting it and showed them as completed tasks.</p><p>Give the plan and the execution record separate schemas. The backend owns each step’s status. The screen can show “done” only when the execution record says so.</p><div class="flow">Server execution record → Step status → UI</div>
+<div class="sources"><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/04-ui-hydration/" class="under">Read the UI case study ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>02</small> Tool design</span><span class="q">Do I need a tool, an MCP server or a skill?</span><span class="terms">MCP · Skills · Tools</span></summary>
+<div class="answer"><p>Suppose an agent needs to review store performance. It needs a way to fetch the numbers and a method for deciding which stores deserve attention.</p><p>Write a tool to fetch store metrics. Expose it through MCP if several compatible clients need access. Put the review procedure in a skill. Check permissions each time the backend runs the tool.</p><div class="flow">Skill → Tool call via MCP → Backend service</div>
+<div class="sources"><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/21-tools-mcp-skills/" class="under">Read the design guide ↗</a><a href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/agent-stack.html" class="under">Watch the walkthrough ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>03</small> Business logic</span><span class="q">Why did four screens show four different averages?</span><span class="terms">RAG · Schema · Tools</span></summary>
+<div class="answer"><p>Each screen and each tool calculated the same metric independently. Retrieving the right documents still left us with four definitions of the average.</p><p>Define the calculation once in the service layer. Return a typed result with its source, scope and read time. Reserve zero for a measured zero. Mark missing values explicitly.</p><div class="flow">Data source → Shared calculation → Typed result</div>
+<div class="sources"><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/02-architecture/" class="under">Read the architecture ↗</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/10-rag-is-not-a-strategy/" class="under">Where RAG falls short ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>04</small> Permissions</span><span class="q">Why did “draft only” still let the agent write?</span><span class="terms">Guardrails · Skills · Tools</span></summary>
+<div class="answer"><p>The user asked for a draft. The agent called the write tool anyway. A procedure can describe a constraint while leaving the operation available.</p><p>Let the agent prepare a proposal. Before any write, the service checks the caller’s permissions and verifies approval for that exact proposal. Reject a changed or unapproved request.</p><div class="flow">Proposal → Approval check → Write</div>
+<div class="sources"><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/05-guards-are-code/" class="under">Read about guards in code ↗</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/08-checklist/" class="under">Explore the checklist ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>05</small> Orchestration</span><span class="q">What happens when another agent never picks up the task?</span><span class="terms">A2A · Handoffs · Execution state</span></summary>
+<div class="answer"><p>In my build, 170 of 3,704 orders between agents went unacknowledged. Sending an instruction gave me no evidence that anyone had picked it up.</p><p>Use A2A when independent agents need a common way to exchange tasks. In the orchestrator, give every task an owner, track acknowledgement separately from completion and flag overdue work.</p><div class="flow">Task → Acknowledgement → Verified output</div>
+<div class="sources"><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/03-orchestration/" class="under">Read the orchestration case ↗</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/12-agent-protocols/" class="under">Compare A2A and MCP ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>06</small> Agent runtime</span><span class="q">Why did the agent repeat a failed call?</span><span class="terms">Retries · Tools · Execution state</span></summary>
+<div class="answer"><p>Our loop recorded successful reads. When a call failed, the next turn saw no record of the attempt and made the same call again.</p><p>Record the attempt before dispatch. Store its outcome, classify the error and give the loop a retry limit. For a write with an unknown outcome, check what happened before trying again.</p><div class="flow">Attempt → Outcome → Retry decision</div>
+<div class="sources"><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/11-layers-of-an-agent-build/" class="under">Explore the seven layers ↗</a></div></div>
+</details>
+<details class="case">
+<summary><span class="layer"><small>07</small> Memory</span><span class="q">How does a new session know which decision still holds?</span><span class="terms">Memory · RAG · Schema</span></summary>
+<div class="answer"><p>A search can return an old decision alongside the correction that replaced it. Both passages can match the question.</p><p>Keep the decision in a record with an owner, scope, source and review date. Link it to the decision it supersedes. Give the agent the current record and a way to inspect its history.</p><div class="flow">Source → Decision record → Current context</div>
+<div class="sources"><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/14-institutional-memory/" class="under">Read about institutional memory ↗</a><a href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/memory.html" class="under">Watch the film ↗</a></div></div>
+</details>
+</div></section>
+<section id="applications" class="split"><div><h2>In the field</h2></div><div>
+<div class="application"><small>Location intelligence · Case study</small><h3>Where should the next store go?</h3>
+<p>About 60 of our 70 priority catchments already had a store. We needed to distinguish areas where we lacked a location from those where our existing stores were underperforming.</p>
+<div class="sources"><a href="https://anirudh1984isbhyd.github.io/agentic-build-hub/films/geo-zoom.html" class="under">Explore the map ↗</a><a href="https://github.com/anirudh1984isbhyd/agentic-build-hub/tree/main/articles/20-where-to-open-the-next-store/" class="under">Read the site selection method ↗</a></div></div>
+<div class="application"><small>Agentic marketing · Planned experiment</small><h3>Can an agent find the right readers?</h3><p>I want to test whether an agent can match a reader’s question to a useful article. I’ll review every draft and measure the conversations it starts.</p><a class="under" href="#experiment">Read the experiment plan ↓</a></div>
 </div></section>
 <section id="library" class="split"><h2>Field notes</h2><div>
 <details id="writing"><summary>Writing <small>/ 22 articles</small></summary>
@@ -153,6 +255,25 @@ footer{padding:32px 0;color:var(--light);font-size:14px}
 <section class="split" id="about"><h2>My journey</h2><div><p>I studied chemical engineering at IIT Kanpur, mechanical engineering at IFP School in France and business at ISB. I went on to co-found Gigforce, where we raised $8 million to build a platform for flexible work.</p><p>At SingleInterface, I work on how enterprise brands manage thousands of locations. That’s where questions about AI get concrete for me. How do we know a store pin is right? Who catches an error before it reaches a customer?</p><a href="https://www.linkedin.com/in/anirudhsyal" class="pill dark">Connect on LinkedIn ↗</a></div></section>
 </main><footer><span>© Anirudh Syal</span><a href="#top">Back to top ↑</a></footer>
 <script>
+// Each topic is taken from the terms readers can see beside the question.
+const filters=document.querySelector('.filters');
+const choices=Array.from(filters.querySelectorAll('button'));
+const cases=Array.from(document.querySelectorAll('.case'));
+function filterBy(choice){
+ const topic=choice.textContent;
+ choices.forEach(button=>button.setAttribute('aria-pressed',String(button===choice)));
+ let count=0;
+ cases.forEach(item=>{
+  const terms=item.querySelector('.terms').textContent.split(' · ');
+  item.hidden=choice!==choices[0]&&!terms.includes(topic);
+  item.open=!item.hidden&&count===0;
+  if(!item.hidden) count++;
+ });
+ document.querySelector('#matches').textContent=count+(count===1?' question':' questions');
+}
+choices.forEach(choice=>choice.addEventListener('click',()=>filterBy(choice)));
+filters.hidden=false;
+
 function panorama(){
  const {sin,cos,exp,pow}=Math;
  let seed=93;
